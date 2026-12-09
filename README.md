@@ -15,6 +15,13 @@ carries its source.
 
 No CoinGecko key handy? You can still verify the whole product:
 
+**▶ Online replay demo (zero install): https://polinli741-dev.github.io/poolscout/**
+— the full web UI on real captured data, REPLAY banner with capture
+timestamp, Data by CoinGecko API. Click a red pool → cited DD memo;
+Track record tab shows T0 scores vs 1h/6h/24h outcomes.
+
+Or locally:
+
 ```sh
 git clone <this-repo> && cd poolscout   # Node ≥ 20, zero dependencies
 node src/cli.mjs demo            # REPLAY of real captured data: radar board,
@@ -282,7 +289,10 @@ the zero-key replay instead of failing obscurely.
 `fixtures/demo-replay.json` is a snapshot of real data captured from the
 live agent (radar scan, two DD memos, a wallet report, track-record
 stats). `node src/cli.mjs demo` prints it; `demo --serve` browses it in
-the web UI under a REPLAY banner with the capture timestamp. No key, no
+the web UI under a REPLAY banner with the capture timestamp. The same
+replay is published as a static site in `docs/` (GitHub Pages:
+https://polinli741-dev.github.io/poolscout/; rebuild with
+`node scripts/build-pages.mjs` after refreshing the fixture). No key, no
 network, no install — a judge can verify radar → memo → wallet → track
 record in about a minute, then repeat it live with their own key.
 
@@ -298,7 +308,8 @@ record in about a minute, then repeat it live with their own key.
 - [x] Wash-trading forensics in DD memos (recent-trades ping-pong analysis)
 - [x] Zero-key replay demo + README judge path
 - [x] MCP server: radar / dd / track-record tools
-- [ ] Online demo deployment + 24/7 run record (collecting since 2026-12-09)
+- [x] Online replay demo on GitHub Pages (docs/, zero key)
+- [ ] 24/7 run record (collecting since 2026-12-09)
 - [ ] Demo video (≤3 min) + Earn submission
 
 ## License

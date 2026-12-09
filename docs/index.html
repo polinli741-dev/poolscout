@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoolScout REPLAY demo — Solana New-Pool Due Diligence & Holdings Sentinel</title>
+<style>
+  :root { --bg:#0b0f17; --card:#131a29; --line:#22304a; --text:#e6edf7; --muted:#8fa3bf;
+          --red:#ff5c5c; --yellow:#ffc857; --green:#3ddc84; --accent:#7c5cff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+         background:var(--bg); color:var(--text); }
+  header { padding:20px 24px 0; display:flex; flex-wrap:wrap; gap:12px;
+           align-items:center; justify-content:space-between; }
+  h1 { font-size:24px; margin:0; } h1 .sub { color:var(--muted); font-size:13px; font-weight:400; }
+  .attribution { color:var(--muted); font-size:12px; }
+  nav { display:flex; gap:8px; padding:16px 24px 0; flex-wrap:wrap; }
+  nav button, .btn { background:var(--card); color:var(--text); border:1px solid var(--line);
+    border-radius:10px; padding:8px 14px; cursor:pointer; font-size:14px; }
+  nav button.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  main { padding:20px 24px 48px; max-width:1100px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px;
+          padding:16px; margin-bottom:12px; }
+  .pool { display:flex; gap:14px; align-items:center; cursor:pointer; }
+  .pool:hover { border-color:var(--accent); }
+  .score { font-size:22px; font-weight:700; min-width:64px; text-align:center; }
+  .red { color:var(--red); } .yellow { color:var(--yellow); } .green { color:var(--green); }
+  .muted { color:var(--muted); font-size:13px; }
+  .signals { color:var(--muted); font-size:12px; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  code { font-size:12px; color:var(--muted); word-break:break-all; }
+  input[type=text] { background:var(--bg); color:var(--text); border:1px solid var(--line);
+    border-radius:10px; padding:9px 12px; font-size:14px; min-width:min(480px,80vw); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:14px; }
+  .alert-critical { border-left:4px solid var(--red); }
+  .alert-warn { border-left:4px solid var(--yellow); }
+  .alert-info { border-left:4px solid var(--green); }
+  footer { padding:0 24px 28px; color:var(--muted); font-size:12px; max-width:1100px; margin:0 auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🔭 PoolScout <span class="sub">Solana new-pool due diligence &amp; holdings sentinel</span></h1>
+  <div class="row" style="margin:0">
+    <span class="attribution">Data by CoinGecko API</span>
+    <button class="btn primary" id="phantomBtn">Connect Phantom (read-only)</button>
+  </div>
+</header>
+<nav>
+  <button data-view="radar" class="active">Radar</button>
+  <button data-view="dd">Due diligence</button>
+  <button data-view="brief">Daily brief</button>
+  <button data-view="sentinel">Sentinel</button>
+  <button data-view="wallet">Wallet</button>
+  <button data-view="track">Track record</button>
+</nav>
+<div id="replayBanner" hidden style="margin:14px 24px 0;padding:10px 14px;border:1px solid var(--yellow);border-radius:10px;color:var(--yellow);font-size:14px"></div>
+<main>
+  <section id="view-radar">
+    <div class="row">
+      <button class="btn" id="refreshRadar">↻ Fresh scan</button>
+      <span class="muted" id="radarMeta">Loading newest Solana pools…</span>
+    </div>
+    <div id="radarList"></div>
+  </section>
+
+  <section id="view-dd" hidden>
+    <div class="row">
+      <input type="text" id="ddAddress" placeholder="Paste any Solana token address…">
+      <button class="btn primary" id="ddRun">Run diligence</button>
+    </div>
+    <div id="ddResult"><p class="muted">Every finding cites its CoinGecko endpoint and raw value. Click a pool in the radar, or paste an address.</p></div>
+  </section>
+
+  <section id="view-brief" hidden>
+    <div id="briefResult"><p class="muted">Loading brief…</p></div>
+  </section>
+
+  <section id="view-sentinel" hidden>
+    <div class="row">
+      <input type="text" id="watchAddress" placeholder="Token address to watch…">
+      <button class="btn" id="watchAdd">Add to watchlist</button>
+      <button class="btn primary" id="sentinelCheck">Check now</button>
+      <span class="muted" id="sentinelMeta"></span>
+    </div>
+    <h3>Watchlist</h3>
+    <div id="watchList"></div>
+    <h3>Alerts</h3>
+    <div id="alertList"></div>
+  </section>
+  <section id="view-wallet" hidden>
+    <div class="row">
+      <input type="text" id="walletAddress" placeholder="Solana wallet address (or connect Phantom above)…">
+      <button class="btn primary" id="walletRun">Balances + PnL</button>
+    </div>
+    <div id="walletResult"><p class="muted">Read-only wallet report from CoinGecko's Analyst
+      balances/PnL endpoints — holdings value, realized/unrealized PnL, per-token stats,
+      every figure cited. Connecting Phantom fills your address and imports holdings into
+      the sentinel; it never signs or trades.</p></div>
+  </section>
+  <section id="view-track" hidden>
+    <div class="card">
+      <h3 style="margin-top:0">📒 Outcome ledger — did our scores tell the truth?</h3>
+      <p class="muted" id="trackMeta">Loading track record…</p>
+      <div id="trackStats"></div>
+      <p class="muted" id="trackMethod"></p>
+    </div>
+    <h3>Tracked pools (newest first)</h3>
+    <div id="trackList"></div>
+  </section>
+</main>
+<footer>
+  Data by CoinGecko API. PoolScout is a risk-screening agent, not financial advice.
+  Green means no structural red flags in the cited data — new Solana pools can still go to zero.
+  Phantom connect is read-only: it imports your holdings into the watchlist, never signs or trades.
+</footer>
+
+<script>
+"use strict";
+// Token names/symbols are attacker-controlled on Solana — escape everything.
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g,
+  (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const usd = (v) => v === null || v === undefined ? "—"
+  : v >= 1e6 ? "$" + (v/1e6).toFixed(2) + "M"
+  : v >= 1e3 ? "$" + (v/1e3).toFixed(1) + "k" : "$" + Number(v).toFixed(2);
+const dot = (light) => light === "red" ? "🔴" : light === "yellow" ? "🟡" : "🟢";
+const $ = (id) => document.getElementById(id);
+// Static REPLAY build (GitHub Pages): no server, no key. Every route is
+// answered from demo-replay.json — real data captured from the live agent.
+let fixturePromise = null;
+const loadFixture = () => fixturePromise ??= fetch("demo-replay.json").then((r) => {
+  if (!r.ok) throw new Error("demo-replay.json HTTP " + r.status);
+  return r.json();
+});
+async function api(path, options) {
+  const fx = await loadFixture();
+  const url = new URL(path, "http://static.invalid");
+  const cap = { replay: true, capturedAt: fx.capturedAt };
+  if (url.pathname === "/api/meta")
+    return { mode: "replay", capturedAt: fx.capturedAt, attribution: "Data by CoinGecko API" };
+  if (url.pathname === "/api/radar") return { ...fx.scan, ...cap };
+  if (url.pathname === "/api/dd") {
+    const address = url.searchParams.get("address") ?? "";
+    const memo = fx.memos.find((m) => m.address === address) ?? fx.memos[0];
+    return { ...memo, ...cap };
+  }
+  if (url.pathname === "/api/brief") return { ...fx.brief, ...cap };
+  if (url.pathname === "/api/track-record")
+    return { ...fx.trackRecord, recent: fx.trackRecent ?? [], ...cap };
+  if (url.pathname === "/api/sentinel" || url.pathname === "/api/watchlist")
+    return { watchlist: [], state: {}, alerts: [], runs: [], ...cap,
+             attribution: "Data by CoinGecko API" };
+  if (url.pathname === "/api/wallet/report")
+    return { ...fx.wallet, ...cap,
+             note: "REPLAY of a captured sample wallet — run live mode with " +
+                   "your own CoinGecko key for real balances/PnL." };
+  return { ...cap, note: "Static REPLAY is read-only; live actions need " +
+                         "the local server + API key (see README)." };
+}
+const post = (path, data) => api(path, { method:"POST",
+  headers:{ "content-type":"application/json" }, body: JSON.stringify(data ?? {}) });
+
+// --- tabs ---
+document.querySelectorAll("nav button").forEach((btn) => {
+  btn.onclick = () => {
+    document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("active", b === btn));
+    for (const v of ["radar","dd","brief","sentinel","wallet","track"])
+      $("view-" + v).hidden = v !== btn.dataset.view;
+    if (btn.dataset.view === "brief") loadBrief();
+    if (btn.dataset.view === "sentinel") loadSentinel();
+    if (btn.dataset.view === "track") loadTrack();
+  };
+});
+const showView = (name) =>
+  document.querySelector(`nav button[data-view="${name}"]`).click();
+
+// --- radar ---
+async function loadRadar(fresh = false) {
+  $("radarMeta").textContent = "Scanning newest Solana pools (CoinGecko onchain megafilter)…";
+  try {
+    const scan = await api("/api/radar?pages=2" + (fresh ? "&fresh=1" : ""));
+    const counts = { red:0, yellow:0, green:0 };
+    scan.pools.forEach((p) => counts[p.light]++);
+    $("radarMeta").textContent =
+      `${scan.poolCount} newest pools · scanned ${scan.scannedAt} · 🔴 ${counts.red} 🟡 ${counts.yellow} 🟢 ${counts.green} · Data by CoinGecko API`;
+    $("radarList").innerHTML = scan.pools.map((p) => `
+      <div class="card pool" data-token="${esc(p.baseToken)}" data-pool="${esc(p.poolAddress)}">
+        <div class="score ${esc(p.light)}">${dot(p.light)} ${p.score}</div>
+        <div>
+          <strong>${esc(p.name ?? "?")}</strong>
+          <span class="muted">age ${p.ageMinutes === null ? "?" : p.ageMinutes.toFixed(0) + "m"}
+            · liq ${usd(p.reserveUsd)} · FDV ${usd(p.fdvUsd)}
+            · vol1h ${usd(p.volumeH1Usd)} · traders ${p.uniqueTradersH1 ?? "—"}
+            · ${esc(p.dex ?? "")}</span>
+          <div class="signals">${p.signals.map((s) => `+${s.points} ${esc(s.reason)}`).join("; ")}</div>
+        </div>
+      </div>`).join("");
+    document.querySelectorAll(".pool").forEach((el) => {
+      el.onclick = () => { showView("dd"); runDd(el.dataset.token, el.dataset.pool); };
+    });
+  } catch (e) { $("radarMeta").textContent = "Radar failed: " + e.message; }
+}
+$("refreshRadar").onclick = () => loadRadar(true);
+
+// --- due diligence ---
+async function runDd(address, pool) {
+  if (!address) return;
+  $("ddAddress").value = address;
+  $("ddResult").innerHTML = '<p class="muted">Running diligence (token info + top holders)…</p>';
+  try {
+    const q = "/api/dd?address=" + encodeURIComponent(address) +
+      (pool ? "&pool=" + encodeURIComponent(pool) : "");
+    const dd = await api(q);
+    const icon = { pass:"✅", warn:"⚠️", fail:"🔴", unknown:"❔" };
+    $("ddResult").innerHTML = `
+      <div class="card">
+        <div class="score ${esc(dd.light)}" style="text-align:left">${dot(dd.light)} ${dd.score}/100
+          <span style="font-size:16px">${esc(dd.token.name ?? "?")} (${esc(dd.token.symbol ?? "?")})</span></div>
+        <p>${esc(dd.verdict)}</p>
+        <p class="muted">Token <code>${esc(dd.address)}</code> · fetched ${esc(dd.fetchedAt)} · Data by CoinGecko API</p>
+        <div class="row"><button class="btn" id="ddWatch">👁 Watch this token (sentinel)</button></div>
+        <table><tr><th></th><th>Check</th><th>Points</th><th>Evidence</th><th>Source</th></tr>
+        ${dd.findings.map((f) => `<tr><td>${icon[f.verdict] ?? ""}</td><td>${esc(f.check)}</td>
+          <td>+${f.points}</td><td>${esc(f.evidence)}</td><td><code>${esc(f.source)}</code></td></tr>`).join("")}
+        </table>
+        <h4>Top holders</h4>
+        ${dd.holders.holders.length
+          ? "<table><tr><th>#</th><th>Address</th><th>Label</th><th>Share</th></tr>" +
+            dd.holders.holders.slice(0,10).map((h) => `<tr><td>${h.rank ?? ""}</td>
+              <td><code>${esc(h.address)}</code></td><td>${esc(h.label ?? "")}</td>
+              <td>${h.percentage === null ? "—" : h.percentage.toFixed(2) + "%"}</td></tr>`).join("") + "</table>"
+          : '<p class="muted">No top-holder rows returned yet.</p>'}
+      </div>`;
+    $("ddWatch").onclick = () => {
+      $("ddWatch").textContent = "👁 Sentinel watchlist runs in live mode (see README)";
+    };
+  } catch (e) { $("ddResult").innerHTML = '<p class="red">Diligence failed: ' + esc(e.message) + "</p>"; }
+}
+$("ddRun").onclick = () => runDd($("ddAddress").value.trim());
+
+// --- daily brief ---
+async function loadBrief() {
+  try {
+    const b = await api("/api/brief");
+    const poolRow = (p) => `<div class="card pool" data-token="${esc(p.baseToken)}" data-pool="${esc(p.poolAddress)}">
+      <div class="score ${esc(p.light)}">${dot(p.light)} ${p.score}</div>
+      <div><strong>${esc(p.name ?? "?")}</strong>
+      <span class="muted">liq ${usd(p.reserveUsd)} · FDV ${usd(p.fdvUsd)} · traders ${p.uniqueTradersH1 ?? "—"}</span>
+      <div class="signals">${esc(p.topSignal ?? "")}</div></div></div>`;
+    $("briefResult").innerHTML = `
+      <div class="card"><h3 style="margin-top:0">Daily brief</h3>
+        <p>${esc(b.headline)}</p>
+        <p class="muted">Scan ${esc(b.scanAt ?? "—")} · sentinel watching ${b.sentinel.watching} token(s),
+          ${b.sentinel.alertsToday} alert(s) today · Data by CoinGecko API</p></div>
+      <h3>Reddest pools</h3>${b.reddest.map(poolRow).join("")}
+      <h3>Calmest pools</h3>${b.calmest.map(poolRow).join("")}
+      <p class="muted">${esc(b.disclaimer)}</p>`;
+    document.querySelectorAll("#briefResult .pool").forEach((el) => {
+      el.onclick = () => { showView("dd"); runDd(el.dataset.token, el.dataset.pool); };
+    });
+  } catch (e) { $("briefResult").innerHTML = '<p class="red">Brief failed: ' + esc(e.message) + "</p>"; }
+}
+
+// --- sentinel ---
+async function loadSentinel() {
+  try {
+    const s = await api("/api/sentinel");
+    $("sentinelMeta").textContent =
+      `watching ${s.watchlist.length} · last run ${s.runs[0]?.at ?? "never"} · Data by CoinGecko API`;
+    $("watchList").innerHTML = s.watchlist.length ? s.watchlist.map((w) => {
+      const st = s.state[w.address];
+      return `<div class="card"><strong>${esc(st?.symbol ?? w.label ?? "?")}</strong>
+        <code>${esc(w.address)}</code> <span class="muted">via ${esc(w.source)}</span>
+        ${st ? `<div class="muted">price $${esc(st.priceUsd ?? "—")} · deepest-pool liq ${usd(st.reserveUsd)}
+          · holders ${st.holderCount ?? "—"} · top-1 ex-custody ${st.top1ExCustodyPct?.toFixed(2) ?? "—"}%
+          · checked ${esc(st.checkedAt)}</div>` : '<div class="muted">not checked yet</div>'}
+        <div class="row" style="margin:8px 0 0">
+          <button class="btn" data-dd="${esc(w.address)}">Diligence</button>
+          <button class="btn" data-remove="${esc(w.address)}">Remove</button></div></div>`;
+    }).join("") : '<p class="muted">Empty — add a token, watch one from a DD memo, or connect Phantom to import holdings.</p>';
+    $("alertList").innerHTML = s.alerts.length ? s.alerts.map((a) => `
+      <div class="card alert-${esc(a.severity)}"><strong>${esc(a.symbol ?? a.address)}</strong>
+        ${esc(a.type)} — ${esc(a.message)}
+        <div class="muted">${esc(a.at)} · source <code>${esc(a.source)}</code></div></div>`).join("")
+      : '<p class="muted">No alerts yet. The sentinel polls every few minutes and logs liquidity drains, price moves, authority changes, and concentration spikes here.</p>';
+    document.querySelectorAll("[data-dd]").forEach((b) =>
+      b.onclick = () => { showView("dd"); runDd(b.dataset.dd); });
+    document.querySelectorAll("[data-remove]").forEach((b) =>
+      b.onclick = async () => { await post("/api/watchlist/remove", { address: b.dataset.remove }); loadSentinel(); });
+  } catch (e) { $("sentinelMeta").textContent = "Sentinel failed: " + e.message; }
+}
+$("watchAdd").onclick = async () => {
+  try {
+    await post("/api/watchlist", { address: $("watchAddress").value.trim() });
+    $("watchAddress").value = ""; loadSentinel();
+  } catch (e) { $("sentinelMeta").textContent = e.message; }
+};
+$("sentinelCheck").onclick = async () => {
+  $("sentinelMeta").textContent = "Checking watchlist…";
+  try { await post("/api/sentinel/check"); loadSentinel(); }
+  catch (e) { $("sentinelMeta").textContent = "Check failed: " + e.message; }
+};
+
+// --- track record (outcome ledger) ---
+async function loadTrack() {
+  try {
+    const t = await api("/api/track-record");
+    $("trackMeta").textContent =
+      `${t.poolsRecorded} pools recorded at T0 since ${t.firstT0 ?? "—"} · ${t.trackedPools} tracked ` +
+      `(stratified sample, up to 2 per light per scan) · ${t.outcomesRecorded} outcomes recorded · ` +
+      `${t.outcomesPending} pending · Data by CoinGecko API`;
+    const pct = (v) => v === null ? "—" : v.toFixed(1) + "%";
+    $("trackStats").innerHTML =
+      "<table><tr><th>Light at T0</th><th>Tracked</th><th>+1h dead / n</th><th>+6h dead / n</th><th>+24h dead / n</th><th>+24h death rate</th><th>+24h survival</th></tr>" +
+      ["red","yellow","green"].map((light) => {
+        const b = t.byLight[light];
+        const cell = (h) => `${b.horizons[h].dead} / ${b.horizons[h].n}` +
+          (b.horizons[h].unknown ? ` (+${b.horizons[h].unknown} unknown)` : "");
+        return `<tr><td>${dot(light)} ${light}</td><td>${b.tracked}</td><td>${cell("1h")}</td>` +
+          `<td>${cell("6h")}</td><td>${cell("24h")}</td>` +
+          `<td>${pct(b.horizons["24h"].deathRatePct)}</td><td>${pct(b.horizons["24h"].survivalRatePct)}</td></tr>`;
+      }).join("") + "</table>";
+    $("trackMethod").textContent = t.methodology +
+      " Scores are PoolScout's own heuristic, not a CoinGecko field.";
+    const outcome = (o) => !o ? '<span class="muted">pending</span>'
+      : o.status === "dead" ? `<span class="red">💀 dead</span> <span class="muted">${esc(o.reason)}</span>`
+      : o.status === "survived" ? `<span class="green">✅ survived</span> <span class="muted">liq ${usd(o.reserveUsd)}` +
+          (o.reserveChangePct === null ? "" : ` (${o.reserveChangePct >= 0 ? "+" : ""}${o.reserveChangePct.toFixed(1)}%)`) + "</span>"
+      : `<span class="yellow">❔ unknown</span> <span class="muted">${esc(o.reason)}</span>`;
+    $("trackList").innerHTML = t.recent.length ? t.recent.map((r) => `
+      <div class="card">
+        <strong>${dot(r.light)} ${r.score} · ${esc(r.name ?? "?")}</strong>
+        <span class="muted">T0 ${esc(r.scannedAt)} · liq at T0 ${usd(r.reserveUsd)} · FDV ${usd(r.fdvUsd)}</span>
+        <div class="muted">pool <code>${esc(r.poolAddress)}</code></div>
+        <table><tr><th>+1h</th><th>+6h</th><th>+24h</th></tr>
+        <tr><td>${outcome(r.outcomes["1h"])}</td><td>${outcome(r.outcomes["6h"])}</td><td>${outcome(r.outcomes["24h"])}</td></tr></table>
+      </div>`).join("")
+      : '<p class="muted">No tracked pools yet — the ledger starts recording with the next radar scan.</p>';
+  } catch (e) { $("trackMeta").textContent = "Track record failed: " + e.message; }
+}
+
+// --- wallet balances + PnL (Analyst endpoints, proxied server-side) ---
+async function runWallet(address) {
+  if (!address) return;
+  $("walletAddress").value = address;
+  $("walletResult").innerHTML = '<p class="muted">Fetching balances + PnL (CoinGecko Analyst wallet endpoints)…</p>';
+  try {
+    const r = await post("/api/wallet/report", { address });
+    const b = r.balances, p = r.pnl;
+    const pnl = (v) => v === null || v === undefined ? "—"
+      : `<span class="${v >= 0 ? "green" : "red"}">${v >= 0 ? "+" : "−"}$${Math.abs(v).toFixed(2)}</span>`;
+    $("walletResult").innerHTML = `
+      <div class="card">
+        <h3 style="margin-top:0">👛 Wallet <code>${esc(r.address)}</code></h3>
+        <p>Holdings value <strong>${usd(b.totalValueUsd)}</strong> across ${b.totalHoldings} token(s)
+          · realized PnL ${pnl(p.totalRealizedPnlUsd)} · unrealized ${pnl(p.totalUnrealizedPnlUsd)}
+          · ${p.totalTokensTraded} token(s) traded</p>
+        <p class="muted">Fetched ${esc(r.fetchedAt)}${r.replay ? " · REPLAY sample captured " + esc(r.capturedAt) : ""}
+          · Data by CoinGecko API · sources
+          <code>GET /onchain/wallets/{address}/balances</code> +
+          <code>GET /onchain/wallets/{address}/pnl</code></p>
+        ${r.note ? `<p class="muted">${esc(r.note)}</p>` : ""}
+        <h4>Holdings</h4>
+        ${b.holdings.length
+          ? "<table><tr><th>Token</th><th>Balance</th><th>Value</th><th>Price</th><th>24h</th></tr>" +
+            b.holdings.slice(0, 20).map((h) => `<tr><td><strong>${esc(h.symbol ?? "?")}</strong>
+              <span class="muted">${esc(h.name ?? "")}</span></td>
+              <td>${h.balance ?? "—"}</td><td>${usd(h.valueUsd)}</td><td>${usd(h.priceUsd)}</td>
+              <td>${h.priceChangeH24Pct === null ? "—" : h.priceChangeH24Pct.toFixed(2) + "%"}</td></tr>`).join("") + "</table>"
+          : '<p class="muted">Empty wallet — no holdings reported.</p>'}
+        <h4>PnL by token (largest |realized| first)</h4>
+        ${p.tokenStats.length
+          ? "<table><tr><th>Token</th><th>Realized</th><th>Unrealized</th><th>Buys</th><th>Sells</th></tr>" +
+            p.tokenStats.slice(0, 20).map((t) => `<tr><td><strong>${esc(t.symbol ?? "?")}</strong></td>
+              <td>${pnl(t.realizedPnlUsd)}</td><td>${pnl(t.unrealizedPnlUsd)}</td>
+              <td>${t.buyCount ?? "—"} (${usd(t.totalBuyUsd)})</td>
+              <td>${t.sellCount ?? "—"} (${usd(t.totalSellUsd)})</td></tr>`).join("") + "</table>"
+          : '<p class="muted">No trades reported for this wallet.</p>'}
+      </div>`;
+  } catch (e) { $("walletResult").innerHTML = '<p class="red">Wallet report failed: ' + esc(e.message) + "</p>"; }
+}
+$("walletRun").onclick = () => runWallet($("walletAddress").value.trim());
+
+// --- Phantom (read-only) ---
+$("phantomBtn").onclick = async () => {
+  alert("This is the static REPLAY demo. Phantom read-only connect + holdings " +
+        "import run in live mode: clone the repo, add your CoinGecko key, " +
+        "node src/cli.mjs serve. The Wallet tab here replays a sample wallet.");
+  return;
+  const provider = window.solana;
+  if (!provider?.isPhantom) {
+    alert("Phantom not detected in this browser. Install Phantom, or add tokens manually in the Sentinel tab — everything else works without a wallet.");
+    return;
+  }
+  try {
+    const resp = await provider.connect(); // address only; never sign/trade
+    const address = resp.publicKey.toString();
+    $("phantomBtn").textContent = "Phantom " + address.slice(0, 4) + "…" + address.slice(-4);
+    const r = await post("/api/wallet/import", { address });
+    alert(`Imported ${r.holdings.length} holding(s); ${r.addedToWatchlist} new token(s) added to the sentinel watchlist. Read-only — no signing, no transactions.`);
+    showView("wallet");
+    runWallet(address);
+  } catch (e) {
+    alert("Phantom connect/import failed: " + e.message);
+  }
+};
+
+loadRadar();
+// Replay mode banner (zero-key demo): say so loudly, with capture time.
+api("/api/meta").then((meta) => {
+  if (meta.mode === "replay") {
+    const banner = $("replayBanner");
+    banner.hidden = false;
+    banner.textContent = "▶ REPLAY — real data captured " + meta.capturedAt +
+      " from the live agent. Zero-key demo, not live. Data by CoinGecko API.";
+  }
+}).catch(() => {});
+// Deep links: #brief, #sentinel, #wallet, #dd=<token-address>
+if (location.hash === "#brief") showView("brief");
+else if (location.hash === "#sentinel") showView("sentinel");
+else if (location.hash === "#wallet") showView("wallet");
+else if (location.hash === "#track") showView("track");
+else if (location.hash.startsWith("#dd=")) {
+  showView("dd");
+  runDd(decodeURIComponent(location.hash.slice(4)));
+}
+</script>
+</body>
+</html>
