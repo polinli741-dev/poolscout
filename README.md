@@ -76,7 +76,7 @@ pool with a quoted price but *no Jupiter route to sell at all*);
 **OHLCV price-path sparkline** + drawdown finding in the diligence page;
 **clickable evidence drawer** on every finding (raw values, endpoint,
 fetch time); sentinel alerts can push to **Telegram/Discord webhooks**
-(URL from `.env` only). Tests now 16, still zero-key.
+(URL from `.env` only). Tests now 17, still zero-key.
 
 ![Radar](screenshots/1-radar.png)
 ![Due diligence](screenshots/2-diligence.png)

@@ -16,7 +16,7 @@
     "demo": "node src/cli.mjs demo",
     "mcp": "node src/cli.mjs mcp",
     "ledger": "node src/cli.mjs ledger",
-    "test": "node --test \"test/*.test.mjs\""
+    "test": "node --test"
   },
   "type": "module",
   "version": "0.5.0"
