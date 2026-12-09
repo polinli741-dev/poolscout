@@ -1,0 +1,1 @@
+{"description":"PoolScout — an autonomous Solana new-pool due-diligence and holdings-sentinel agent powered by CoinGecko onchain data.","engines":{"node":">=20"},"license":"MIT","name":"poolscout","private":true,"scripts":{"radar":"node src/cli.mjs radar","watch":"node src/cli.mjs watch"},"type":"module","version":"0.1.0"}

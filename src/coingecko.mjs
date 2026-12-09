@@ -1,0 +1,78 @@
+// PoolScout — CoinGecko API client.
+// Reads the API key from the environment (loaded from .env by the CLI).
+// The key is never printed, logged, or written to disk by this module.
+
+const DEFAULT_BASE = "https://pro-api.coingecko.com/api/v3";
+
+export function loadEnv(envPath) {
+  // Minimal .env loader: KEY=VALUE lines, no interpolation, no export prefix.
+  // Existing process.env values win.
+  return import("node:fs").then(({ readFileSync, existsSync }) => {
+    if (!existsSync(envPath)) return;
+    for (const line of readFileSync(envPath, "utf8").split("\n")) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith("#")) continue;
+      const eq = trimmed.indexOf("=");
+      if (eq === -1) continue;
+      const key = trimmed.slice(0, eq).trim();
+      const value = trimmed.slice(eq + 1).trim();
+      if (!(key in process.env)) process.env[key] = value;
+    }
+  });
+}
+
+export class CoinGecko {
+  constructor({ apiKey, baseUrl } = {}) {
+    this.apiKey = apiKey ?? process.env.COINGECKO_API_KEY;
+    this.baseUrl = (baseUrl ?? process.env.COINGECKO_BASE_URL ?? DEFAULT_BASE)
+      .replace(/\/$/, "");
+    if (!this.apiKey) {
+      throw new Error(
+        "COINGECKO_API_KEY is not set. Copy .env.example to .env and add your key.",
+      );
+    }
+    this.calls = 0;
+  }
+
+  async get(path, params = {}) {
+    const url = new URL(this.baseUrl + path);
+    for (const [k, v] of Object.entries(params)) {
+      if (v !== undefined && v !== null) url.searchParams.set(k, String(v));
+    }
+    this.calls += 1;
+    const res = await fetch(url, {
+      headers: {
+        "x-cg-pro-api-key": this.apiKey,
+        accept: "application/json",
+      },
+    });
+    if (!res.ok) {
+      const body = (await res.text()).slice(0, 200);
+      throw new Error(`CoinGecko ${path} -> HTTP ${res.status}: ${body}`);
+    }
+    return res.json();
+  }
+
+  // Analyst-exclusive onchain megafilter: screen pools across networks with
+  // server-side filters (creation time, liquidity, volume, ...).
+  megafilterPools({ network = "solana", sort = "pool_created_at_desc", page = 1, ...filters } = {}) {
+    return this.get("/onchain/pools/megafilter", {
+      networks: network,
+      sort,
+      page,
+      ...filters,
+    });
+  }
+
+  newPools({ network = "solana", page = 1 } = {}) {
+    return this.get(`/onchain/networks/${network}/new_pools`, { page });
+  }
+
+  tokenInfo({ network = "solana", address }) {
+    return this.get(`/onchain/networks/${network}/tokens/${address}/info`);
+  }
+
+  tokenTopHolders({ network = "solana", address }) {
+    return this.get(`/onchain/networks/${network}/tokens/${address}/top_holders`);
+  }
+}
