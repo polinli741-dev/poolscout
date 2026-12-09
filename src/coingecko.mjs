@@ -84,4 +84,22 @@ export class CoinGecko {
   poolByAddress({ network = "solana", address }) {
     return this.get(`/onchain/networks/${network}/pools/${address}`);
   }
+
+  // Analyst-exclusive wallet endpoints: current holdings with USD values,
+  // and realized/unrealized PnL per token. Read-only public chain data —
+  // PoolScout never asks for a signature or a transaction.
+  walletBalances({ address, network = "solana" }) {
+    return this.get(`/onchain/wallets/${address}/balances`, { networks: network });
+  }
+
+  walletPnl({ address, network = "solana" }) {
+    return this.get(`/onchain/wallets/${address}/pnl`, { networks: network });
+  }
+
+  // Recent trades for a token (newest first): the wash-trading forensics
+  // feed. Each row carries the trader wallet, side, USD volume and
+  // CoinGecko's own is_anomalous flag.
+  tokenTrades({ network = "solana", address }) {
+    return this.get(`/onchain/networks/${network}/tokens/${address}/trades`);
+  }
 }

@@ -9,6 +9,9 @@
 //   node src/cli.mjs ledger              outcome-ledger track record (stats)
 //   node src/cli.mjs ledger --revisit    record due 1h/6h/24h outcomes now
 //   node src/cli.mjs ledger --export     write docs/track-record.json summary
+//   node src/cli.mjs wallet <address>    balances + PnL report (Analyst)
+//   node src/cli.mjs demo [--serve]      zero-key replay of captured real data
+//   node src/cli.mjs mcp                 MCP server on stdio (3 tools)
 // Snapshots/memos/logs land in data/ (gitignored).
 
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -17,9 +20,12 @@ import { fileURLToPath } from "node:url";
 import { CoinGecko, loadEnv } from "./coingecko.mjs";
 import { scanNewPools } from "./radar.mjs";
 import { diligenceForToken, renderMemo } from "./diligence.mjs";
-import { serve } from "./server.mjs";
-import { SentinelStore, runSentinelCheck } from "./sentinel.mjs";
+import { serve, serveReplay } from "./server.mjs";
+import { SentinelStore, isSolanaAddress, runSentinelCheck } from "./sentinel.mjs";
 import { Ledger } from "./ledger.mjs";
+import { walletReport, renderWalletReport } from "./wallet.mjs";
+import { loadReplayFixture, renderReplay } from "./replay.mjs";
+import { serveMcp } from "./mcp.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -115,10 +121,32 @@ async function runDiligence(cg) {
   saveMemo(dd);
 }
 
+// demo and mcp must work with no key at all; only live commands build a
+// CoinGecko client (which throws a clear setup message without one).
+if (command === "demo") {
+  if (args.includes("--serve")) {
+    await serveReplay();
+    await new Promise(() => {}); // serve until Ctrl+C; never fall through
+  }
+  console.log(renderReplay(loadReplayFixture()));
+  process.exit(0);
+}
+if (command === "mcp") {
+  await serveMcp();
+  process.exit(0);
+}
+
 await loadEnv(join(root, ".env"));
 const cg = new CoinGecko();
 
-if (command === "radar") {
+if (command === "wallet") {
+  const address = args[1];
+  if (!isSolanaAddress(address ?? "")) {
+    console.error("usage: node src/cli.mjs wallet <solana-address>");
+    process.exit(1);
+  }
+  console.log(renderWalletReport(await walletReport(cg, address)));
+} else if (command === "radar") {
   await runOnce(cg);
 } else if (command === "watch") {
   const minutes = flag("--minutes", 5);
@@ -170,6 +198,6 @@ if (command === "radar") {
     console.log(`exported: ${file}`);
   }
 } else {
-  console.error(`unknown command: ${command} (use radar | watch | dd | serve | sentinel | ledger)`);
+  console.error(`unknown command: ${command} (use radar | watch | dd | serve | sentinel | ledger | wallet | demo | mcp)`);
   process.exit(1);
 }

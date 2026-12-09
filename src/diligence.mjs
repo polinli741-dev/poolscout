@@ -92,14 +92,159 @@ export function normalizeTopHolders(raw) {
   };
 }
 
+// --- Wash-trading forensics over recent trades ---
+// Organic flow: many wallets, mostly one-directional per wallet, volume
+// spread out. Manufactured flow: the same wallets on both sides
+// (ping-pong), one wallet dominating volume, many trades from few wallets,
+// CoinGecko's own is_anomalous flags. Each signal is computed from the raw
+// trade rows and cited; the wash subtotal is capped so it cannot swamp the
+// structural checks.
+export function normalizeTrades(raw) {
+  return (raw?.data ?? []).map((row) => {
+    const a = row.attributes ?? {};
+    return {
+      wallet: a.tx_from_address ?? null,
+      kind: a.kind ?? null,
+      volumeUsd: num(a.volume_in_usd),
+      timestamp: a.block_timestamp ?? null,
+      poolAddress: a.pool_address ?? null,
+      isAnomalous: a.is_anomalous ?? null,
+    };
+  }).filter((t) => t.wallet && (t.kind === "buy" || t.kind === "sell"));
+}
+
+export function analyzeWashTrading(trades, { poolReserveUsd = null } = {}) {
+  const byWallet = new Map();
+  let totalVolume = 0, buyVolume = 0, sellVolume = 0, anomalous = 0;
+  for (const t of trades) {
+    const vol = t.volumeUsd ?? 0;
+    totalVolume += vol;
+    if (t.kind === "buy") buyVolume += vol; else sellVolume += vol;
+    if (t.isAnomalous === true) anomalous += 1;
+    const w = byWallet.get(t.wallet) ?? { buys: 0, sells: 0, buyVol: 0, sellVol: 0, trades: 0 };
+    w.trades += 1;
+    if (t.kind === "buy") { w.buys += 1; w.buyVol += vol; }
+    else { w.sells += 1; w.sellVol += vol; }
+    byWallet.set(t.wallet, w);
+  }
+  const wallets = [...byWallet.entries()];
+  const bothSides = wallets.filter(([, w]) => w.buys > 0 && w.sells > 0);
+  // Ping-pong volume: for wallets on both sides, twice the smaller side is
+  // the volume that could be self-dealing round trips.
+  const pingPongVolume = bothSides.reduce(
+    (s, [, w]) => s + 2 * Math.min(w.buyVol, w.sellVol), 0);
+  const topWallet = wallets.sort(
+    (a, b) => (b[1].buyVol + b[1].sellVol) - (a[1].buyVol + a[1].sellVol))[0] ?? null;
+  const share = (v) => (totalVolume > 0 ? (v / totalVolume) * 100 : null);
+  return {
+    sampleTrades: trades.length,
+    uniqueWallets: byWallet.size,
+    totalVolumeUsd: totalVolume,
+    buyVolumeUsd: buyVolume,
+    sellVolumeUsd: sellVolume,
+    bothSidesWallets: bothSides.length,
+    pingPongVolumeUsd: pingPongVolume,
+    pingPongSharePct: share(pingPongVolume),
+    topWalletAddress: topWallet?.[0] ?? null,
+    topWalletSharePct: topWallet
+      ? share(topWallet[1].buyVol + topWallet[1].sellVol) : null,
+    tradesPerWallet: byWallet.size ? trades.length / byWallet.size : null,
+    anomalousTrades: anomalous,
+    anomalousSharePct: trades.length ? (anomalous / trades.length) * 100 : null,
+    // Turnover vs pool depth: volume many times the reserve in a short
+    // window is hard to explain with organic flow alone.
+    volumeToReserveRatio:
+      poolReserveUsd && poolReserveUsd > 0 ? totalVolume / poolReserveUsd : null,
+    newestTradeAt: trades[0]?.timestamp ?? null,
+    oldestTradeAt: trades[trades.length - 1]?.timestamp ?? null,
+  };
+}
+
+const WASH_CAP = 25;
+
+function washFindings(wash, add, source) {
+  if (!wash || wash.sampleTrades === 0) {
+    add("wash trading", "unknown", 5,
+      "recent-trades endpoint returned no trades — flow authenticity cannot be verified",
+      source);
+    return;
+  }
+  const n = wash.sampleTrades;
+  const base = `last ${n} trades: ${wash.uniqueWallets} unique wallets, ` +
+    `volume ${usd(wash.totalVolumeUsd)} (buys ${usd(wash.buyVolumeUsd)}, sells ${usd(wash.sellVolumeUsd)})`;
+  let washPoints = 0;
+  const cap = (points) => {
+    const allowed = Math.max(0, Math.min(points, WASH_CAP - washPoints));
+    washPoints += allowed;
+    return allowed;
+  };
+  // Ping-pong (same wallets both sides) — needs a real sample to judge.
+  if (n >= 20 && wash.pingPongSharePct !== null) {
+    const s = wash.pingPongSharePct;
+    if (s >= 50) add("wash trading: ping-pong wallets", "fail", cap(15),
+      `${base}; ${wash.bothSidesWallets} wallet(s) traded both sides and up to ` +
+      `${s.toFixed(1)}% of volume is round-trip (ping-pong) flow`, source);
+    else if (s >= 30) add("wash trading: ping-pong wallets", "warn", cap(10),
+      `${base}; ${wash.bothSidesWallets} wallet(s) traded both sides, ` +
+      `${s.toFixed(1)}% of volume is round-trip flow`, source);
+    else if (s >= 15) add("wash trading: ping-pong wallets", "warn", cap(5),
+      `${base}; ${wash.bothSidesWallets} wallet(s) traded both sides, ` +
+      `${s.toFixed(1)}% of volume is round-trip flow`, source);
+    else add("wash trading: ping-pong wallets", "pass", 0,
+      `${base}; only ${s.toFixed(1)}% of volume is both-sides round-trip flow`, source);
+  } else {
+    add("wash trading: ping-pong wallets", "unknown", cap(5),
+      `${base} — sample under 20 trades, too small to judge flow authenticity`, source);
+  }
+  // One wallet dominating volume.
+  if (wash.topWalletSharePct !== null && n >= 10) {
+    const s = wash.topWalletSharePct;
+    if (s >= 40) add("wash trading: dominant wallet", "warn", cap(10),
+      `top wallet ${wash.topWalletAddress} is ${s.toFixed(1)}% of recent volume`, source);
+    else if (s >= 25) add("wash trading: dominant wallet", "warn", cap(5),
+      `top wallet ${wash.topWalletAddress} is ${s.toFixed(1)}% of recent volume`, source);
+    else add("wash trading: dominant wallet", "pass", 0,
+      `top wallet is ${s.toFixed(1)}% of recent volume (spread across ${wash.uniqueWallets} wallets)`,
+      source);
+  }
+  // Many trades, few wallets.
+  if (wash.tradesPerWallet !== null && n >= 20) {
+    if (wash.tradesPerWallet >= 5 && wash.uniqueWallets < 20)
+      add("wash trading: trades per wallet", "warn", cap(10),
+        `${wash.tradesPerWallet.toFixed(1)} trades per wallet across only ` +
+        `${wash.uniqueWallets} wallets — flow is concentrated, not broad`, source);
+    else if (wash.tradesPerWallet >= 3)
+      add("wash trading: trades per wallet", "warn", cap(5),
+        `${wash.tradesPerWallet.toFixed(1)} trades per wallet (${wash.uniqueWallets} wallets)`,
+        source);
+  }
+  // CoinGecko's own anomaly flags.
+  if (wash.anomalousTrades > 0) {
+    const s = wash.anomalousSharePct ?? 0;
+    add("wash trading: anomalous trades", s >= 10 ? "warn" : "pass",
+      s >= 10 ? cap(10) : 0,
+      `${wash.anomalousTrades}/${n} trades flagged is_anomalous=true by CoinGecko (${s.toFixed(1)}%)`,
+      source);
+  }
+  // Turnover vs pool depth.
+  if (wash.volumeToReserveRatio !== null && wash.volumeToReserveRatio >= 3) {
+    add("wash trading: volume vs liquidity", "warn", cap(5),
+      `recent-trade volume ${usd(wash.totalVolumeUsd)} is ` +
+      `${wash.volumeToReserveRatio.toFixed(1)}x the pool liquidity reserve — ` +
+      `turnover this high vs depth suggests churn, not accumulation`, source);
+  }
+}
+
 // pool: a normalized radar pool (src/radar.mjs) or null for address-only DD.
-export function assessDiligence({ token, holders, pool = null }) {
+// wash: analyzeWashTrading() output, or null when trades were not fetched.
+export function assessDiligence({ token, holders, pool = null, wash = null }) {
   const findings = [];
   const add = (check, verdict, points, evidence, source) =>
     findings.push({ check, verdict, points, evidence, source });
   const INFO = "GET /onchain/networks/solana/tokens/{address}/info";
   const HOLDERS = "GET /onchain/networks/solana/tokens/{address}/top_holders";
   const MEGA = "GET /onchain/pools/megafilter?networks=solana";
+  const TRADES = "GET /onchain/networks/solana/tokens/{address}/trades";
 
   // --- Authorities: can supply be inflated / wallets frozen? ---
   if (token.mintAuthority) {
@@ -204,6 +349,9 @@ export function assessDiligence({ token, holders, pool = null }) {
     }
   }
 
+  // --- Wash trading (recent-trades forensics) ---
+  washFindings(wash, add, TRADES);
+
   // --- Identity / reputation context ---
   if (token.gtScore !== null) {
     add("GT score", token.gtScore < 30 ? "warn" : "pass", token.gtScore < 30 ? 5 : 0,
@@ -225,15 +373,22 @@ export function assessDiligence({ token, holders, pool = null }) {
 
 export async function diligenceForToken(cg, address, { pool = null, network = "solana" } = {}) {
   const fetchedAt = new Date().toISOString();
-  const [infoRaw, holdersRaw] = await Promise.all([
+  const [infoRaw, holdersRaw, tradesRaw] = await Promise.all([
     cg.tokenInfo({ network, address }),
     cg.tokenTopHolders({ network, address }),
+    // Trades feed wash forensics; a failure there must not sink the memo —
+    // it becomes an explicit "unknown" finding instead.
+    cg.tokenTrades({ network, address }).catch(() => null),
   ]);
   const token = normalizeTokenInfo(infoRaw);
   const holders = normalizeTopHolders(holdersRaw);
-  const assessment = assessDiligence({ token, holders, pool });
+  const wash = tradesRaw
+    ? analyzeWashTrading(normalizeTrades(tradesRaw),
+        { poolReserveUsd: pool?.reserveUsd ?? null })
+    : null;
+  const assessment = assessDiligence({ token, holders, pool, wash });
   return {
-    fetchedAt, network, address, token, holders, pool,
+    fetchedAt, network, address, token, holders, pool, wash,
     ...assessment,
     apiCalls: cg.calls,
     attribution: "Data by CoinGecko API",
@@ -275,6 +430,22 @@ export function renderMemo(dd) {
             `- #${h.rank} \`${h.address}\`${h.label ? ` (${h.label})` : ""} — ${pct(h.percentage)}`),
         ].join("\n")
       : `No top-holder rows returned yet (source: \`GET /onchain/networks/solana/tokens/{address}/top_holders\`).`,
+    ``,
+    `## Wash-trading forensics`,
+    ``,
+    dd.wash && dd.wash.sampleTrades
+      ? `Last ${dd.wash.sampleTrades} trades (${dd.wash.oldestTradeAt ?? "?"} → ` +
+        `${dd.wash.newestTradeAt ?? "?"}): ${dd.wash.uniqueWallets} unique wallets, ` +
+        `volume ${usd(dd.wash.totalVolumeUsd)}, both-sides wallets ` +
+        `${dd.wash.bothSidesWallets}, round-trip volume share ` +
+        `${dd.wash.pingPongSharePct?.toFixed(1) ?? "—"}%, top-wallet share ` +
+        `${dd.wash.topWalletSharePct?.toFixed(1) ?? "—"}%, anomalous ` +
+        `${dd.wash.anomalousTrades} (source: ` +
+        `\`GET /onchain/networks/solana/tokens/{address}/trades\`). ` +
+        `Wash findings above are capped at +${WASH_CAP} points total.`
+      : `No recent trades returned (source: ` +
+        `\`GET /onchain/networks/solana/tokens/{address}/trades\`) — ` +
+        `flow authenticity unverified, scored as unknown.`,
     ``,
     `> PoolScout is a risk-screening agent, not financial advice. ` +
       `A green light means no structural red flags in the cited data — new Solana pools can still go to zero.`,

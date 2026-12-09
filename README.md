@@ -11,6 +11,26 @@ carries its source.
 
 > Built for the CoinGecko × Superteam **Long Tail** hackathon (AI Agents track).
 
+## Judge path — 60–90 seconds, zero key
+
+No CoinGecko key handy? You can still verify the whole product:
+
+```sh
+git clone <this-repo> && cd poolscout   # Node ≥ 20, zero dependencies
+node src/cli.mjs demo            # REPLAY of real captured data: radar board,
+                                 # cited DD memos (incl. wash forensics),
+                                 # wallet balances/PnL, track record
+node src/cli.mjs demo --serve    # same replay in the web UI → http://127.0.0.1:8787
+                                 # click a red pool → DD memo; Track record tab
+                                 # shows T0 scores vs 1h/6h/24h outcomes
+```
+
+Every replay screen is labeled **REPLAY** with its capture timestamp —
+real data from the live agent, never dressed up as live. With your own
+key (`cp .env.example .env`), `node src/cli.mjs serve` runs the identical
+UI on live data: fresh radar scan → click any pool for its cited memo →
+connect Phantom (read-only) for balances/PnL + sentinel watchlist.
+
 ## Status
 
 Day 1 (2026-12-09): repository skeleton + live new-pool radar.
@@ -28,6 +48,10 @@ recorded at T0 and a stratified sample is auto-revisited at +1h/+6h/+24h
 so the agent publishes whether its own red/yellow/green calls were
 right. Collection started 2026-12-09 02:40 UTC and runs continuously
 with `serve` (see "Track record" below).
+Day 6 (2026-12-09): wallet balances/PnL (Analyst-exclusive endpoints,
+Phantom read-only), wash-trading forensics in every DD memo (recent-trades
+ping-pong/dominant-wallet/anomaly analysis), zero-key replay demo, and an
+MCP server (`poolscout_radar` / `poolscout_dd` / `poolscout_track_record`).
 
 ![Radar](screenshots/1-radar.png)
 ![Due diligence](screenshots/2-diligence.png)
@@ -53,18 +77,23 @@ node src/cli.mjs sentinel --minutes 5  # poll the watchlist every 5 minutes
 node src/cli.mjs ledger              # track record: T0 scores vs 1h/6h/24h outcomes
 node src/cli.mjs ledger --revisit    # record every due outcome now
 node src/cli.mjs ledger --export     # export summary to docs/track-record.json
+node src/cli.mjs wallet <address>    # balances + PnL report for any wallet
+node src/cli.mjs demo [--serve]      # zero-key replay (no .env needed)
+node src/cli.mjs mcp                 # MCP server on stdio (see below)
 ```
 
-The web UI (zero dependencies, served by Node on localhost) has four views:
+The web UI (zero dependencies, served by Node on localhost) has six views:
 **Radar** (newest pools, red/yellow/green, click a pool for its memo),
 **Due diligence** (paste any token address; every finding cites its
 endpoint), **Daily brief** (risk-board summary, reddest/calmest pools,
-sentinel activity), **Sentinel** (watchlist + alert log), and **Track
-record** (the outcome ledger: how many red pools actually died within
-24h, how many green pools survived, every tracked pool listed). The
-CoinGecko key never reaches the browser — the page talks to a local
-`/api/*` proxy and the key stays in the server process. Deep links work:
-`/#brief`, `/#sentinel`, `/#track`, `/#dd=<token-address>`.
+sentinel activity), **Sentinel** (watchlist + alert log), **Wallet**
+(balances + realized/unrealized PnL for the connected Phantom or any
+pasted address), and **Track record** (the outcome ledger: how many red
+pools actually died within 24h, how many green pools survived, every
+tracked pool listed). The CoinGecko key never reaches the browser — the
+page talks to a local `/api/*` proxy and the key stays in the server
+process. Deep links work: `/#brief`, `/#sentinel`, `/#wallet`, `/#track`,
+`/#dd=<token-address>`.
 
 Each scan prints a red/yellow/green risk board and saves a JSON snapshot to
 `data/` (gitignored) so later stages can diff pools over time. Each `dd` run
@@ -121,10 +150,25 @@ PoolScout is built on CoinGecko's **onchain** endpoints (Analyst plan):
 - **Pool by address** (`GET /onchain/networks/solana/pools/{address}`)
   — the outcome ledger's revisit feed: the same pool re-fetched at
   +1h/+6h/+24h to record what actually happened to it.
+- **Recent trades** (`GET /onchain/networks/solana/tokens/{address}/trades`)
+  — wash-trading forensics in every DD memo: both-sides (ping-pong) wallet
+  volume share, dominant-wallet share, trades-per-wallet concentration,
+  CoinGecko's `is_anomalous` flags, and volume-vs-liquidity turnover.
+  Wash findings are capped at +25 points so they cannot swamp the
+  structural checks; a sample under 20 trades is scored *unknown*, never
+  a pass. (Real catch on day one: a fresh pool whose last 26 trades were
+  95.5% round-trip volume from 2 both-sides wallets.)
+- **Wallet balances + PnL** (`GET /onchain/wallets/{address}/balances`,
+  `GET /onchain/wallets/{address}/pnl`, Analyst-exclusive) — after a
+  read-only Phantom connect (or for any pasted address): holdings with
+  USD values and 24h moves, realized/unrealized PnL totals and per-token
+  stats, each figure citing its endpoint. Holdings also import into the
+  sentinel watchlist, so the agent guards the wallet you actually hold.
 
 The agent polls on an interval (no webhooks) with a small, explicit call
 budget: one radar scan of 40 pools costs 2 API calls; one DD memo costs
-2 calls (token info + top holders), so `dd --from-radar 3` costs 7; one
+3 calls (token info + top holders + recent trades), so
+`dd --from-radar 3` costs 10; one wallet report costs 2 calls; one
 sentinel check costs 3 calls per watched token (pools + info + holders).
 The API key is read from `.env` only — it is never committed, printed,
 logged, or sent to the browser (see `.env.example`).
@@ -145,10 +189,12 @@ PoolScout reads **Solana mainnet onchain data** — DEX pools, tokens, trades,
 and holders — through CoinGecko's onchain endpoints with network id
 `solana`. The web UI also connects a **Phantom wallet read-only**
 (`window.solana.connect()` for the address only — never signing, never
-trading, no custody, no private keys) and imports the wallet's SPL
+trading, no custody, no private keys), shows the wallet's **balances and
+PnL** from CoinGecko's Analyst wallet endpoints, and imports its SPL
 holdings into the sentinel watchlist via a public Solana JSON-RPC
-`getTokenAccountsByOwner` read. No Phantom? Everything else works, and
-tokens can be added to the watchlist manually.
+`getTokenAccountsByOwner` read. No Phantom? Paste any wallet address for
+the same report; everything else works, and tokens can be added to the
+watchlist manually.
 
 ## Risk score (v0)
 
@@ -158,8 +204,10 @@ moves — each printed with its point value so any verdict can be audited.
 🔴 ≥ 60 · 🟡 35–59 · 🟢 < 35. The DD memo uses the same scale with deeper
 checks: live mint authority +25, live freeze authority +20, honeypot +40,
 largest non-custody holder ≥ 50% +25 (≥ 20% +15), unverifiable
-concentration +15, thin/absent liquidity up to +20 — every point printed
-next to the endpoint and value it came from.
+concentration +15, thin/absent liquidity up to +20, wash-trading
+forensics up to +25 (ping-pong volume ≥50% +15, dominant wallet ≥40%
++10, anomalous-trade share ≥10% +10, …) — every point printed next to
+the endpoint and value it came from.
 
 ## Track record — the outcome ledger
 
@@ -211,6 +259,33 @@ including the calls we got wrong.
 > cited DD memos and holdings sentinel are original work built during
 > the hackathon window.
 
+## MCP server
+
+PoolScout is also an MCP server (stdio, zero dependencies) so an AI
+assistant can call the agent directly:
+
+```json
+{ "mcpServers": { "poolscout": {
+  "command": "node", "args": ["src/cli.mjs", "mcp"], "cwd": "<path-to-poolscout>"
+} } }
+```
+
+Tools: **`poolscout_radar`** (newest pools + risk scores),
+**`poolscout_dd`** (cited DD memo for a token address, wash forensics
+included), **`poolscout_track_record`** (outcome-ledger stats — works
+with no API key). The key stays in `.env` on the server side and never
+crosses the MCP wire; without a key the live tools say so and point at
+the zero-key replay instead of failing obscurely.
+
+## Zero-key replay
+
+`fixtures/demo-replay.json` is a snapshot of real data captured from the
+live agent (radar scan, two DD memos, a wallet report, track-record
+stats). `node src/cli.mjs demo` prints it; `demo --serve` browses it in
+the web UI under a REPLAY banner with the capture timestamp. No key, no
+network, no install — a judge can verify radar → memo → wallet → track
+record in about a minute, then repeat it live with their own key.
+
 ## Roadmap
 
 - [x] New-pool radar (megafilter polling + risk score + snapshots)
@@ -219,7 +294,12 @@ including the calls we got wrong.
 - [x] Phantom connect (read-only watchlist import)
 - [x] Holdings sentinel: liquidity/price/authority/concentration alerts
 - [x] Outcome ledger: T0 scores + 1h/6h/24h revisits + track-record page
-- [ ] 24/7 run record (collecting since 2026-12-09) + demo video
+- [x] Wallet balances/PnL (Analyst endpoints) after Phantom read-only connect
+- [x] Wash-trading forensics in DD memos (recent-trades ping-pong analysis)
+- [x] Zero-key replay demo + README judge path
+- [x] MCP server: radar / dd / track-record tools
+- [ ] Online demo deployment + 24/7 run record (collecting since 2026-12-09)
+- [ ] Demo video (≤3 min) + Earn submission
 
 ## License
 

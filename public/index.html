@@ -53,8 +53,10 @@
   <button data-view="dd">Due diligence</button>
   <button data-view="brief">Daily brief</button>
   <button data-view="sentinel">Sentinel</button>
+  <button data-view="wallet">Wallet</button>
   <button data-view="track">Track record</button>
 </nav>
+<div id="replayBanner" hidden style="margin:14px 24px 0;padding:10px 14px;border:1px solid var(--yellow);border-radius:10px;color:var(--yellow);font-size:14px"></div>
 <main>
   <section id="view-radar">
     <div class="row">
@@ -87,6 +89,16 @@
     <div id="watchList"></div>
     <h3>Alerts</h3>
     <div id="alertList"></div>
+  </section>
+  <section id="view-wallet" hidden>
+    <div class="row">
+      <input type="text" id="walletAddress" placeholder="Solana wallet address (or connect Phantom above)…">
+      <button class="btn primary" id="walletRun">Balances + PnL</button>
+    </div>
+    <div id="walletResult"><p class="muted">Read-only wallet report from CoinGecko's Analyst
+      balances/PnL endpoints — holdings value, realized/unrealized PnL, per-token stats,
+      every figure cited. Connecting Phantom fills your address and imports holdings into
+      the sentinel; it never signs or trades.</p></div>
   </section>
   <section id="view-track" hidden>
     <div class="card">
@@ -128,7 +140,7 @@ const post = (path, data) => api(path, { method:"POST",
 document.querySelectorAll("nav button").forEach((btn) => {
   btn.onclick = () => {
     document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("active", b === btn));
-    for (const v of ["radar","dd","brief","sentinel","track"])
+    for (const v of ["radar","dd","brief","sentinel","wallet","track"])
       $("view-" + v).hidden = v !== btn.dataset.view;
     if (btn.dataset.view === "brief") loadBrief();
     if (btn.dataset.view === "sentinel") loadSentinel();
@@ -304,6 +316,48 @@ async function loadTrack() {
   } catch (e) { $("trackMeta").textContent = "Track record failed: " + e.message; }
 }
 
+// --- wallet balances + PnL (Analyst endpoints, proxied server-side) ---
+async function runWallet(address) {
+  if (!address) return;
+  $("walletAddress").value = address;
+  $("walletResult").innerHTML = '<p class="muted">Fetching balances + PnL (CoinGecko Analyst wallet endpoints)…</p>';
+  try {
+    const r = await post("/api/wallet/report", { address });
+    const b = r.balances, p = r.pnl;
+    const pnl = (v) => v === null || v === undefined ? "—"
+      : `<span class="${v >= 0 ? "green" : "red"}">${v >= 0 ? "+" : "−"}$${Math.abs(v).toFixed(2)}</span>`;
+    $("walletResult").innerHTML = `
+      <div class="card">
+        <h3 style="margin-top:0">👛 Wallet <code>${esc(r.address)}</code></h3>
+        <p>Holdings value <strong>${usd(b.totalValueUsd)}</strong> across ${b.totalHoldings} token(s)
+          · realized PnL ${pnl(p.totalRealizedPnlUsd)} · unrealized ${pnl(p.totalUnrealizedPnlUsd)}
+          · ${p.totalTokensTraded} token(s) traded</p>
+        <p class="muted">Fetched ${esc(r.fetchedAt)}${r.replay ? " · REPLAY sample captured " + esc(r.capturedAt) : ""}
+          · Data by CoinGecko API · sources
+          <code>GET /onchain/wallets/{address}/balances</code> +
+          <code>GET /onchain/wallets/{address}/pnl</code></p>
+        ${r.note ? `<p class="muted">${esc(r.note)}</p>` : ""}
+        <h4>Holdings</h4>
+        ${b.holdings.length
+          ? "<table><tr><th>Token</th><th>Balance</th><th>Value</th><th>Price</th><th>24h</th></tr>" +
+            b.holdings.slice(0, 20).map((h) => `<tr><td><strong>${esc(h.symbol ?? "?")}</strong>
+              <span class="muted">${esc(h.name ?? "")}</span></td>
+              <td>${h.balance ?? "—"}</td><td>${usd(h.valueUsd)}</td><td>${usd(h.priceUsd)}</td>
+              <td>${h.priceChangeH24Pct === null ? "—" : h.priceChangeH24Pct.toFixed(2) + "%"}</td></tr>`).join("") + "</table>"
+          : '<p class="muted">Empty wallet — no holdings reported.</p>'}
+        <h4>PnL by token (largest |realized| first)</h4>
+        ${p.tokenStats.length
+          ? "<table><tr><th>Token</th><th>Realized</th><th>Unrealized</th><th>Buys</th><th>Sells</th></tr>" +
+            p.tokenStats.slice(0, 20).map((t) => `<tr><td><strong>${esc(t.symbol ?? "?")}</strong></td>
+              <td>${pnl(t.realizedPnlUsd)}</td><td>${pnl(t.unrealizedPnlUsd)}</td>
+              <td>${t.buyCount ?? "—"} (${usd(t.totalBuyUsd)})</td>
+              <td>${t.sellCount ?? "—"} (${usd(t.totalSellUsd)})</td></tr>`).join("") + "</table>"
+          : '<p class="muted">No trades reported for this wallet.</p>'}
+      </div>`;
+  } catch (e) { $("walletResult").innerHTML = '<p class="red">Wallet report failed: ' + esc(e.message) + "</p>"; }
+}
+$("walletRun").onclick = () => runWallet($("walletAddress").value.trim());
+
 // --- Phantom (read-only) ---
 $("phantomBtn").onclick = async () => {
   const provider = window.solana;
@@ -317,16 +371,27 @@ $("phantomBtn").onclick = async () => {
     $("phantomBtn").textContent = "Phantom " + address.slice(0, 4) + "…" + address.slice(-4);
     const r = await post("/api/wallet/import", { address });
     alert(`Imported ${r.holdings.length} holding(s); ${r.addedToWatchlist} new token(s) added to the sentinel watchlist. Read-only — no signing, no transactions.`);
-    showView("sentinel");
+    showView("wallet");
+    runWallet(address);
   } catch (e) {
     alert("Phantom connect/import failed: " + e.message);
   }
 };
 
 loadRadar();
-// Deep links: #brief, #sentinel, #dd=<token-address>
+// Replay mode banner (zero-key demo): say so loudly, with capture time.
+api("/api/meta").then((meta) => {
+  if (meta.mode === "replay") {
+    const banner = $("replayBanner");
+    banner.hidden = false;
+    banner.textContent = "▶ REPLAY — real data captured " + meta.capturedAt +
+      " from the live agent. Zero-key demo, not live. Data by CoinGecko API.";
+  }
+}).catch(() => {});
+// Deep links: #brief, #sentinel, #wallet, #dd=<token-address>
 if (location.hash === "#brief") showView("brief");
 else if (location.hash === "#sentinel") showView("sentinel");
+else if (location.hash === "#wallet") showView("wallet");
 else if (location.hash === "#track") showView("track");
 else if (location.hash.startsWith("#dd=")) {
   showView("dd");

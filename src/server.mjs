@@ -15,13 +15,18 @@ import { buildBrief } from "./brief.mjs";
 import {
   SentinelStore, fetchWalletHoldings, isSolanaAddress, runSentinelCheck,
 } from "./sentinel.mjs";
+import { walletReport } from "./wallet.mjs";
+import { loadReplayFixture } from "./replay.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const publicDir = join(root, "public");
 const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css",
   ".js": "text/javascript", ".png": "image/png", ".svg": "image/svg+xml" };
 
-export function createPoolScoutServer(cg, { dataDir = join(root, "data") } = {}) {
+// replay: a loadReplayFixture() snapshot, or null for live mode. In replay
+// mode every /api/* route answers from the fixture (zero key, zero network)
+// and says so — the UI shows a REPLAY banner with the capture timestamp.
+export function createPoolScoutServer(cg, { dataDir = join(root, "data"), replay = null } = {}) {
   const store = new SentinelStore(dataDir);
   const ledger = new Ledger(dataDir);
   let scanCache = null; // {at, scan}
@@ -60,6 +65,46 @@ export function createPoolScoutServer(cg, { dataDir = join(root, "data") } = {})
     const url = new URL(req.url, "http://localhost");
     try {
       // --- API (key stays on this side of the wire) ---
+      if (url.pathname === "/api/meta") {
+        return sendJson(res, 200, replay
+          ? { mode: "replay", capturedAt: replay.capturedAt,
+              attribution: "Data by CoinGecko API" }
+          : { mode: "live", attribution: "Data by CoinGecko API" });
+      }
+      if (replay && url.pathname.startsWith("/api/")) {
+        if (url.pathname === "/api/radar")
+          return sendJson(res, 200, { ...replay.scan, replay: true,
+            capturedAt: replay.capturedAt });
+        if (url.pathname === "/api/dd") {
+          const address = url.searchParams.get("address") ?? "";
+          const memo = replay.memos.find((m) => m.address === address)
+            ?? replay.memos[0];
+          return sendJson(res, 200, { ...memo, replay: true,
+            capturedAt: replay.capturedAt });
+        }
+        if (url.pathname === "/api/track-record")
+          return sendJson(res, 200, { ...replay.trackRecord,
+            recent: replay.trackRecent ?? [], replay: true,
+            capturedAt: replay.capturedAt });
+        if (url.pathname === "/api/brief")
+          return sendJson(res, 200, { ...buildBrief({
+            scan: replay.scan, alerts: [], runs: [], watchlist: [] }),
+            replay: true, capturedAt: replay.capturedAt });
+        if (url.pathname === "/api/wallet/report" && req.method === "POST") {
+          await readBody(req).catch(() => ({}));
+          return sendJson(res, 200, { ...replay.wallet, replay: true,
+            capturedAt: replay.capturedAt,
+            note: "REPLAY of a captured sample wallet — connect Phantom in " +
+              "live mode for your own balances/PnL." });
+        }
+        if (url.pathname === "/api/sentinel" || url.pathname === "/api/watchlist")
+          return sendJson(res, 200, { watchlist: [], state: {}, alerts: [],
+            runs: [], replay: true, capturedAt: replay.capturedAt,
+            attribution: "Data by CoinGecko API" });
+        return sendJson(res, 200, { replay: true,
+          capturedAt: replay.capturedAt,
+          note: "Replay mode is read-only; live actions need an API key." });
+      }
       if (url.pathname === "/api/radar") {
         const pages = Math.min(5, Math.max(1, Number(url.searchParams.get("pages") ?? 2)));
         return sendJson(res, 200, await getScan(pages, url.searchParams.has("fresh")));
@@ -130,6 +175,14 @@ export function createPoolScoutServer(cg, { dataDir = join(root, "data") } = {})
           note: "Read-only import via public Solana RPC. No signing, no transactions.",
         });
       }
+      if (url.pathname === "/api/wallet/report" && req.method === "POST") {
+        const { address } = await readBody(req);
+        if (!isSolanaAddress(address))
+          return sendJson(res, 400, { error: "wallet address must be a Solana base58 address" });
+        // Analyst-exclusive balances + PnL, proxied server-side so the
+        // key never reaches the browser.
+        return sendJson(res, 200, await walletReport(cg, address));
+      }
       if (url.pathname.startsWith("/api/"))
         return sendJson(res, 404, { error: "unknown API route" });
 
@@ -176,5 +229,16 @@ export async function serve(cg, { port = Number(process.env.PORT ?? 8787),
   setInterval(() => ledgerTick().catch((e) => console.error(`ledger: ${e.message}`)),
     ledgerMinutes * 60000);
   console.log(`Outcome ledger collecting every ${ledgerMinutes} minute(s) (T0 scores + 1h/6h/24h revisits).`);
+  return server;
+}
+
+// Zero-key web replay: same UI, fixture data, no sentinel/ledger timers,
+// no network. For judges without a CoinGecko key.
+export async function serveReplay({ port = Number(process.env.PORT ?? 8787) } = {}) {
+  const replay = loadReplayFixture();
+  const { server } = createPoolScoutServer(null, { replay });
+  await new Promise((resolve) => server.listen(port, "127.0.0.1", resolve));
+  console.log(`PoolScout REPLAY UI: http://127.0.0.1:${port}  ` +
+    `(real data captured ${replay.capturedAt}; zero key, not live)`);
   return server;
 }

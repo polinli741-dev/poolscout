@@ -1,5 +1,5 @@
 {
-  "description": "PoolScout — an autonomous Solana new-pool due-diligence and holdings-sentinel agent powered by CoinGecko onchain data.",
+  "description": "PoolScout \u2014 an autonomous Solana new-pool due-diligence and holdings-sentinel agent powered by CoinGecko onchain data.",
   "engines": {
     "node": ">=20"
   },
@@ -11,8 +11,12 @@
     "watch": "node src/cli.mjs watch",
     "dd": "node src/cli.mjs dd",
     "serve": "node src/cli.mjs serve",
-    "sentinel": "node src/cli.mjs sentinel"
+    "sentinel": "node src/cli.mjs sentinel",
+    "wallet": "node src/cli.mjs wallet",
+    "demo": "node src/cli.mjs demo",
+    "mcp": "node src/cli.mjs mcp",
+    "ledger": "node src/cli.mjs ledger"
   },
   "type": "module",
-  "version": "0.4.0"
+  "version": "0.5.0"
 }
