@@ -69,11 +69,21 @@ permanent-delegate / frozen-default / transfer-hook extensions surfaced);
 DD; sentinel now watches **`liquidity_events`** (who pulled liquidity, how
 much, which tx); unit tests + GitHub Actions CI that run with **zero API
 key** (`npm test`, 12 tests).
+Day 8 (2026-12-09): **exit-liquidity simulation** — every DD memo asks
+Jupiter's public quote API what selling $100 / $1,000 worth would actually
+return vs CoinGecko spot (no route out = red finding; real catch: a fresh
+pool with a quoted price but *no Jupiter route to sell at all*);
+**OHLCV price-path sparkline** + drawdown finding in the diligence page;
+**clickable evidence drawer** on every finding (raw values, endpoint,
+fetch time); sentinel alerts can push to **Telegram/Discord webhooks**
+(URL from `.env` only). Tests now 16, still zero-key.
 
 ![Radar](screenshots/1-radar.png)
 ![Due diligence](screenshots/2-diligence.png)
 ![Daily brief](screenshots/3-brief.png)
 ![Sentinel](screenshots/4-sentinel.png)
+![Track record](screenshots/5-track-record.png)
+![Wallet balances + PnL](screenshots/6-wallet.png)
 
 ## Quick start
 
@@ -196,11 +206,18 @@ PoolScout is built on CoinGecko's **onchain** endpoints (Analyst plan):
   and degrade to an explicit `tracked: false`, never a crash or a silent
   pass.
 
-The agent polls on an interval (no webhooks) with a small, explicit call
+- **Pool OHLCV** (`GET /onchain/networks/solana/pools/{pool}/ohlcv/minute?aggregate=5`)
+  — 48 x 5-minute candles on the deepest pool: price-path sparkline in the
+  diligence page plus a drawdown finding (a pool that already collapsed
+  ≥70% peak-to-trough in the window is flagged red). Evidence cites
+  unit-free moves only (change %, drawdown %, volume).
+
+The agent polls on an interval with a small, explicit call
 budget: one radar scan of 40 pools costs 2 API calls; one DD memo costs
-5 calls (token info + top holders + recent trades + holders chart + top
-traders, plus a free Solana RPC mint read), so `dd --from-radar 3` costs
-16; one wallet report costs 2 calls; one sentinel check costs 4–6 calls
+6–7 calls (token info + top holders + recent trades + holders chart + top
+traders + OHLCV, plus token pools when no radar context, a free Solana
+RPC mint read, and two keyless Jupiter quotes), so `dd --from-radar 3`
+costs ~19; one wallet report costs 2 calls; one sentinel check costs 4–6 calls
 per watched token (pools + info + holders + liquidity events for up to
 the 3 deepest pools).
 The API key is read from `.env` only — it is never committed, printed,
@@ -214,7 +231,12 @@ move ≥25% (critical at −50%), mint/freeze authority appears,
 changes, or is renounced, honeypot flag flips on, largest non-custody
 holder share jumps ≥10 points or crosses 50%. Alerts and per-check runs
 append to `data/sentinel-alerts.jsonl` / `data/sentinel-runs.jsonl` —
-the agent's verifiable run record.
+the agent's verifiable run record. Alerts can also push to Telegram or
+Discord: set `POOLSCOUT_TELEGRAM_WEBHOOK_URL` (+ `POOLSCOUT_TELEGRAM_CHAT_ID`),
+`POOLSCOUT_DISCORD_WEBHOOK_URL`, or a generic `POOLSCOUT_WEBHOOK_URL` in
+`.env` (see `.env.example`). The URL is a credential — read from `.env`
+only, never logged or committed; run records note only configured /
+delivered / failed counts.
 
 All market data shown by PoolScout is **Data by CoinGecko API**.
 
@@ -241,6 +263,14 @@ values — trust the chain, and treat the discrepancy itself as risk.
 The RPC read also surfaces Token-2022 extension risks CoinGecko does not
 report: permanent delegate (can move/burn holder tokens), frozen default
 account state, and transfer hooks.
+
+**Exit-liquidity simulation (Jupiter):** a quoted price is not an exit.
+Every DD memo also requests sell quotes from Jupiter's public, keyless
+quote API (`GET https://lite-api.jup.ag/swap/v1/quote`) for $100 and
+$1,000 worth of the token into USDC, and reports what would actually come
+back vs CoinGecko spot, route included. No route at $100 is a red finding
+(+20) — the price may be unexit-able; exit cost ≥25% is red, ≥10% yellow.
+Quote only: PoolScout never builds, signs, or sends a transaction.
 
 ## Risk score (v0)
 

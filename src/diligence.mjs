@@ -15,6 +15,7 @@
 // either way the authority picture cannot be trusted at face value.
 
 import { compareAuthorities, fetchMintAuthorities } from "./rpc.mjs";
+import { exitFindings, simulateExit } from "./jupiter.mjs";
 
 const num = (v) => (v === null || v === undefined ? null : Number(v));
 const usd = (v) =>
@@ -261,6 +262,69 @@ function topTraderFindings(topTraders, add, source) {
   }
 }
 
+// --- OHLCV candles (pool price path) ---
+// A sparkline is not decoration: a pool that already round-tripped -80%
+// intraday is a different risk from one that ground sideways. Candles come
+// newest-first as [ts, open, high, low, close, volumeUsd].
+export function normalizeOhlcv(raw) {
+  const rows = raw?.data?.attributes?.ohlcv_list ?? [];
+  const candles = rows
+    .map(([ts, open, high, low, close, volumeUsd]) => ({
+      at: ts ? new Date(ts * 1000).toISOString() : null,
+      open: num(open), high: num(high), low: num(low), close: num(close),
+      volumeUsd: num(volumeUsd),
+    }))
+    .filter((c) => c.at && c.close !== null)
+    .reverse(); // oldest -> newest for charting
+  if (!candles.length)
+    return { candles: [], firstClose: null, lastClose: null,
+      changePct: null, high: null, low: null, maxDrawdownPct: null,
+      totalVolumeUsd: null };
+  const firstClose = candles[0].close;
+  const lastClose = candles[candles.length - 1].close;
+  let peak = -Infinity, maxDrawdownPct = 0;
+  for (const c of candles) {
+    peak = Math.max(peak, c.high ?? c.close);
+    if (peak > 0) maxDrawdownPct = Math.max(
+      maxDrawdownPct, ((peak - (c.low ?? c.close)) / peak) * 100);
+  }
+  return {
+    candles, firstClose, lastClose,
+    changePct: firstClose > 0 ? ((lastClose - firstClose) / firstClose) * 100 : null,
+    high: Math.max(...candles.map((c) => c.high ?? c.close)),
+    low: Math.min(...candles.map((c) => c.low ?? c.close)),
+    maxDrawdownPct,
+    totalVolumeUsd: candles.reduce((s, c) => s + (c.volumeUsd ?? 0), 0),
+  };
+}
+
+function ohlcvFinding(ohlcv, add, source) {
+  if (!ohlcv || !ohlcv.candles.length) {
+    add("price path (OHLCV)", "unknown", 3,
+      "ohlcv endpoint returned no candles — intraday price path unverified",
+      source, { candles: 0 });
+    return;
+  }
+  const n = ohlcv.candles.length;
+  // Absolute candle prices are pool-denominated and can disagree with the
+  // USD spot, so evidence cites only unit-free moves: change, drawdown, vol.
+  const base = `${n} x 5m candles (${ohlcv.candles[0].at} -> ${ohlcv.candles[n - 1].at}): ` +
+    `close ${ohlcv.changePct >= 0 ? "+" : ""}${ohlcv.changePct?.toFixed(1)}% over window, ` +
+    `worst peak-to-trough -${ohlcv.maxDrawdownPct.toFixed(1)}%, ` +
+    `volume ${usd(ohlcv.totalVolumeUsd)}`;
+  const raw = { candles: n, firstClose: ohlcv.firstClose,
+    lastClose: ohlcv.lastClose, changePct: ohlcv.changePct,
+    high: ohlcv.high, low: ohlcv.low,
+    maxDrawdownPct: ohlcv.maxDrawdownPct,
+    totalVolumeUsd: ohlcv.totalVolumeUsd };
+  if (ohlcv.maxDrawdownPct >= 70)
+    add("price path (OHLCV)", "fail", 10,
+      `${base} — this pool has already collapsed once in the window`, source, raw);
+  else if (ohlcv.maxDrawdownPct >= 40)
+    add("price path (OHLCV)", "warn", 5, base, source, raw);
+  else add("price path (OHLCV)", "pass", 0, base, source, raw);
+}
+
 const WASH_CAP = 25;
 
 function washFindings(wash, add, source) {
@@ -340,11 +404,16 @@ function washFindings(wash, add, source) {
 // wash: analyzeWashTrading() output, or null when trades were not fetched.
 // rpc: fetchMintAuthorities() output, or null when the RPC read failed.
 // chart / topTraders: normalized holders_chart / top_traders, or null.
+// exit: simulateExit() output (Jupiter), ohlcv: normalizeOhlcv() output.
+//   undefined = not assessed (unit tests); null = attempted, unavailable.
+// Every finding carries `raw`: the exact values behind the evidence text,
+// so the UI evidence drawer can show the numbers, not just the prose.
 export function assessDiligence({ token, holders, pool = null, wash = null,
-  rpc = null, chart = null, topTraders = null }) {
+  rpc = null, chart = null, topTraders = null, exit = undefined,
+  ohlcv = undefined }) {
   const findings = [];
-  const add = (check, verdict, points, evidence, source) =>
-    findings.push({ check, verdict, points, evidence, source });
+  const add = (check, verdict, points, evidence, source, raw = null) =>
+    findings.push({ check, verdict, points, evidence, source, raw });
   const INFO = "GET /onchain/networks/solana/tokens/{address}/info";
   const HOLDERS = "GET /onchain/networks/solana/tokens/{address}/top_holders";
   const MEGA = "GET /onchain/pools/megafilter?networks=solana";
@@ -352,26 +421,34 @@ export function assessDiligence({ token, holders, pool = null, wash = null,
   const RPC = "Solana JSON-RPC getAccountInfo (mint account, jsonParsed)";
   const CHART = "GET /onchain/networks/solana/tokens/{address}/holders_chart";
   const TOP_TRADERS = "GET /onchain/networks/solana/tokens/{address}/top_traders";
+  const OHLCV = "GET /onchain/networks/solana/pools/{pool}/ohlcv/minute?aggregate=5";
+  const JUPITER = "GET https://lite-api.jup.ag/swap/v1/quote (Jupiter, keyless)";
 
   // --- Authorities: can supply be inflated / wallets frozen? ---
   if (token.mintAuthority) {
     add("mint authority", "fail", 25,
-      `mint authority still held by ${token.mintAuthority} — supply can be inflated`, INFO);
+      `mint authority still held by ${token.mintAuthority} — supply can be inflated`, INFO,
+      { mint_authority: token.mintAuthority });
   } else {
     add("mint authority", "pass", 0,
-      "no mint authority reported (mint_authority null or 'no')", INFO);
+      "no mint authority reported (mint_authority null or 'no')", INFO,
+      { mint_authority: null });
   }
   if (token.freezeAuthority) {
     add("freeze authority", "fail", 20,
-      `freeze authority still held by ${token.freezeAuthority} — holder wallets can be frozen`, INFO);
+      `freeze authority still held by ${token.freezeAuthority} — holder wallets can be frozen`, INFO,
+      { freeze_authority: token.freezeAuthority });
   } else {
     add("freeze authority", "pass", 0,
-      "no freeze authority reported (freeze_authority null or 'no')", INFO);
+      "no freeze authority reported (freeze_authority null or 'no')", INFO,
+      { freeze_authority: null });
   }
   if (token.isHoneypot === true || token.isHoneypot === "yes") {
-    add("honeypot", "fail", 40, `is_honeypot=${token.isHoneypot}`, INFO);
+    add("honeypot", "fail", 40, `is_honeypot=${token.isHoneypot}`, INFO,
+      { is_honeypot: token.isHoneypot });
   } else if (token.isHoneypot === false || token.isHoneypot === "no") {
-    add("honeypot", "pass", 0, `is_honeypot=${token.isHoneypot}`, INFO);
+    add("honeypot", "pass", 0, `is_honeypot=${token.isHoneypot}`, INFO,
+      { is_honeypot: token.isHoneypot });
   } else {
     add("honeypot", "unknown", 5,
       `is_honeypot=${token.isHoneypot ?? "not reported"} — sellability not verified`, INFO);
@@ -413,13 +490,16 @@ export function assessDiligence({ token, holders, pool = null, wash = null,
       : "";
     if (t1 !== null && t1 >= 50) {
       add("holder concentration", "fail", 25,
-        `largest non-custody holder owns ${pct(t1)}; top-10 ex-custody ${pct(t10)}${custodyNote}`, HOLDERS);
+        `largest non-custody holder owns ${pct(t1)}; top-10 ex-custody ${pct(t10)}${custodyNote}`, HOLDERS,
+        { top1ExCustodyPct: t1, top10ExCustodyPct: t10, top10RawPct: holders.top10Pct, custodyExcluded: holders.custodyCount, holdersLastUpdatedAt: holders.lastUpdatedAt });
     } else if (t1 !== null && t1 >= 20) {
       add("holder concentration", "warn", 15,
-        `largest non-custody holder owns ${pct(t1)}; top-10 ex-custody ${pct(t10)}${custodyNote}`, HOLDERS);
+        `largest non-custody holder owns ${pct(t1)}; top-10 ex-custody ${pct(t10)}${custodyNote}`, HOLDERS,
+        { top1ExCustodyPct: t1, top10ExCustodyPct: t10, top10RawPct: holders.top10Pct, custodyExcluded: holders.custodyCount, holdersLastUpdatedAt: holders.lastUpdatedAt });
     } else if (t10 !== null && t10 >= 80) {
       add("holder concentration", "warn", 10,
-        `top-10 ex-custody hold ${pct(t10)} (largest ${pct(t1)})${custodyNote}`, HOLDERS);
+        `top-10 ex-custody hold ${pct(t10)} (largest ${pct(t1)})${custodyNote}`, HOLDERS,
+        { top1ExCustodyPct: t1, top10ExCustodyPct: t10, top10RawPct: holders.top10Pct, custodyExcluded: holders.custodyCount });
     } else {
       add("holder concentration", "pass", 0,
         `largest non-custody holder ${pct(t1)}; top-10 ex-custody ${pct(t10)}${custodyNote}`, HOLDERS);
@@ -487,6 +567,14 @@ export function assessDiligence({ token, holders, pool = null, wash = null,
   holderTrendFindings(chart, add, CHART);
   topTraderFindings(topTraders, add, TOP_TRADERS);
 
+  // --- Exit liquidity (Jupiter quote) + price path (OHLCV) ---
+  if (exit !== undefined) {
+    for (const row of exitFindings(exit))
+      add("exit liquidity (Jupiter)", row.verdict, row.points, row.evidence,
+        JUPITER, exit ? { spotPriceUsd: exit.spotPriceUsd, quotes: exit.quotes } : null);
+  }
+  if (ohlcv !== undefined) ohlcvFinding(ohlcv, add, OHLCV);
+
   // --- Identity / reputation context ---
   if (token.gtScore !== null) {
     add("GT score", token.gtScore < 30 ? "warn" : "pass", token.gtScore < 30 ? 5 : 0,
@@ -529,11 +617,42 @@ export async function diligenceForToken(cg, address, { pool = null, network = "s
     : null;
   const chart = chartRaw ? normalizeHoldersChart(chartRaw) : null;
   const topTraders = tradersRaw ? normalizeTopTraders(tradersRaw) : null;
+  // Deepest pool context for OHLCV + exit simulation. Radar DD already
+  // carries it; address-only DD resolves it via token pools (1 extra call).
+  let poolCtx = pool;
+  if (!poolCtx?.poolAddress || poolCtx.priceUsd == null) {
+    try {
+      const poolsRaw = await cg.tokenPools({ network, address });
+      const deepest = (poolsRaw.data ?? [])
+        .map((raw) => {
+          const a = raw.attributes ?? {};
+          return { poolAddress: a.address ?? null, name: a.name ?? null,
+            reserveUsd: num(a.reserve_in_usd),
+            priceUsd: num(a.token_price_usd) ?? num(a.base_token_price_usd),
+            fdvUsd: num(a.fdv_usd) };
+        })
+        .sort((x, y) => (y.reserveUsd ?? -1) - (x.reserveUsd ?? -1))[0] ?? null;
+      if (deepest) poolCtx = { ...deepest, ...poolCtx,
+        poolAddress: poolCtx?.poolAddress ?? deepest.poolAddress,
+        priceUsd: poolCtx?.priceUsd ?? deepest.priceUsd,
+        reserveUsd: poolCtx?.reserveUsd ?? deepest.reserveUsd };
+    } catch { /* pool context stays as-is; exit/ohlcv degrade to unknown */ }
+  }
+  const [ohlcv, exit] = await Promise.all([
+    poolCtx?.poolAddress
+      ? cg.poolOhlcv({ network, address: poolCtx.poolAddress })
+          .then(normalizeOhlcv).catch(() => null)
+      : Promise.resolve(null),
+    // Jupiter quote only — never a transaction. Spot from CoinGecko pool.
+    simulateExit({ mint: address, decimals: token.decimals,
+      spotPriceUsd: poolCtx?.priceUsd ?? null }).catch(() => null),
+  ]);
   const assessment = assessDiligence(
-    { token, holders, pool, wash, rpc, chart, topTraders });
+    { token, holders, pool, wash, rpc, chart, topTraders, exit, ohlcv });
   return {
     fetchedAt, network, address, token, holders, pool, wash,
-    rpc, chart, topTraders,
+    rpc, chart, topTraders, exit, ohlcv,
+    deepestPool: poolCtx?.poolAddress ?? null,
     authorityCrossCheck: compareAuthorities(token, rpc).status,
     ...assessment,
     apiCalls: cg.calls,
@@ -626,6 +745,31 @@ export function renderMemo(dd) {
         `(source: \`GET /onchain/networks/solana/tokens/{address}/top_traders\`).`
       : `No top_traders rows returned (source: ` +
         `\`GET /onchain/networks/solana/tokens/{address}/top_traders\`).`,
+    ``,
+    `## Exit liquidity (Jupiter quote simulation)`,
+    ``,
+    dd.exit?.quotes?.length
+      ? dd.exit.quotes.map((q) => q.status === "ok"
+          ? `- Sell $${q.usdIn} worth at spot $${dd.exit.spotPriceUsd} → ` +
+            `$${q.outUsd.toFixed(2)} USDC (exit cost ${q.exitCostPct.toFixed(2)}% vs spot` +
+            `${q.routeLabels.length ? `, route ${q.routeLabels.join(" → ")}` : ""})`
+          : `- Sell $${q.usdIn} worth: ${q.status} — ${q.reason}`).join("\n") +
+        `\n\nQuote only, no transaction built or signed (source: ` +
+        `\`GET https://lite-api.jup.ag/swap/v1/quote\`, public/keyless; ` +
+        `spot price from CoinGecko pool data).`
+      : `Exit simulation unavailable this run (source: Jupiter quote API).`,
+    ``,
+    `## Price path (OHLCV)`,
+    ``,
+    dd.ohlcv?.candles?.length
+      ? `${dd.ohlcv.candles.length} x 5m candles on deepest pool ` +
+        `\`${dd.deepestPool ?? "?"}\`: close ${dd.ohlcv.changePct >= 0 ? "+" : ""}` +
+        `${dd.ohlcv.changePct?.toFixed(1)}% over window, worst peak-to-trough ` +
+        `-${dd.ohlcv.maxDrawdownPct.toFixed(1)}%, ` +
+        `volume ${usd(dd.ohlcv.totalVolumeUsd)} (source: ` +
+        `\`GET /onchain/networks/solana/pools/{pool}/ohlcv/minute?aggregate=5\`).`
+      : `No OHLCV candles returned (source: ` +
+        `\`GET /onchain/networks/solana/pools/{pool}/ohlcv/minute\`).`,
     ``,
     `> PoolScout is a risk-screening agent, not financial advice. ` +
       `A green light means no structural red flags in the cited data — new Solana pools can still go to zero.`,

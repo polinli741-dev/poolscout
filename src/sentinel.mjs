@@ -18,6 +18,7 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { normalizeTokenInfo, normalizeTopHolders } from "./diligence.mjs";
+import { notifyAlerts } from "./notify.mjs";
 
 export const DEFAULT_THRESHOLDS = {
   liquidityDropPct: 30, // reserve falls >= 30% since last check
@@ -289,12 +290,19 @@ export async function runSentinelCheck(cg, store, { thresholds = DEFAULT_THRESHO
     }
   }
   store.saveState(state);
+  // Optional Telegram/Discord/generic webhook push (URL from .env only,
+  // never logged). Delivery failure never fails the check itself.
+  const webhook = allAlerts.length
+    ? await notifyAlerts(allAlerts, { log }).catch(
+        () => ({ configured: 0, delivered: 0, failed: 1 }))
+    : { configured: 0, delivered: 0, failed: 0 };
   const run = {
     at: new Date().toISOString(),
     watched: watchlist.length,
     checked: snapshots.length,
     alerts: allAlerts.length,
     apiCalls: cg.calls - callsBefore,
+    webhook,
     attribution: "Data by CoinGecko API",
   };
   store.logRun(run);

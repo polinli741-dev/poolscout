@@ -121,4 +121,13 @@ export class CoinGecko {
   poolLiquidityEvents({ network = "solana", address }) {
     return this.get(`/onchain/networks/${network}/pools/${address}/liquidity_events`);
   }
+
+  // OHLCV candles for one pool (newest first): [ts, open, high, low,
+  // close, volumeUsd] rows. Feeds the DD sparkline + volatility finding.
+  poolOhlcv({ network = "solana", address, timeframe = "minute",
+    aggregate = 5, limit = 48 }) {
+    return this.get(
+      `/onchain/networks/${network}/pools/${address}/ohlcv/${timeframe}`,
+      { aggregate, limit });
+  }
 }

@@ -189,3 +189,65 @@ test("zero-key replay fixture loads and renders", () => {
   assert.match(text, /REPLAY|replay/i);
   assert.ok(text.length > 200);
 });
+
+import { exitFindings, jupiterExitQuote } from "../src/jupiter.mjs";
+import { normalizeOhlcv } from "../src/diligence.mjs";
+import { formatAlert, notifyAlerts, webhookPayload, webhookTargets } from "../src/notify.mjs";
+
+test("jupiter exit quote: realized out + exit cost vs spot", async () => {
+  const fakeFetch = async () => ({ ok: true, json: async () => ({
+    outAmount: "92000000", priceImpactPct: "7.5",
+    routePlan: [{ swapInfo: { label: "Raydium" } }], contextSlot: 1 }) });
+  const q = await jupiterExitQuote({ mint: "Mint111", decimals: 6,
+    spotPriceUsd: 0.001, usdIn: 100, fetchImpl: fakeFetch });
+  assert.equal(q.status, "ok");
+  assert.equal(q.outUsd, 92);
+  assert.ok(Math.abs(q.exitCostPct - 8) < 1e-9);
+  const rows = exitFindings({ spotPriceUsd: 0.001, quotes: [q] });
+  assert.equal(rows[0].verdict, "warn");
+});
+
+test("jupiter no-route is a fail finding, unknown stays unknown", async () => {
+  const noRoute = async () => ({ ok: false, status: 400,
+    text: async () => '{"errorCode":"NO_ROUTES_FOUND"}' });
+  const q = await jupiterExitQuote({ mint: "Mint111", decimals: 6,
+    spotPriceUsd: 1, usdIn: 100, fetchImpl: noRoute });
+  assert.equal(q.status, "no-route");
+  assert.equal(exitFindings({ quotes: [q] })[0].verdict, "fail");
+  const missing = await jupiterExitQuote({ mint: "Mint111", decimals: null,
+    spotPriceUsd: null, usdIn: 100, fetchImpl: noRoute });
+  assert.equal(missing.status, "unknown");
+});
+
+test("normalizeOhlcv: chronological, change + max drawdown", () => {
+  const o = normalizeOhlcv({ data: { attributes: { ohlcv_list: [
+    [300, 8, 9, 4, 5, 100], [200, 10, 12, 8, 8, 200], [100, 10, 11, 9, 10, 50],
+  ] } } });
+  assert.equal(o.candles.length, 3);
+  assert.equal(o.firstClose, 10);
+  assert.equal(o.lastClose, 5);
+  assert.equal(o.changePct, -50);
+  assert.ok(Math.abs(o.maxDrawdownPct - (12 - 4) / 12 * 100) < 1e-9);
+});
+
+test("webhook targets/payloads: discord content, telegram text+chat, no url leak", async () => {
+  const env = { POOLSCOUT_DISCORD_WEBHOOK_URL: "https://discord.example/hook",
+    POOLSCOUT_TELEGRAM_WEBHOOK_URL: "https://api.telegram.org/botX/sendMessage",
+    POOLSCOUT_TELEGRAM_CHAT_ID: "42" };
+  const targets = webhookTargets(env);
+  assert.equal(targets.length, 2);
+  const alert = { severity: "critical", symbol: "DOG", type: "liquidity-gone",
+    message: "pool drained", at: "2026-12-09T00:00:00Z", source: "GET /x",
+    address: "Addr111" };
+  assert.match(webhookPayload(targets[0], [alert]).content, /PoolScout/);
+  const tg = webhookPayload(targets[1], [alert]);
+  assert.equal(tg.chat_id, "42");
+  assert.match(formatAlert(alert), /Data by CoinGecko API/);
+  const seen = [];
+  const summary = await notifyAlerts([alert], { env, log: () => {},
+    fetchImpl: async (url) => { seen.push(url); return { ok: true }; } });
+  assert.deepEqual(summary, { configured: 2, delivered: 2, failed: 0 });
+  assert.ok(!JSON.stringify(summary).includes("discord.example"));
+  const none = await notifyAlerts([alert], { env: {}, log: () => {} });
+  assert.deepEqual(none, { configured: 0, delivered: 0, failed: 0 });
+});

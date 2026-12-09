@@ -37,6 +37,11 @@
   .alert-critical { border-left:4px solid var(--red); }
   .alert-warn { border-left:4px solid var(--yellow); }
   .alert-info { border-left:4px solid var(--green); }
+  .finding { cursor:pointer; } .finding:hover td { background:rgba(124,92,255,.08); }
+  .evidence-drawer td { background:var(--bg); }
+  .evidence-drawer pre { margin:6px 0; white-space:pre-wrap; word-break:break-all;
+    font-size:12px; color:var(--muted); max-height:220px; overflow:auto; }
+  .spark { width:100%; height:90px; display:block; }
   footer { padding:0 24px 28px; color:var(--muted); font-size:12px; max-width:1100px; margin:0 auto; }
 </style>
 </head>
@@ -179,6 +184,44 @@ async function loadRadar(fresh = false) {
 $("refreshRadar").onclick = () => loadRadar(true);
 
 // --- due diligence ---
+// --- OHLCV sparkline + Jupiter exit card (DD) ---
+function sparkline(dd) {
+  const candles = dd.ohlcv?.candles ?? [];
+  if (candles.length < 2) return "";
+  const closes = candles.map((c) => c.close);
+  const min = Math.min(...closes), max = Math.max(...closes);
+  const span = max - min || 1;
+  const pts = closes.map((v, i) =>
+    `${(i / (closes.length - 1)) * 100},${34 - ((v - min) / span) * 30}`).join(" ");
+  const up = closes[closes.length - 1] >= closes[0];
+  const chg = dd.ohlcv.changePct;
+  return `<div class="card" style="margin:12px 0">
+    <strong>Price path</strong> <span class="muted">${candles.length} x 5m candles, deepest pool
+    · <span class="${up ? "green" : "red"}">${chg === null ? "—" : (chg >= 0 ? "+" : "") + chg.toFixed(1) + "%"}</span>
+    · worst peak-to-trough -${dd.ohlcv.maxDrawdownPct.toFixed(1)}%
+    · volume ${usd(dd.ohlcv.totalVolumeUsd)} · Data by CoinGecko API
+    (<code>GET /onchain/networks/solana/pools/{pool}/ohlcv/minute</code>)</span>
+    <svg class="spark" viewBox="0 0 100 36" preserveAspectRatio="none" role="img" aria-label="price sparkline">
+      <polyline points="${pts}" fill="none" stroke="${up ? "#3ddc84" : "#ff5c5c"}" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+    </svg></div>`;
+}
+function exitCard(dd) {
+  const quotes = dd.exit?.quotes ?? [];
+  if (!quotes.length) return "";
+  const row = (q) => q.status === "ok"
+    ? `<tr><td>Sell $${q.usdIn} worth</td><td>$${q.outUsd.toFixed(2)} USDC</td>
+       <td class="${q.exitCostPct >= 10 ? "red" : q.exitCostPct >= 3 ? "yellow" : "green"}">${q.exitCostPct.toFixed(2)}%</td>
+       <td class="muted">${esc(q.routeLabels.join(" → ") || "—")}</td></tr>`
+    : `<tr><td>Sell $${q.usdIn} worth</td><td colspan="3" class="${q.status === "no-route" ? "red" : "yellow"}">${esc(q.status)} — ${esc(q.reason)}</td></tr>`;
+  return `<div class="card" style="margin:12px 0">
+    <strong>🚪 Exit simulation (Jupiter quote)</strong>
+    <span class="muted">what a real sell returns vs CoinGecko spot $${esc(dd.exit.spotPriceUsd ?? "—")} ·
+    quote only, no transaction · <code>GET lite-api.jup.ag/swap/v1/quote</code></span>
+    <table><tr><th>Size</th><th>You receive</th><th>Exit cost vs spot</th><th>Route</th></tr>
+    ${quotes.map(row).join("")}</table></div>`;
+}
+
+
 async function runDd(address, pool) {
   if (!address) return;
   $("ddAddress").value = address;
@@ -195,9 +238,16 @@ async function runDd(address, pool) {
         <p>${esc(dd.verdict)}</p>
         <p class="muted">Token <code>${esc(dd.address)}</code> · fetched ${esc(dd.fetchedAt)} · Data by CoinGecko API</p>
         <div class="row"><button class="btn" id="ddWatch">👁 Watch this token (sentinel)</button></div>
+        ${sparkline(dd)}
+        ${exitCard(dd)}
+        <p class="muted">Click any finding to open its evidence drawer — raw values, endpoint, fetch time.</p>
         <table><tr><th></th><th>Check</th><th>Points</th><th>Evidence</th><th>Source</th></tr>
-        ${dd.findings.map((f) => `<tr><td>${icon[f.verdict] ?? ""}</td><td>${esc(f.check)}</td>
-          <td>+${f.points}</td><td>${esc(f.evidence)}</td><td><code>${esc(f.source)}</code></td></tr>`).join("")}
+        ${dd.findings.map((f, i) => `<tr class="finding" data-finding="${i}"><td>${icon[f.verdict] ?? ""}</td><td>${esc(f.check)} <span class="muted">▸</span></td>
+          <td>+${f.points}</td><td>${esc(f.evidence)}</td><td><code>${esc(f.source)}</code></td></tr>
+          <tr class="evidence-drawer" id="drawer-${i}" hidden><td colspan="5">
+            <strong>Evidence</strong> <span class="muted">fetched ${esc(dd.fetchedAt)} · endpoint <code>${esc(f.source)}</code> · verdict ${esc(f.verdict)} · +${f.points} pts</span>
+            <pre>${esc(JSON.stringify(f.raw ?? { evidence: f.evidence }, null, 2))}</pre>
+          </td></tr>`).join("")}
         </table>
         <h4>Top holders</h4>
         ${dd.holders.holders.length
@@ -207,6 +257,12 @@ async function runDd(address, pool) {
               <td>${h.percentage === null ? "—" : h.percentage.toFixed(2) + "%"}</td></tr>`).join("") + "</table>"
           : '<p class="muted">No top-holder rows returned yet.</p>'}
       </div>`;
+    document.querySelectorAll(".finding").forEach((row) => {
+      row.onclick = () => {
+        const drawer = $("drawer-" + row.dataset.finding);
+        drawer.hidden = !drawer.hidden;
+      };
+    });
     $("ddWatch").onclick = async () => {
       const r = await post("/api/watchlist", { address: dd.address, label: dd.token.symbol });
       $("ddWatch").textContent = r.added ? "👁 Watching — see Sentinel tab" : "Already on watchlist";
