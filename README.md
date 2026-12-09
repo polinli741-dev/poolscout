@@ -23,6 +23,11 @@ append-only run/alert log. It caught a real one within minutes of going
 live: a watched token (`dogbaton`) fell **−77.3%** between checks and the
 sentinel raised a critical alert citing the pools endpoint (see
 `screenshots/4-sentinel.png`).
+Day 5 (2026-12-09): **outcome ledger / track record** — every scan is
+recorded at T0 and a stratified sample is auto-revisited at +1h/+6h/+24h
+so the agent publishes whether its own red/yellow/green calls were
+right. Collection started 2026-12-09 02:40 UTC and runs continuously
+with `serve` (see "Track record" below).
 
 ![Radar](screenshots/1-radar.png)
 ![Due diligence](screenshots/2-diligence.png)
@@ -45,16 +50,21 @@ node src/cli.mjs dd --from-radar 3   # DD memos for the 3 newest radar pools
 node src/cli.mjs serve               # web UI + sentinel at http://127.0.0.1:8787
 node src/cli.mjs sentinel --once     # one watchlist check, alerts to console + data/
 node src/cli.mjs sentinel --minutes 5  # poll the watchlist every 5 minutes
+node src/cli.mjs ledger              # track record: T0 scores vs 1h/6h/24h outcomes
+node src/cli.mjs ledger --revisit    # record every due outcome now
+node src/cli.mjs ledger --export     # export summary to docs/track-record.json
 ```
 
 The web UI (zero dependencies, served by Node on localhost) has four views:
 **Radar** (newest pools, red/yellow/green, click a pool for its memo),
 **Due diligence** (paste any token address; every finding cites its
 endpoint), **Daily brief** (risk-board summary, reddest/calmest pools,
-sentinel activity), and **Sentinel** (watchlist + alert log). The
+sentinel activity), **Sentinel** (watchlist + alert log), and **Track
+record** (the outcome ledger: how many red pools actually died within
+24h, how many green pools survived, every tracked pool listed). The
 CoinGecko key never reaches the browser — the page talks to a local
 `/api/*` proxy and the key stays in the server process. Deep links work:
-`/#brief`, `/#sentinel`, `/#dd=<token-address>`.
+`/#brief`, `/#sentinel`, `/#track`, `/#dd=<token-address>`.
 
 Each scan prints a red/yellow/green risk board and saves a JSON snapshot to
 `data/` (gitignored) so later stages can diff pools over time. Each `dd` run
@@ -108,6 +118,9 @@ PoolScout is built on CoinGecko's **onchain** endpoints (Analyst plan):
 - **Token pools** (`GET /onchain/networks/solana/tokens/{address}/pools`)
   — the sentinel's price/liquidity feed: deepest pool per watched token,
   diffed against the previous check.
+- **Pool by address** (`GET /onchain/networks/solana/pools/{address}`)
+  — the outcome ledger's revisit feed: the same pool re-fetched at
+  +1h/+6h/+24h to record what actually happened to it.
 
 The agent polls on an interval (no webhooks) with a small, explicit call
 budget: one radar scan of 40 pools costs 2 API calls; one DD memo costs
@@ -148,6 +161,56 @@ largest non-custody holder ≥ 50% +25 (≥ 20% +15), unverifiable
 concentration +15, thin/absent liquidity up to +20 — every point printed
 next to the endpoint and value it came from.
 
+## Track record — the outcome ledger
+
+Most risk tools score a pool once and never check themselves.
+PoolScout keeps receipts:
+
+1. **T0**: every radar scan is appended to `data/ledger.jsonl`
+   (first sighting per pool — history is never rewritten) with the
+   pool's score, light, liquidity, price and the named signals behind
+   the score.
+2. **Stratified sample**: up to 2 newly-seen pools per light per scan
+   are marked *tracked*, so red, yellow and green are all followed —
+   not just the pools that look interesting later.
+3. **Revisits**: tracked pools are automatically re-fetched at
+   **+1h, +6h and +24h** and the outcome recorded: liquidity/price
+   change, and **dead** (pool gone, reserve drained below $100, or
+   liquidity/price down ≥ 90% from T0) vs **survived**. Fetch failures
+   are recorded as *unknown*, excluded from rates, and shown — never
+   quietly counted as survived.
+4. **Published**: the web UI's Track record tab and
+   `node src/cli.mjs ledger` show, per light and horizon, sample size
+   next to every rate ("🔴 +24h: dead 41 / n=58, death rate 70.7%"),
+   plus every tracked pool with its T0 score and outcome, so anyone
+   can audit the claim pool by pool. `ledger --export` writes the
+   summary to `docs/track-record.json` for publication.
+
+Collection runs inside `serve`: a radar scan + T0 recording +
+due-revisit pass every 10 minutes (`LEDGER_MINUTES` to change),
+starting immediately on boot, with state rebuilt from the append-only
+ledger file — restarts do not gap the record. To keep it collecting
+24/7, keep the server up, e.g.
+`nohup node src/cli.mjs serve > poolscout.log 2>&1 &` and check
+`curl http://127.0.0.1:8787/api/track-record`.
+
+Small samples are reported as small samples. The ledger started
+2026-12-09; by submission it holds days of real, unedited outcomes —
+including the calls we got wrong.
+
+> **Score disclaimer:** the 0–100 risk score and red/yellow/green
+> lights are PoolScout's own heuristic computed from CoinGecko data.
+> They are **not a CoinGecko field**, rating, or endorsement.
+
+> **Not a Builder Kit reskin:** the Long Tail Builder Kit's AI-agent
+> recipe is a news-linked holdings brief and its trading recipe is a
+> megafilter → Buy/Watch/Avoid screener. PoolScout is neither: it is a
+> risk due-diligence + sentinel agent whose core loop is *score →
+> record at T0 → revisit the outcome → publish the track record*.
+> No buy/sell signals, no news brief as the main line; the ledger,
+> cited DD memos and holdings sentinel are original work built during
+> the hackathon window.
+
 ## Roadmap
 
 - [x] New-pool radar (megafilter polling + risk score + snapshots)
@@ -155,7 +218,8 @@ next to the endpoint and value it came from.
 - [x] Web UI: radar feed, diligence page, daily brief
 - [x] Phantom connect (read-only watchlist import)
 - [x] Holdings sentinel: liquidity/price/authority/concentration alerts
-- [ ] 24/7 run record + demo video
+- [x] Outcome ledger: T0 scores + 1h/6h/24h revisits + track-record page
+- [ ] 24/7 run record (collecting since 2026-12-09) + demo video
 
 ## License
 

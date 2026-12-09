@@ -53,6 +53,7 @@
   <button data-view="dd">Due diligence</button>
   <button data-view="brief">Daily brief</button>
   <button data-view="sentinel">Sentinel</button>
+  <button data-view="track">Track record</button>
 </nav>
 <main>
   <section id="view-radar">
@@ -87,6 +88,16 @@
     <h3>Alerts</h3>
     <div id="alertList"></div>
   </section>
+  <section id="view-track" hidden>
+    <div class="card">
+      <h3 style="margin-top:0">📒 Outcome ledger — did our scores tell the truth?</h3>
+      <p class="muted" id="trackMeta">Loading track record…</p>
+      <div id="trackStats"></div>
+      <p class="muted" id="trackMethod"></p>
+    </div>
+    <h3>Tracked pools (newest first)</h3>
+    <div id="trackList"></div>
+  </section>
 </main>
 <footer>
   Data by CoinGecko API. PoolScout is a risk-screening agent, not financial advice.
@@ -117,10 +128,11 @@ const post = (path, data) => api(path, { method:"POST",
 document.querySelectorAll("nav button").forEach((btn) => {
   btn.onclick = () => {
     document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("active", b === btn));
-    for (const v of ["radar","dd","brief","sentinel"])
+    for (const v of ["radar","dd","brief","sentinel","track"])
       $("view-" + v).hidden = v !== btn.dataset.view;
     if (btn.dataset.view === "brief") loadBrief();
     if (btn.dataset.view === "sentinel") loadSentinel();
+    if (btn.dataset.view === "track") loadTrack();
   };
 });
 const showView = (name) =>
@@ -254,6 +266,44 @@ $("sentinelCheck").onclick = async () => {
   catch (e) { $("sentinelMeta").textContent = "Check failed: " + e.message; }
 };
 
+// --- track record (outcome ledger) ---
+async function loadTrack() {
+  try {
+    const t = await api("/api/track-record");
+    $("trackMeta").textContent =
+      `${t.poolsRecorded} pools recorded at T0 since ${t.firstT0 ?? "—"} · ${t.trackedPools} tracked ` +
+      `(stratified sample, up to 2 per light per scan) · ${t.outcomesRecorded} outcomes recorded · ` +
+      `${t.outcomesPending} pending · Data by CoinGecko API`;
+    const pct = (v) => v === null ? "—" : v.toFixed(1) + "%";
+    $("trackStats").innerHTML =
+      "<table><tr><th>Light at T0</th><th>Tracked</th><th>+1h dead / n</th><th>+6h dead / n</th><th>+24h dead / n</th><th>+24h death rate</th><th>+24h survival</th></tr>" +
+      ["red","yellow","green"].map((light) => {
+        const b = t.byLight[light];
+        const cell = (h) => `${b.horizons[h].dead} / ${b.horizons[h].n}` +
+          (b.horizons[h].unknown ? ` (+${b.horizons[h].unknown} unknown)` : "");
+        return `<tr><td>${dot(light)} ${light}</td><td>${b.tracked}</td><td>${cell("1h")}</td>` +
+          `<td>${cell("6h")}</td><td>${cell("24h")}</td>` +
+          `<td>${pct(b.horizons["24h"].deathRatePct)}</td><td>${pct(b.horizons["24h"].survivalRatePct)}</td></tr>`;
+      }).join("") + "</table>";
+    $("trackMethod").textContent = t.methodology +
+      " Scores are PoolScout's own heuristic, not a CoinGecko field.";
+    const outcome = (o) => !o ? '<span class="muted">pending</span>'
+      : o.status === "dead" ? `<span class="red">💀 dead</span> <span class="muted">${esc(o.reason)}</span>`
+      : o.status === "survived" ? `<span class="green">✅ survived</span> <span class="muted">liq ${usd(o.reserveUsd)}` +
+          (o.reserveChangePct === null ? "" : ` (${o.reserveChangePct >= 0 ? "+" : ""}${o.reserveChangePct.toFixed(1)}%)`) + "</span>"
+      : `<span class="yellow">❔ unknown</span> <span class="muted">${esc(o.reason)}</span>`;
+    $("trackList").innerHTML = t.recent.length ? t.recent.map((r) => `
+      <div class="card">
+        <strong>${dot(r.light)} ${r.score} · ${esc(r.name ?? "?")}</strong>
+        <span class="muted">T0 ${esc(r.scannedAt)} · liq at T0 ${usd(r.reserveUsd)} · FDV ${usd(r.fdvUsd)}</span>
+        <div class="muted">pool <code>${esc(r.poolAddress)}</code></div>
+        <table><tr><th>+1h</th><th>+6h</th><th>+24h</th></tr>
+        <tr><td>${outcome(r.outcomes["1h"])}</td><td>${outcome(r.outcomes["6h"])}</td><td>${outcome(r.outcomes["24h"])}</td></tr></table>
+      </div>`).join("")
+      : '<p class="muted">No tracked pools yet — the ledger starts recording with the next radar scan.</p>';
+  } catch (e) { $("trackMeta").textContent = "Track record failed: " + e.message; }
+}
+
 // --- Phantom (read-only) ---
 $("phantomBtn").onclick = async () => {
   const provider = window.solana;
@@ -277,6 +327,7 @@ loadRadar();
 // Deep links: #brief, #sentinel, #dd=<token-address>
 if (location.hash === "#brief") showView("brief");
 else if (location.hash === "#sentinel") showView("sentinel");
+else if (location.hash === "#track") showView("track");
 else if (location.hash.startsWith("#dd=")) {
   showView("dd");
   runDd(decodeURIComponent(location.hash.slice(4)));

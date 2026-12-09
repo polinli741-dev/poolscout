@@ -9,6 +9,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { scanNewPools } from "./radar.mjs";
+import { Ledger } from "./ledger.mjs";
 import { diligenceForToken } from "./diligence.mjs";
 import { buildBrief } from "./brief.mjs";
 import {
@@ -22,6 +23,7 @@ const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css",
 
 export function createPoolScoutServer(cg, { dataDir = join(root, "data") } = {}) {
   const store = new SentinelStore(dataDir);
+  const ledger = new Ledger(dataDir);
   let scanCache = null; // {at, scan}
   const SCAN_TTL_MS = 60_000;
 
@@ -34,6 +36,7 @@ export function createPoolScoutServer(cg, { dataDir = join(root, "data") } = {})
     writeFileSync(
       join(dataDir, `radar-${scan.scannedAt.replace(/[:.]/g, "-")}.json`),
       JSON.stringify(scan, null, 2));
+    ledger.recordScan(scan); // T0 outcome-ledger entry for every scan
     return scan;
   }
 
@@ -70,6 +73,9 @@ export function createPoolScoutServer(cg, { dataDir = join(root, "data") } = {})
           ? (scanCache?.scan.pools.find((p) => p.poolAddress === poolAddress) ?? null)
           : null;
         return sendJson(res, 200, await diligenceForToken(cg, address, { pool }));
+      }
+      if (url.pathname === "/api/track-record") {
+        return sendJson(res, 200, { ...ledger.stats(), recent: ledger.recent(50) });
       }
       if (url.pathname === "/api/brief") {
         const scan = await getScan(2);
@@ -140,12 +146,13 @@ export function createPoolScoutServer(cg, { dataDir = join(root, "data") } = {})
     }
   });
 
-  return { server, store, getScan };
+  return { server, store, ledger, getScan };
 }
 
 export async function serve(cg, { port = Number(process.env.PORT ?? 8787),
-  sentinelMinutes = Number(process.env.SENTINEL_MINUTES ?? 5) } = {}) {
-  const { server, store } = createPoolScoutServer(cg);
+  sentinelMinutes = Number(process.env.SENTINEL_MINUTES ?? 5),
+  ledgerMinutes = Number(process.env.LEDGER_MINUTES ?? 10) } = {}) {
+  const { server, store, ledger, getScan } = createPoolScoutServer(cg);
   await new Promise((resolve) => server.listen(port, "127.0.0.1", resolve));
   console.log(`PoolScout web UI: http://127.0.0.1:${port}  (Data by CoinGecko API)`);
   console.log(`Sentinel polling every ${sentinelMinutes} minute(s) over ${store.watchlist().length} watched token(s). Ctrl+C to stop.`);
@@ -155,5 +162,19 @@ export async function serve(cg, { port = Number(process.env.PORT ?? 8787),
   };
   tick();
   setInterval(tick, sentinelMinutes * 60000);
+  // Outcome ledger: scan + record T0, then revisit every due pool
+  // (+1h/+6h/+24h). Runs immediately on boot so collection never gaps
+  // across restarts; revisit state is rebuilt from data/ledger.jsonl.
+  const ledgerTick = async () => {
+    await getScan(2, true);
+    const r = await ledger.runRevisits(cg);
+    const st = ledger.stats();
+    console.log(`ledger: ${st.poolsRecorded} pools recorded, ${st.trackedPools} tracked, ` +
+      `${st.outcomesRecorded} outcomes (${r.recorded} new), ${st.outcomesPending} pending`);
+  };
+  ledgerTick().catch((e) => console.error(`ledger: ${e.message}`));
+  setInterval(() => ledgerTick().catch((e) => console.error(`ledger: ${e.message}`)),
+    ledgerMinutes * 60000);
+  console.log(`Outcome ledger collecting every ${ledgerMinutes} minute(s) (T0 scores + 1h/6h/24h revisits).`);
   return server;
 }

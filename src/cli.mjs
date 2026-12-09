@@ -6,6 +6,9 @@
 //   node src/cli.mjs dd --from-radar N   DD memos for the N newest radar pools
 //   node src/cli.mjs serve               web UI + sentinel polling (localhost)
 //   node src/cli.mjs sentinel [--once]   watchlist checks + alerts (no web UI)
+//   node src/cli.mjs ledger              outcome-ledger track record (stats)
+//   node src/cli.mjs ledger --revisit    record due 1h/6h/24h outcomes now
+//   node src/cli.mjs ledger --export     write docs/track-record.json summary
 // Snapshots/memos/logs land in data/ (gitignored).
 
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -16,6 +19,7 @@ import { scanNewPools } from "./radar.mjs";
 import { diligenceForToken, renderMemo } from "./diligence.mjs";
 import { serve } from "./server.mjs";
 import { SentinelStore, runSentinelCheck } from "./sentinel.mjs";
+import { Ledger } from "./ledger.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -66,6 +70,8 @@ async function runOnce(cg) {
   const scan = await scanNewPools(cg, { pages: flag("--pages", 2) });
   printScan(scan);
   saveScan(scan);
+  const led = new Ledger(join(root, "data")).recordScan(scan);
+  console.log(`ledger: +${led.added} pools at T0 (${led.tracked} tracked for 1h/6h/24h revisits), ${led.total} total`);
   return scan;
 }
 
@@ -135,7 +141,35 @@ if (command === "radar") {
       () => runSentinelCheck(cg, store).catch((e) => console.error(e.message)),
       minutes * 60000);
   }
+} else if (command === "ledger") {
+  const ledger = new Ledger(join(root, "data"));
+  if (args.includes("--revisit")) {
+    const r = await ledger.runRevisits(cg);
+    console.log(`revisits: ${r.recorded} outcome(s) recorded, ${r.errors} fetch error(s)`);
+  }
+  const st = ledger.stats();
+  console.log(`\nPoolScout track record · Data by CoinGecko API`);
+  console.log(`pools recorded at T0: ${st.poolsRecorded} · tracked: ${st.trackedPools} · first T0: ${st.firstT0 ?? "—"}`);
+  console.log(`outcomes recorded: ${st.outcomesRecorded} · pending: ${st.outcomesPending} · due now: ${st.outcomesDueNow}`);
+  for (const light of ["red", "yellow", "green"]) {
+    const b = st.byLight[light];
+    const dot = light === "red" ? "🔴" : light === "yellow" ? "🟡" : "🟢";
+    for (const h of ["1h", "6h", "24h"]) {
+      const x = b.horizons[h];
+      console.log(`${dot} ${light} +${h}: n=${x.n} dead=${x.dead} survived=${x.survived} unknown=${x.unknown}` +
+        (x.deathRatePct === null ? " (no decided outcomes yet)" :
+          ` death rate ${x.deathRatePct.toFixed(1)}% · survival ${x.survivalRatePct.toFixed(1)}%`));
+    }
+  }
+  console.log(`\n${st.methodology}`);
+  if (args.includes("--export")) {
+    const dir = join(root, "docs");
+    mkdirSync(dir, { recursive: true });
+    const file = join(dir, "track-record.json");
+    writeFileSync(file, JSON.stringify({ ...st, recent: ledger.recent(100) }, null, 2));
+    console.log(`exported: ${file}`);
+  }
 } else {
-  console.error(`unknown command: ${command} (use radar | watch | dd | serve | sentinel)`);
+  console.error(`unknown command: ${command} (use radar | watch | dd | serve | sentinel | ledger)`);
   process.exit(1);
 }
