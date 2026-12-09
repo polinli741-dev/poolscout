@@ -4,7 +4,9 @@
 //   node src/cli.mjs watch [--minutes N] poll the radar on an interval
 //   node src/cli.mjs dd <token-address>  DD memo for one Solana token
 //   node src/cli.mjs dd --from-radar N   DD memos for the N newest radar pools
-// Snapshots/memos land in data/ (gitignored).
+//   node src/cli.mjs serve               web UI + sentinel polling (localhost)
+//   node src/cli.mjs sentinel [--once]   watchlist checks + alerts (no web UI)
+// Snapshots/memos/logs land in data/ (gitignored).
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -12,6 +14,8 @@ import { fileURLToPath } from "node:url";
 import { CoinGecko, loadEnv } from "./coingecko.mjs";
 import { scanNewPools } from "./radar.mjs";
 import { diligenceForToken, renderMemo } from "./diligence.mjs";
+import { serve } from "./server.mjs";
+import { SentinelStore, runSentinelCheck } from "./sentinel.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -117,7 +121,21 @@ if (command === "radar") {
   setInterval(() => runOnce(cg).catch((e) => console.error(e.message)), minutes * 60000);
 } else if (command === "dd") {
   await runDiligence(cg);
+} else if (command === "serve") {
+  await serve(cg);
+} else if (command === "sentinel") {
+  const store = new SentinelStore(join(root, "data"));
+  if (!store.watchlist().length)
+    console.log("Watchlist is empty — add tokens via the web UI (serve) or data/watchlist.json.");
+  await runSentinelCheck(cg, store);
+  if (!args.includes("--once")) {
+    const minutes = flag("--minutes", 5);
+    console.log(`Sentinel polling every ${minutes} minute(s). Ctrl+C to stop.`);
+    setInterval(
+      () => runSentinelCheck(cg, store).catch((e) => console.error(e.message)),
+      minutes * 60000);
+  }
 } else {
-  console.error(`unknown command: ${command} (use radar | watch | dd)`);
+  console.error(`unknown command: ${command} (use radar | watch | dd | serve | sentinel)`);
   process.exit(1);
 }

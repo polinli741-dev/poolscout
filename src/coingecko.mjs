@@ -75,4 +75,13 @@ export class CoinGecko {
   tokenTopHolders({ network = "solana", address }) {
     return this.get(`/onchain/networks/${network}/tokens/${address}/top_holders`);
   }
+
+  // All pools trading a token (sentinel picks the deepest for price/liquidity).
+  tokenPools({ network = "solana", address, page = 1 }) {
+    return this.get(`/onchain/networks/${network}/tokens/${address}/pools`, { page });
+  }
+
+  poolByAddress({ network = "solana", address }) {
+    return this.get(`/onchain/networks/${network}/pools/${address}`);
+  }
 }

@@ -1,0 +1,159 @@
+// PoolScout — local web server (Day 3).
+// Zero-dependency Node http server. The CoinGecko API key stays server-side
+// (loaded from .env); the browser only talks to /api/* on localhost and
+// never sees the key. Phantom connect happens in the page (read-only
+// address); holdings import is a public Solana RPC read done here.
+
+import { createServer } from "node:http";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, extname, join, normalize } from "node:path";
+import { fileURLToPath } from "node:url";
+import { scanNewPools } from "./radar.mjs";
+import { diligenceForToken } from "./diligence.mjs";
+import { buildBrief } from "./brief.mjs";
+import {
+  SentinelStore, fetchWalletHoldings, isSolanaAddress, runSentinelCheck,
+} from "./sentinel.mjs";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const publicDir = join(root, "public");
+const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css",
+  ".js": "text/javascript", ".png": "image/png", ".svg": "image/svg+xml" };
+
+export function createPoolScoutServer(cg, { dataDir = join(root, "data") } = {}) {
+  const store = new SentinelStore(dataDir);
+  let scanCache = null; // {at, scan}
+  const SCAN_TTL_MS = 60_000;
+
+  async function getScan(pages = 2, force = false) {
+    if (!force && scanCache && Date.now() - scanCache.at < SCAN_TTL_MS)
+      return scanCache.scan;
+    const scan = await scanNewPools(cg, { pages });
+    scanCache = { at: Date.now(), scan };
+    mkdirSync(dataDir, { recursive: true });
+    writeFileSync(
+      join(dataDir, `radar-${scan.scannedAt.replace(/[:.]/g, "-")}.json`),
+      JSON.stringify(scan, null, 2));
+    return scan;
+  }
+
+  const sendJson = (res, status, body) => {
+    res.writeHead(status, { "content-type": "application/json; charset=utf-8" });
+    res.end(JSON.stringify(body));
+  };
+
+  async function readBody(req) {
+    const chunks = [];
+    let size = 0;
+    for await (const chunk of req) {
+      size += chunk.length;
+      if (size > 64 * 1024) throw new Error("request body too large");
+      chunks.push(chunk);
+    }
+    return chunks.length ? JSON.parse(Buffer.concat(chunks).toString("utf8")) : {};
+  }
+
+  const server = createServer(async (req, res) => {
+    const url = new URL(req.url, "http://localhost");
+    try {
+      // --- API (key stays on this side of the wire) ---
+      if (url.pathname === "/api/radar") {
+        const pages = Math.min(5, Math.max(1, Number(url.searchParams.get("pages") ?? 2)));
+        return sendJson(res, 200, await getScan(pages, url.searchParams.has("fresh")));
+      }
+      if (url.pathname === "/api/dd") {
+        const address = url.searchParams.get("address") ?? "";
+        if (!isSolanaAddress(address))
+          return sendJson(res, 400, { error: "address must be a Solana base58 address" });
+        const poolAddress = url.searchParams.get("pool");
+        const pool = poolAddress
+          ? (scanCache?.scan.pools.find((p) => p.poolAddress === poolAddress) ?? null)
+          : null;
+        return sendJson(res, 200, await diligenceForToken(cg, address, { pool }));
+      }
+      if (url.pathname === "/api/brief") {
+        const scan = await getScan(2);
+        return sendJson(res, 200, buildBrief({
+          scan, alerts: store.recentAlerts(50),
+          runs: store.recentRuns(100), watchlist: store.watchlist(),
+        }));
+      }
+      if (url.pathname === "/api/watchlist" && req.method === "GET") {
+        return sendJson(res, 200, {
+          watchlist: store.watchlist(), state: store.state(),
+          attribution: "Data by CoinGecko API",
+        });
+      }
+      if (url.pathname === "/api/watchlist" && req.method === "POST") {
+        const { address, label, source } = await readBody(req);
+        if (!isSolanaAddress(address))
+          return sendJson(res, 400, { error: "address must be a Solana base58 address" });
+        const { added, list } = store.addWatch({
+          address, label: String(label ?? "").slice(0, 64) || null,
+          source: source === "phantom" ? "phantom" : "manual",
+        });
+        return sendJson(res, 200, { added, watchlist: list });
+      }
+      if (url.pathname === "/api/watchlist/remove" && req.method === "POST") {
+        const { address } = await readBody(req);
+        return sendJson(res, 200, { watchlist: store.removeWatch(address) });
+      }
+      if (url.pathname === "/api/sentinel" && req.method === "GET") {
+        return sendJson(res, 200, {
+          watchlist: store.watchlist(), state: store.state(),
+          alerts: store.recentAlerts(50), runs: store.recentRuns(20),
+          attribution: "Data by CoinGecko API",
+        });
+      }
+      if (url.pathname === "/api/sentinel/check" && req.method === "POST") {
+        return sendJson(res, 200, await runSentinelCheck(cg, store));
+      }
+      if (url.pathname === "/api/wallet/import" && req.method === "POST") {
+        const { address } = await readBody(req);
+        if (!isSolanaAddress(address))
+          return sendJson(res, 400, { error: "wallet address must be a Solana base58 address" });
+        const holdings = await fetchWalletHoldings(address);
+        let added = 0;
+        for (const h of holdings) {
+          if (store.addWatch({ address: h.mint, label: null, source: "phantom" }).added)
+            added += 1;
+        }
+        return sendJson(res, 200, {
+          wallet: address, holdings, addedToWatchlist: added,
+          watchlist: store.watchlist(),
+          note: "Read-only import via public Solana RPC. No signing, no transactions.",
+        });
+      }
+      if (url.pathname.startsWith("/api/"))
+        return sendJson(res, 404, { error: "unknown API route" });
+
+      // --- static frontend ---
+      const rel = url.pathname === "/" ? "index.html" : url.pathname.slice(1);
+      const file = normalize(join(publicDir, rel));
+      if (!file.startsWith(publicDir)) { res.writeHead(403); return res.end("forbidden"); }
+      const body = readFileSync(file);
+      res.writeHead(200, { "content-type": MIME[extname(file)] ?? "application/octet-stream" });
+      return res.end(body);
+    } catch (e) {
+      if (e.code === "ENOENT") { res.writeHead(404); return res.end("not found"); }
+      return sendJson(res, 500, { error: e.message });
+    }
+  });
+
+  return { server, store, getScan };
+}
+
+export async function serve(cg, { port = Number(process.env.PORT ?? 8787),
+  sentinelMinutes = Number(process.env.SENTINEL_MINUTES ?? 5) } = {}) {
+  const { server, store } = createPoolScoutServer(cg);
+  await new Promise((resolve) => server.listen(port, "127.0.0.1", resolve));
+  console.log(`PoolScout web UI: http://127.0.0.1:${port}  (Data by CoinGecko API)`);
+  console.log(`Sentinel polling every ${sentinelMinutes} minute(s) over ${store.watchlist().length} watched token(s). Ctrl+C to stop.`);
+  const tick = () => {
+    if (store.watchlist().length)
+      runSentinelCheck(cg, store).catch((e) => console.error(`sentinel: ${e.message}`));
+  };
+  tick();
+  setInterval(tick, sentinelMinutes * 60000);
+  return server;
+}
