@@ -299,10 +299,19 @@ PoolScout keeps receipts:
    not just the pools that look interesting later.
 3. **Revisits**: tracked pools are automatically re-fetched at
    **+1h, +6h and +24h** and the outcome recorded: liquidity/price
-   change, and **dead** (pool gone, reserve drained below $100, or
-   liquidity/price down ≥ 90% from T0) vs **survived**. Fetch failures
-   are recorded as *unknown*, excluded from rates, and shown — never
-   quietly counted as survived.
+   change, and **dead** vs **survived**. Death needs *multi-signal
+   confirmation* (v2 rule, 2026-12-09): pool gone, price down ≥ 90%,
+   or reserve collapsed **and** price down ≥ 50%. The first 1h batch
+   taught us why: on pumpswap/meteora-dbc the `reserve_in_usd` field
+   collapses to ~$0 on liquidity migration (DBC graduation → DAMM)
+   while the token keeps trading at a *higher* price — 6 of 8 green
+   "deaths" were up +12%…+182% with six-figure volume. Reserve
+   collapsed with price held is recorded as **migrated**, excluded
+   from rates and shown separately. Historical outcomes are
+   re-derived under v2 from their stored numbers (original status
+   kept for audit); the append-only ledger is never rewritten.
+   Fetch failures are recorded as *unknown*, excluded from rates,
+   and shown — never quietly counted as survived.
 4. **Published**: the web UI's Track record tab and
    `node src/cli.mjs ledger` show, per light and horizon, sample size
    next to every rate ("🔴 +24h: dead 41 / n=58, death rate 70.7%"),

@@ -184,7 +184,7 @@ if (command === "wallet") {
     const dot = light === "red" ? "🔴" : light === "yellow" ? "🟡" : "🟢";
     for (const h of ["1h", "6h", "24h"]) {
       const x = b.horizons[h];
-      console.log(`${dot} ${light} +${h}: n=${x.n} dead=${x.dead} survived=${x.survived} unknown=${x.unknown}` +
+      console.log(`${dot} ${light} +${h}: n=${x.n} dead=${x.dead} survived=${x.survived} migrated=${x.migrated ?? 0} unknown=${x.unknown}` +
         (x.deathRatePct === null ? " (no decided outcomes yet)" :
           ` death rate ${x.deathRatePct.toFixed(1)}% · survival ${x.survivalRatePct.toFixed(1)}%`));
     }

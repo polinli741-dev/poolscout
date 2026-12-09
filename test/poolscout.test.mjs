@@ -251,3 +251,17 @@ test("webhook targets/payloads: discord content, telegram text+chat, no url leak
   const none = await notifyAlerts([alert], { env: {}, log: () => {} });
   assert.deepEqual(none, { configured: 0, delivered: 0, failed: 0 });
 });
+
+test("ledger v2: reserve collapse with price up is migrated, not dead", async () => {
+  const { Ledger } = await import("../src/ledger.mjs");
+  const l = new Ledger("/tmp/poolscout-test-ledger-nonexistent");
+  const t0 = { dex: "pumpswap", reserveUsd: 15807, priceUsd: 8.7e-6 };
+  assert.equal(l.classify(t0, { reserveUsd: 0.0004, priceUsd: 1.42e-5 }).status, "migrated");
+  assert.equal(l.classify(t0, { reserveUsd: 0, priceUsd: 1e-9 }).status, "dead");
+  assert.equal(l.classify(t0, { reserveUsd: 50, priceUsd: 3e-6 }).status, "dead"); // collapsed + price -65%
+  assert.equal(l.classify({ dex: "pump-fun", reserveUsd: 110, priceUsd: 1e-7 },
+    { reserveUsd: 81, priceUsd: 0.95e-7 }).status, "survived"); // thin but trading
+  const eff = l.effectiveOutcome(t0, { status: "dead", reason: "old", reserveUsd: 0, priceUsd: 1.42e-5 });
+  assert.equal(eff.status, "migrated");
+  assert.equal(eff.originalStatus, "dead");
+});

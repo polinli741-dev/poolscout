@@ -373,7 +373,7 @@ async function loadTrack() {
       ["red","yellow","green"].map((light) => {
         const b = t.byLight[light];
         const cell = (h) => `${b.horizons[h].dead} / ${b.horizons[h].n}` +
-          (b.horizons[h].unknown ? ` (+${b.horizons[h].unknown} unknown)` : "");
+          (b.horizons[h].migrated ? ` (+${b.horizons[h].migrated} migrated)` : "") + (b.horizons[h].unknown ? ` (+${b.horizons[h].unknown} unknown)` : "");
         return `<tr><td>${dot(light)} ${light}</td><td>${b.tracked}</td><td>${cell("1h")}</td>` +
           `<td>${cell("6h")}</td><td>${cell("24h")}</td>` +
           `<td>${pct(b.horizons["24h"].deathRatePct)}</td><td>${pct(b.horizons["24h"].survivalRatePct)}</td></tr>`;
@@ -384,6 +384,7 @@ async function loadTrack() {
       : o.status === "dead" ? `<span class="red">💀 dead</span> <span class="muted">${esc(o.reason)}</span>`
       : o.status === "survived" ? `<span class="green">✅ survived</span> <span class="muted">liq ${usd(o.reserveUsd)}` +
           (o.reserveChangePct === null ? "" : ` (${o.reserveChangePct >= 0 ? "+" : ""}${o.reserveChangePct.toFixed(1)}%)`) + "</span>"
+      : o.status === "migrated" ? `<span class="yellow">↪️ migrated</span> <span class="muted">${esc(o.reason)}</span>`
       : `<span class="yellow">❔ unknown</span> <span class="muted">${esc(o.reason)}</span>`;
     $("trackList").innerHTML = t.recent.length ? t.recent.map((r) => `
       <div class="card">

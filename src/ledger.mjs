@@ -108,18 +108,51 @@ export class Ledger {
 
   classify(t0, now) {
     // now: normalized pool or null when the pool no longer resolves.
+    // Multi-signal rule (v2, 2026-12-09): reserve_in_usd alone is NOT
+    // death. On pumpswap and meteora-dbc the reserve field collapses
+    // to ~$0 while the token keeps trading at a higher price with
+    // six-figure volume (DBC graduation migrates liquidity to DAMM;
+    // PumpSwap reserve reporting zeroes out) — the first 1h batch had
+    // green "deaths" up +63%/+182%. Dead therefore needs confirmation:
+    // pool gone, price down >= 90%, or reserve collapsed AND price
+    // down >= 50%. Reserve collapsed with price held = "migrated"
+    // (liquidity moved / field not meaningful), excluded from rates.
     if (!now) return { status: "dead", reason: "pool no longer returned by CoinGecko onchain" };
     const pct = (from, to) =>
       from !== null && from > 0 && to !== null ? ((to - from) / from) * 100 : null;
     const reserveChangePct = pct(t0.reserveUsd, now.reserveUsd);
     const priceChangePct = pct(t0.priceUsd, now.priceUsd);
-    if (now.reserveUsd === null || now.reserveUsd < DEAD_RESERVE_USD)
-      return { status: "dead", reason: `liquidity reserve ${now.reserveUsd === null ? "unreported" : "$" + Math.round(now.reserveUsd)} (< $${DEAD_RESERVE_USD})`, reserveChangePct, priceChangePct };
-    if (reserveChangePct !== null && reserveChangePct <= DEAD_DROP_PCT)
-      return { status: "dead", reason: `liquidity down ${Math.abs(reserveChangePct).toFixed(1)}% from T0`, reserveChangePct, priceChangePct };
+    const base = { reserveChangePct, priceChangePct };
     if (priceChangePct !== null && priceChangePct <= DEAD_DROP_PCT)
-      return { status: "dead", reason: `price down ${Math.abs(priceChangePct).toFixed(1)}% from T0`, reserveChangePct, priceChangePct };
-    return { status: "survived", reason: "pool still trading with liquidity at revisit", reserveChangePct, priceChangePct };
+      return { status: "dead", reason: `price down ${Math.abs(priceChangePct).toFixed(1)}% from T0`, ...base };
+    const reserveCollapsed =
+      (now.reserveUsd !== null && now.reserveUsd < DEAD_RESERVE_USD &&
+        reserveChangePct !== null && reserveChangePct <= DEAD_DROP_PCT) ||
+      (reserveChangePct !== null && reserveChangePct <= -99);
+    if (reserveCollapsed && priceChangePct !== null && priceChangePct <= -50)
+      return { status: "dead", reason: `reserve collapsed and price down ${Math.abs(priceChangePct).toFixed(1)}% from T0 (multi-signal)`, ...base };
+    if (reserveCollapsed)
+      return { status: "migrated", reason: `reserve field collapsed to $${Math.round(now.reserveUsd ?? 0)} but price ${priceChangePct === null ? "unreported" : (priceChangePct >= 0 ? "+" : "") + priceChangePct.toFixed(1) + "%"} — liquidity migrated or reserve not reported for this DEX (${t0.dex ?? "unknown"}), not counted as dead`, ...base };
+    if (now.reserveUsd === null)
+      return { status: "unknown", reason: "reserve unreported at revisit and price did not confirm death", ...base };
+    return { status: "survived", reason: "pool still trading with liquidity at revisit", ...base };
+  }
+
+  // Re-derive an already-recorded outcome under the current (v2)
+  // multi-signal rule from its stored numbers. The append-only ledger
+  // is never rewritten; statistics and display use this effective
+  // status and keep the original alongside for audit.
+  effectiveOutcome(t0, outcome) {
+    if (!outcome) return null;
+    if (outcome.status === "unknown" && /fetch failed/.test(outcome.reason ?? ""))
+      return outcome;
+    const poolGone = outcome.reserveUsd === null && outcome.priceUsd === null;
+    const verdict = this.classify(t0, poolGone ? null : {
+      reserveUsd: outcome.reserveUsd, priceUsd: outcome.priceUsd,
+    });
+    if (verdict.status === outcome.status) return outcome;
+    return { ...outcome, status: verdict.status, reason: verdict.reason,
+      originalStatus: outcome.status, reclassified: "v2 multi-signal rule" };
   }
 
   // Fetch every due pool (bounded per run) and append its outcome.
@@ -172,14 +205,15 @@ export class Ledger {
       for (const h of HORIZONS) {
         const rows = tracked
           .filter((r) => r.light === light)
-          .map((r) => this.outcomes.get(`${r.poolAddress}|${h.id}`))
+          .map((r) => this.effectiveOutcome(r, this.outcomes.get(`${r.poolAddress}|${h.id}`)))
           .filter(Boolean);
         const dead = rows.filter((o) => o.status === "dead").length;
         const survived = rows.filter((o) => o.status === "survived").length;
+        const migrated = rows.filter((o) => o.status === "migrated").length;
         const unknown = rows.filter((o) => o.status === "unknown").length;
         const decided = dead + survived;
         byLight[light].horizons[h.id] = {
-          n: rows.length, dead, survived, unknown,
+          n: rows.length, dead, survived, migrated, unknown,
           deathRatePct: decided ? (dead / decided) * 100 : null,
           survivalRatePct: decided ? (survived / decided) * 100 : null,
         };
@@ -201,9 +235,15 @@ export class Ledger {
       methodology:
         "Every radar scan is recorded at T0 (first sighting per pool). " +
         "Up to 2 newly-seen pools per light per scan are tracked and " +
-        "revisited at +1h/+6h/+24h. Dead = pool gone, reserve < $100, " +
-        "or liquidity/price down >= 90% from T0. Unknown outcomes are " +
-        "excluded from rates and shown separately. Scores are " +
+        "revisited at +1h/+6h/+24h. Dead needs multi-signal " +
+        "confirmation (v2 rule, 2026-12-09): pool gone, price down " +
+        ">= 90%, or reserve collapsed AND price down >= 50%. Reserve " +
+        "collapsed with price held (pumpswap/meteora-dbc reserve " +
+        "field zeroes on migration) is 'migrated', excluded from " +
+        "rates. Historical outcomes are re-derived under v2 from " +
+        "stored numbers; the append-only ledger is never rewritten. " +
+        "Unknown outcomes are excluded from rates and shown " +
+        "separately. Scores are " +
         "PoolScout's own heuristic, not a CoinGecko field.",
       attribution: "Data by CoinGecko API",
     };
@@ -217,7 +257,7 @@ export class Ledger {
       .map((r) => ({
         ...r,
         outcomes: Object.fromEntries(HORIZONS.map((h) => [
-          h.id, this.outcomes.get(`${r.poolAddress}|${h.id}`) ?? null,
+          h.id, this.effectiveOutcome(r, this.outcomes.get(`${r.poolAddress}|${h.id}`)),
         ])),
       }));
     return rows;
