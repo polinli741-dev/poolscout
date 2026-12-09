@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Unit tests (pure logic, no API key)
+        run: npm test
+      - name: Zero-key replay smoke test
+        run: node src/cli.mjs demo
+      - name: Syntax check every source file
+        run: |
+          for f in src/*.mjs scripts/*.mjs test/*.mjs; do node --check "$f"; done
