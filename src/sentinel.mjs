@@ -2,8 +2,11 @@
 // Polls watchlist tokens (manual adds + Phantom holdings import) and alerts
 // on liquidity drains, violent price moves, authority changes, and holder
 // concentration spikes. No webhooks exist on this plan, so the agent polls
-// on an interval with a small call budget: 3 calls per token per check
-// (token pools + token info + top holders).
+// on an interval with a small call budget: 4 calls per token per check
+// (token pools + token info + top holders + deepest-pool liquidity_events).
+// The liquidity_events feed (Analyst-exclusive) names the wallet that
+// pulled liquidity and how much — the rug-pull early warning. Some DEXes
+// are not tracked (HTTP 400); that degrades to tracked=false, never a crash.
 //
 // State lives in data/ (gitignored):
 //   watchlist.json       [{address, label, source, addedAt}]
@@ -21,7 +24,24 @@ export const DEFAULT_THRESHOLDS = {
   priceMovePct: 25, // |price change| >= 25% since last check
   concentrationJumpPp: 10, // top-1 ex-custody share jumps >= 10 points
   concentrationCeilingPct: 50, // top-1 ex-custody crosses 50%
+  liquidityRemoveMinUsd: 500, // single remove event worth alerting on
+  liquidityRemoveReservePct: 10, // ...or >= 10% of deepest-pool reserve
+  liquidityRemoveCriticalPct: 30, // remove >= 30% of reserve = critical
 };
+
+// Normalize liquidity_events rows (newest first from the API).
+export function normalizeLiquidityEvents(raw) {
+  return (raw?.data ?? []).map((row) => {
+    const a = row.attributes ?? {};
+    return {
+      txHash: a.tx_hash ?? null,
+      kind: a.kind ?? null, // "add" | "remove"
+      from: a.tx_from_address ?? null,
+      at: a.block_timestamp ?? null,
+      volumeUsd: num(a.volume_in_usd),
+    };
+  }).filter((e) => e.txHash && e.kind);
+}
 
 const num = (v) => (v === null || v === undefined ? null : Number(v));
 export const isSolanaAddress = (s) =>
@@ -99,6 +119,23 @@ export async function snapshotToken(cg, address, { network = "solana" } = {}) {
   const token = normalizeTokenInfo(infoRaw);
   const holders = normalizeTopHolders(holdersRaw);
   const deepest = pools[0] ?? null;
+  // Liquidity events for the deepest pool. Untracked DEX -> HTTP 400 ->
+  // tracked=false (explicit, shown in snapshot), never a failed check.
+  let liquidityEvents = { tracked: false, poolAddress: deepest?.poolAddress ?? null, events: [] };
+  // Try the deepest pools in order (max 3): liquidity_events coverage is
+  // per-DEX, so the deepest pool may be untracked while the next is not.
+  for (const pool of pools.slice(0, 3)) {
+    if (!pool.poolAddress) continue;
+    try {
+      const eventsRaw = await cg.poolLiquidityEvents({ network, address: pool.poolAddress });
+      liquidityEvents = {
+        tracked: true,
+        poolAddress: pool.poolAddress,
+        events: normalizeLiquidityEvents(eventsRaw).slice(0, 10),
+      };
+      break;
+    } catch { /* not tracked for this DEX — try the next pool */ }
+  }
   return {
     address,
     symbol: token.symbol,
@@ -117,10 +154,12 @@ export async function snapshotToken(cg, address, { network = "solana" } = {}) {
     holderCount: token.holderCount,
     top1ExCustodyPct: holders.top1ExCustodyPct,
     top10ExCustodyPct: holders.top10ExCustodyPct,
+    liquidityEvents,
     sources: {
       priceLiquidity: "GET /onchain/networks/solana/tokens/{address}/pools",
       authorities: "GET /onchain/networks/solana/tokens/{address}/info",
       concentration: "GET /onchain/networks/solana/tokens/{address}/top_holders",
+      liquidityEvents: "GET /onchain/networks/solana/pools/{pool}/liquidity_events",
     },
     attribution: "Data by CoinGecko API",
   };
@@ -199,6 +238,31 @@ export function diffSnapshots(prev, curr, thresholds = DEFAULT_THRESHOLDS) {
       push("concentration", "warn",
         `largest non-custody holder crossed ${thresholds.concentrationCeilingPct}% (now ${curr.top1ExCustodyPct.toFixed(2)}%)`,
         curr.sources.concentration);
+  }
+
+  // Liquidity-remove events not seen last check (same deepest pool only —
+  // a pool switch resets the event baseline instead of false-alarming).
+  const prevEvents = prev.liquidityEvents;
+  const currEvents = curr.liquidityEvents;
+  if (prevEvents?.tracked && currEvents?.tracked &&
+      prevEvents.poolAddress === currEvents.poolAddress) {
+    const seen = new Set(prevEvents.events.map((e) => e.txHash));
+    for (const e of currEvents.events) {
+      if (seen.has(e.txHash) || e.kind !== "remove") continue;
+      const reservePct = curr.reserveUsd > 0 && e.volumeUsd !== null
+        ? (e.volumeUsd / curr.reserveUsd) * 100 : null;
+      const bigEnough = (e.volumeUsd ?? 0) >= thresholds.liquidityRemoveMinUsd ||
+        (reservePct !== null && reservePct >= thresholds.liquidityRemoveReservePct);
+      if (!bigEnough) continue;
+      push("liquidity-remove",
+        reservePct !== null && reservePct >= thresholds.liquidityRemoveCriticalPct
+          ? "critical" : "warn",
+        `liquidity REMOVE ${fmtUsd(e.volumeUsd)} by ${e.from} at ${e.at}` +
+        (reservePct !== null
+          ? ` (${reservePct.toFixed(1)}% of current deepest-pool reserve ${fmtUsd(curr.reserveUsd)})` : "") +
+        ` tx ${e.txHash}`,
+        curr.sources.liquidityEvents);
+    }
   }
   return alerts;
 }

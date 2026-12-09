@@ -1,5 +1,7 @@
 # PoolScout — Solana New-Pool Due Diligence & Holdings Sentinel
 
+[![CI](https://github.com/polinli741-dev/poolscout/actions/workflows/ci.yml/badge.svg)](https://github.com/polinli741-dev/poolscout/actions/workflows/ci.yml)
+
 **Data by CoinGecko API**
 
 Solana launches thousands of new pools a day, and most of them are traps.
@@ -59,6 +61,14 @@ Day 6 (2026-12-09): wallet balances/PnL (Analyst-exclusive endpoints,
 Phantom read-only), wash-trading forensics in every DD memo (recent-trades
 ping-pong/dominant-wallet/anomaly analysis), zero-key replay demo, and an
 MCP server (`poolscout_radar` / `poolscout_dd` / `poolscout_track_record`).
+Day 7 (2026-12-09): **dual-source authority verification** — every DD memo
+cross-checks CoinGecko's mint/freeze authority against the Solana mint
+account itself via public JSON-RPC (mismatch = red finding; Token-2022
+permanent-delegate / frozen-default / transfer-hook extensions surfaced);
+`holders_chart` holder-trend + `top_traders` profit-extraction findings in
+DD; sentinel now watches **`liquidity_events`** (who pulled liquidity, how
+much, which tx); unit tests + GitHub Actions CI that run with **zero API
+key** (`npm test`, 12 tests).
 
 ![Radar](screenshots/1-radar.png)
 ![Due diligence](screenshots/2-diligence.png)
@@ -171,18 +181,36 @@ PoolScout is built on CoinGecko's **onchain** endpoints (Analyst plan):
   USD values and 24h moves, realized/unrealized PnL totals and per-token
   stats, each figure citing its endpoint. Holdings also import into the
   sentinel watchlist, so the agent guards the wallet you actually hold.
+- **Holders chart** (`GET /onchain/networks/solana/tokens/{address}/holders_chart`,
+  Analyst-exclusive) — holder-count trend in every DD memo: first → peak →
+  latest, with a warning when the holder base is down ≥30% from peak.
+- **Top traders** (`GET /onchain/networks/solana/tokens/{address}/top_traders`,
+  Analyst-exclusive) — profit-extraction check: if one wallet took ≥50% of
+  all realized profit in the top list, the memo flags the insider-exit
+  shape; sell-only wallets are counted too.
+- **Liquidity events** (`GET /onchain/networks/solana/pools/{pool}/liquidity_events`,
+  Analyst-exclusive) — the sentinel's rug-pull early warning: each check
+  diffs the deepest pools' add/remove events and alerts on new removes
+  (≥$500 or ≥10% of reserve; critical at ≥30%), naming the wallet, amount,
+  time and tx hash. Coverage is per-DEX — untracked DEXes return HTTP 400
+  and degrade to an explicit `tracked: false`, never a crash or a silent
+  pass.
 
 The agent polls on an interval (no webhooks) with a small, explicit call
 budget: one radar scan of 40 pools costs 2 API calls; one DD memo costs
-3 calls (token info + top holders + recent trades), so
-`dd --from-radar 3` costs 10; one wallet report costs 2 calls; one
-sentinel check costs 3 calls per watched token (pools + info + holders).
+5 calls (token info + top holders + recent trades + holders chart + top
+traders, plus a free Solana RPC mint read), so `dd --from-radar 3` costs
+16; one wallet report costs 2 calls; one sentinel check costs 4–6 calls
+per watched token (pools + info + holders + liquidity events for up to
+the 3 deepest pools).
 The API key is read from `.env` only — it is never committed, printed,
 logged, or sent to the browser (see `.env.example`).
 
 Sentinel alert rules (defaults, all cited with before/after values):
 deepest-pool liquidity −30% since last check (critical at −60% or under
-$100), price move ≥25% (critical at −50%), mint/freeze authority appears,
+$100), new liquidity-remove events from `liquidity_events` (≥$500 or
+≥10% of reserve, critical at ≥30% — wallet, amount and tx named), price
+move ≥25% (critical at −50%), mint/freeze authority appears,
 changes, or is renounced, honeypot flag flips on, largest non-custody
 holder share jumps ≥10 points or crosses 50%. Alerts and per-check runs
 append to `data/sentinel-alerts.jsonl` / `data/sentinel-runs.jsonl` —
@@ -202,6 +230,17 @@ holdings into the sentinel watchlist via a public Solana JSON-RPC
 `getTokenAccountsByOwner` read. No Phantom? Paste any wallet address for
 the same report; everything else works, and tokens can be added to the
 watchlist manually.
+
+**Dual-source authority verification:** mint/freeze authority decides
+whether supply can be inflated or wallets frozen, so PoolScout does not
+trust one source for it. Every DD memo also reads the mint account
+directly from Solana mainnet (JSON-RPC `getAccountInfo`, jsonParsed) and
+cross-checks it against CoinGecko's token info. Agreement is cited with
+the slot number; **disagreement is a red finding (+15)** naming both
+values — trust the chain, and treat the discrepancy itself as risk.
+The RPC read also surfaces Token-2022 extension risks CoinGecko does not
+report: permanent delegate (can move/burn holder tokens), frozen default
+account state, and transfer hooks.
 
 ## Risk score (v0)
 
@@ -309,6 +348,10 @@ record in about a minute, then repeat it live with their own key.
 - [x] Zero-key replay demo + README judge path
 - [x] MCP server: radar / dd / track-record tools
 - [x] Online replay demo on GitHub Pages (docs/, zero key)
+- [x] Dual-source authority verification (CoinGecko vs Solana RPC mint read)
+- [x] Liquidity-events sentinel alerts (who pulled, how much, which tx)
+- [x] Holders-chart trend + top-traders extraction checks in DD
+- [x] Unit tests + GitHub Actions CI (zero key: `npm test`)
 - [ ] 24/7 run record (collecting since 2026-12-09)
 - [ ] Demo video (≤3 min) + Earn submission
 

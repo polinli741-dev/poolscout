@@ -8,6 +8,13 @@
 // Score: 0 (calm) .. 100 (stay away), sum of named finding points, capped.
 // Unknown data is reported as unknown and still costs points — silence from
 // an endpoint is itself a risk signal for a minutes-old token, never a pass.
+//
+// Dual-source rule: mint/freeze authority is cross-checked against the
+// Solana mint account itself (src/rpc.mjs). A CoinGecko-vs-chain mismatch
+// is flagged red in the memo — one of the sources is stale or wrong, and
+// either way the authority picture cannot be trusted at face value.
+
+import { compareAuthorities, fetchMintAuthorities } from "./rpc.mjs";
 
 const num = (v) => (v === null || v === undefined ? null : Number(v));
 const usd = (v) =>
@@ -160,6 +167,100 @@ export function analyzeWashTrading(trades, { poolReserveUsd = null } = {}) {
   };
 }
 
+// --- Holder trend (holders_chart) + top traders ---
+// Concentration is a snapshot; these two Analyst endpoints add direction:
+// is the holder base growing or bleeding, and has one wallet already
+// extracted most of the profit (insider-exit shape)?
+export function normalizeHoldersChart(raw) {
+  const list = raw?.data?.attributes?.token_holders_list ?? [];
+  const points = list
+    .map(([at, count]) => ({ at, count: num(count) }))
+    .filter((p) => p.at && p.count !== null);
+  if (!points.length) return { points: [], first: null, latest: null, peak: null };
+  const peak = points.reduce((m, p) => (p.count > m.count ? p : m), points[0]);
+  const latest = points[points.length - 1];
+  const first = points[0];
+  return {
+    points,
+    first,
+    latest,
+    peak,
+    changeFromFirstPct: first.count > 0
+      ? ((latest.count - first.count) / first.count) * 100 : null,
+    drawdownFromPeakPct: peak.count > 0
+      ? ((peak.count - latest.count) / peak.count) * 100 : null,
+  };
+}
+
+export function normalizeTopTraders(raw) {
+  const traders = (raw?.data?.attributes?.traders ?? []).map((t) => ({
+    address: t.address ?? null,
+    realizedPnlUsd: num(t.realized_pnl_usd),
+    unrealizedPnlUsd: num(t.unrealized_pnl_usd),
+    buyCount: t.total_buy_count ?? null,
+    sellCount: t.total_sell_count ?? null,
+    totalBuyUsd: num(t.total_buy_usd),
+    totalSellUsd: num(t.total_sell_usd),
+  }));
+  const profitable = traders.filter((t) => (t.realizedPnlUsd ?? 0) > 0);
+  const totalRealized = profitable.reduce((s, t) => s + t.realizedPnlUsd, 0);
+  const top = profitable[0] ?? null;
+  return {
+    traders,
+    topTrader: top,
+    totalRealizedPnlUsd: totalRealized,
+    topShareOfRealizedPct: top && totalRealized > 0
+      ? (top.realizedPnlUsd / totalRealized) * 100 : null,
+    // Wallets that only ever sold — airdrop/insider distribution shape.
+    sellOnlyCount: traders.filter(
+      (t) => (t.sellCount ?? 0) > 0 && !(t.buyCount ?? 0)).length,
+  };
+}
+
+function holderTrendFindings(chart, add, source) {
+  if (!chart || !chart.points.length) {
+    add("holder trend", "unknown", 3,
+      "holders_chart returned no snapshots — holder-base direction cannot be verified",
+      source);
+    return;
+  }
+  const { first, latest, peak, drawdownFromPeakPct } = chart;
+  const base = `holders ${first.count} (${first.at}) -> peak ${peak.count} (${peak.at}) -> ${latest.count} (${latest.at}), ${chart.points.length} snapshots`;
+  if (drawdownFromPeakPct !== null && drawdownFromPeakPct >= 30) {
+    add("holder trend", "warn", 5,
+      `${base}; holder base is down ${drawdownFromPeakPct.toFixed(1)}% from peak — holders are leaving`,
+      source);
+  } else {
+    add("holder trend", "pass", 0, base, source);
+  }
+}
+
+function topTraderFindings(topTraders, add, source) {
+  if (!topTraders || !topTraders.traders.length) {
+    add("top traders", "unknown", 3,
+      "top_traders returned no rows — profit extraction cannot be verified", source);
+    return;
+  }
+  const top = topTraders.topTrader;
+  if (top && topTraders.topShareOfRealizedPct !== null &&
+      topTraders.topShareOfRealizedPct >= 50 && top.realizedPnlUsd >= 100) {
+    add("top traders", "warn", 5,
+      `one wallet (${top.address}) took ${usd(top.realizedPnlUsd)} realized PnL — ` +
+      `${topTraders.topShareOfRealizedPct.toFixed(1)}% of all realized profit in the ` +
+      `top-${topTraders.traders.length} list; insider-exit shape`, source);
+  } else if (top) {
+    add("top traders", "pass", 0,
+      `top realized PnL ${usd(top.realizedPnlUsd)} by ${top.address}` +
+      (topTraders.topShareOfRealizedPct !== null
+        ? ` (${topTraders.topShareOfRealizedPct.toFixed(1)}% of top-list realized profit)` : "") +
+      `; ${topTraders.sellOnlyCount} sell-only wallet(s) in list`, source);
+  } else {
+    add("top traders", "pass", 0,
+      `no wallet in the top-${topTraders.traders.length} list has positive realized PnL yet; ` +
+      `${topTraders.sellOnlyCount} sell-only wallet(s)`, source);
+  }
+}
+
 const WASH_CAP = 25;
 
 function washFindings(wash, add, source) {
@@ -237,7 +338,10 @@ function washFindings(wash, add, source) {
 
 // pool: a normalized radar pool (src/radar.mjs) or null for address-only DD.
 // wash: analyzeWashTrading() output, or null when trades were not fetched.
-export function assessDiligence({ token, holders, pool = null, wash = null }) {
+// rpc: fetchMintAuthorities() output, or null when the RPC read failed.
+// chart / topTraders: normalized holders_chart / top_traders, or null.
+export function assessDiligence({ token, holders, pool = null, wash = null,
+  rpc = null, chart = null, topTraders = null }) {
   const findings = [];
   const add = (check, verdict, points, evidence, source) =>
     findings.push({ check, verdict, points, evidence, source });
@@ -245,6 +349,9 @@ export function assessDiligence({ token, holders, pool = null, wash = null }) {
   const HOLDERS = "GET /onchain/networks/solana/tokens/{address}/top_holders";
   const MEGA = "GET /onchain/pools/megafilter?networks=solana";
   const TRADES = "GET /onchain/networks/solana/tokens/{address}/trades";
+  const RPC = "Solana JSON-RPC getAccountInfo (mint account, jsonParsed)";
+  const CHART = "GET /onchain/networks/solana/tokens/{address}/holders_chart";
+  const TOP_TRADERS = "GET /onchain/networks/solana/tokens/{address}/top_traders";
 
   // --- Authorities: can supply be inflated / wallets frozen? ---
   if (token.mintAuthority) {
@@ -268,6 +375,30 @@ export function assessDiligence({ token, holders, pool = null, wash = null }) {
   } else {
     add("honeypot", "unknown", 5,
       `is_honeypot=${token.isHoneypot ?? "not reported"} — sellability not verified`, INFO);
+  }
+
+  // --- Dual-source authority cross-check (CoinGecko vs Solana RPC) ---
+  const cross = compareAuthorities(token, rpc);
+  if (cross.status === "unavailable") {
+    add("authority cross-check (RPC)", "unknown", 0,
+      "Solana RPC mint read unavailable — authority fields rest on CoinGecko alone this run",
+      RPC);
+  } else if (cross.status === "mismatch") {
+    for (const m of cross.mismatches) {
+      add(`authority mismatch: ${m.label}`, "fail", 15,
+        `🔴 SOURCES DISAGREE on ${m.label} authority — CoinGecko reports ` +
+        `${m.coingecko ?? "none"}, Solana mint account reports ${m.onchain ?? "none"} ` +
+        `(slot ${rpc.slot ?? "?"}). Trust the chain value; the discrepancy itself is a risk signal`,
+        `${INFO} vs ${RPC}`);
+    }
+  } else {
+    add("authority cross-check (RPC)", "pass", 0,
+      `CoinGecko and Solana mint account agree: mint authority ` +
+      `${rpc.mintAuthority ?? "none"}, freeze authority ${rpc.freezeAuthority ?? "none"} ` +
+      `(${rpc.program}, slot ${rpc.slot ?? "?"})`, RPC);
+  }
+  for (const risk of cross.extensionRisks) {
+    add(`token-2022: ${risk.kind}`, "fail", 15, risk.detail, RPC);
   }
 
   // --- Holder concentration (excl. LP/pool custody) ---
@@ -352,6 +483,10 @@ export function assessDiligence({ token, holders, pool = null, wash = null }) {
   // --- Wash trading (recent-trades forensics) ---
   washFindings(wash, add, TRADES);
 
+  // --- Holder trend + profit extraction (Analyst endpoints) ---
+  holderTrendFindings(chart, add, CHART);
+  topTraderFindings(topTraders, add, TOP_TRADERS);
+
   // --- Identity / reputation context ---
   if (token.gtScore !== null) {
     add("GT score", token.gtScore < 30 ? "warn" : "pass", token.gtScore < 30 ? 5 : 0,
@@ -373,22 +508,33 @@ export function assessDiligence({ token, holders, pool = null, wash = null }) {
 
 export async function diligenceForToken(cg, address, { pool = null, network = "solana" } = {}) {
   const fetchedAt = new Date().toISOString();
-  const [infoRaw, holdersRaw, tradesRaw] = await Promise.all([
-    cg.tokenInfo({ network, address }),
-    cg.tokenTopHolders({ network, address }),
-    // Trades feed wash forensics; a failure there must not sink the memo —
-    // it becomes an explicit "unknown" finding instead.
-    cg.tokenTrades({ network, address }).catch(() => null),
-  ]);
+  const [infoRaw, holdersRaw, tradesRaw, chartRaw, tradersRaw, rpc] =
+    await Promise.all([
+      cg.tokenInfo({ network, address }),
+      cg.tokenTopHolders({ network, address }),
+      // Trades feed wash forensics; a failure there must not sink the memo —
+      // it becomes an explicit "unknown" finding instead.
+      cg.tokenTrades({ network, address }).catch(() => null),
+      cg.tokenHoldersChart({ network, address }).catch(() => null),
+      cg.tokenTopTraders({ network, address }).catch(() => null),
+      // Dual-source authority check straight from the mint account.
+      // RPC failure degrades to an explicit unknown, never a silent pass.
+      fetchMintAuthorities(address).catch(() => null),
+    ]);
   const token = normalizeTokenInfo(infoRaw);
   const holders = normalizeTopHolders(holdersRaw);
   const wash = tradesRaw
     ? analyzeWashTrading(normalizeTrades(tradesRaw),
         { poolReserveUsd: pool?.reserveUsd ?? null })
     : null;
-  const assessment = assessDiligence({ token, holders, pool, wash });
+  const chart = chartRaw ? normalizeHoldersChart(chartRaw) : null;
+  const topTraders = tradersRaw ? normalizeTopTraders(tradersRaw) : null;
+  const assessment = assessDiligence(
+    { token, holders, pool, wash, rpc, chart, topTraders });
   return {
     fetchedAt, network, address, token, holders, pool, wash,
+    rpc, chart, topTraders,
+    authorityCrossCheck: compareAuthorities(token, rpc).status,
     ...assessment,
     apiCalls: cg.calls,
     attribution: "Data by CoinGecko API",
@@ -446,6 +592,40 @@ export function renderMemo(dd) {
       : `No recent trades returned (source: ` +
         `\`GET /onchain/networks/solana/tokens/{address}/trades\`) — ` +
         `flow authenticity unverified, scored as unknown.`,
+    ``,
+    `## Authority cross-check (dual source)`,
+    ``,
+    dd.rpc?.isMint
+      ? `Solana mint account (${dd.rpc.program}, slot ${dd.rpc.slot ?? "?"}): ` +
+        `mint authority ${dd.rpc.mintAuthority ?? "none"}, freeze authority ` +
+        `${dd.rpc.freezeAuthority ?? "none"}` +
+        (dd.rpc.extensions?.length
+          ? `, Token-2022 extensions: ${dd.rpc.extensions.join(", ")}` : "") +
+        `. CoinGecko-vs-chain verdict: **${dd.authorityCrossCheck}** ` +
+        `(sources: \`GET /onchain/networks/solana/tokens/{address}/info\` vs ` +
+        `Solana JSON-RPC \`getAccountInfo\`).`
+      : `Solana RPC mint read unavailable this run — authority fields rest on ` +
+        `CoinGecko alone (source: Solana JSON-RPC \`getAccountInfo\`).`,
+    ``,
+    `## Holder trend & top traders`,
+    ``,
+    dd.chart?.points?.length
+      ? `Holders ${dd.chart.first.count} (${dd.chart.first.at}) -> peak ` +
+        `${dd.chart.peak.count} (${dd.chart.peak.at}) -> ${dd.chart.latest.count} ` +
+        `(${dd.chart.latest.at}) across ${dd.chart.points.length} snapshots ` +
+        `(source: \`GET /onchain/networks/solana/tokens/{address}/holders_chart\`).`
+      : `No holders_chart snapshots returned (source: ` +
+        `\`GET /onchain/networks/solana/tokens/{address}/holders_chart\`).`,
+    dd.topTraders?.traders?.length
+      ? `Top-${dd.topTraders.traders.length} traders: total realized PnL ` +
+        `${usd(dd.topTraders.totalRealizedPnlUsd)}` +
+        (dd.topTraders.topTrader
+          ? `, top wallet ${usd(dd.topTraders.topTrader.realizedPnlUsd)} ` +
+            `(${dd.topTraders.topShareOfRealizedPct?.toFixed(1) ?? "—"}% of realized)` : "") +
+        `, ${dd.topTraders.sellOnlyCount} sell-only wallet(s) ` +
+        `(source: \`GET /onchain/networks/solana/tokens/{address}/top_traders\`).`
+      : `No top_traders rows returned (source: ` +
+        `\`GET /onchain/networks/solana/tokens/{address}/top_traders\`).`,
     ``,
     `> PoolScout is a risk-screening agent, not financial advice. ` +
       `A green light means no structural red flags in the cited data — new Solana pools can still go to zero.`,

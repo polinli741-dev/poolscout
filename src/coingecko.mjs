@@ -102,4 +102,23 @@ export class CoinGecko {
   tokenTrades({ network = "solana", address }) {
     return this.get(`/onchain/networks/${network}/tokens/${address}/trades`);
   }
+
+  // Analyst-exclusive: holder-count time series (trend, not snapshot) and
+  // the most profitable wallets on a token (smart-money / insider-exit
+  // signal). Both feed the DD memo.
+  tokenHoldersChart({ network = "solana", address }) {
+    return this.get(`/onchain/networks/${network}/tokens/${address}/holders_chart`);
+  }
+
+  tokenTopTraders({ network = "solana", address }) {
+    return this.get(`/onchain/networks/${network}/tokens/${address}/top_traders`);
+  }
+
+  // Analyst-exclusive liquidity add/remove events for one pool: who pulled
+  // liquidity, when, and how much. The sentinel's rug-pull early warning.
+  // Note: some DEXes are not tracked and return HTTP 400 — callers must
+  // treat that as "not tracked", not as an error worth crashing on.
+  poolLiquidityEvents({ network = "solana", address }) {
+    return this.get(`/onchain/networks/${network}/pools/${address}/liquidity_events`);
+  }
 }
