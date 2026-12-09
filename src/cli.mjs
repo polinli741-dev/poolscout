@@ -2,13 +2,16 @@
 // PoolScout CLI.
 //   node src/cli.mjs radar [--pages N]   one scan of newest Solana pools
 //   node src/cli.mjs watch [--minutes N] poll the radar on an interval
-// Snapshots land in data/radar-<timestamp>.json (gitignored).
+//   node src/cli.mjs dd <token-address>  DD memo for one Solana token
+//   node src/cli.mjs dd --from-radar N   DD memos for the N newest radar pools
+// Snapshots/memos land in data/ (gitignored).
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CoinGecko, loadEnv } from "./coingecko.mjs";
 import { scanNewPools } from "./radar.mjs";
+import { diligenceForToken, renderMemo } from "./diligence.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
@@ -62,6 +65,46 @@ async function runOnce(cg) {
   return scan;
 }
 
+function saveMemo(dd) {
+  const dir = join(root, "data");
+  mkdirSync(dir, { recursive: true });
+  const stamp = dd.fetchedAt.replace(/[:.]/g, "-");
+  const base = join(dir, `dd-${dd.token.symbol ?? "token"}-${stamp}`);
+  writeFileSync(`${base}.md`, renderMemo(dd));
+  writeFileSync(`${base}.json`, JSON.stringify(dd, null, 2));
+  console.log(`memo: ${base}.md`);
+}
+
+async function runDiligence(cg) {
+  const fromRadar = flag("--from-radar", 0);
+  if (fromRadar > 0) {
+    const scan = await scanNewPools(cg, { pages: 1 });
+    const seen = new Set();
+    const targets = [];
+    for (const pool of scan.pools) {
+      if (!pool.baseToken || seen.has(pool.baseToken)) continue;
+      seen.add(pool.baseToken);
+      targets.push(pool);
+      if (targets.length >= fromRadar) break;
+    }
+    console.log(`PoolScout diligence · ${targets.length} newest radar pool(s) · Data by CoinGecko API`);
+    for (const pool of targets) {
+      const dd = await diligenceForToken(cg, pool.baseToken, { pool });
+      console.log(`\n${renderMemo(dd)}`);
+      saveMemo(dd);
+    }
+    return;
+  }
+  const address = args[1];
+  if (!address || address.startsWith("--")) {
+    console.error("usage: node src/cli.mjs dd <token-address> | dd --from-radar N");
+    process.exit(1);
+  }
+  const dd = await diligenceForToken(cg, address);
+  console.log(renderMemo(dd));
+  saveMemo(dd);
+}
+
 await loadEnv(join(root, ".env"));
 const cg = new CoinGecko();
 
@@ -72,7 +115,9 @@ if (command === "radar") {
   console.log(`PoolScout watching every ${minutes} minute(s). Ctrl+C to stop.`);
   await runOnce(cg);
   setInterval(() => runOnce(cg).catch((e) => console.error(e.message)), minutes * 60000);
+} else if (command === "dd") {
+  await runDiligence(cg);
 } else {
-  console.error(`unknown command: ${command} (use radar | watch)`);
+  console.error(`unknown command: ${command} (use radar | watch | dd)`);
   process.exit(1);
 }

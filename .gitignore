@@ -1,5 +1,6 @@
 .env
 node_modules/
 data/*.json
+data/*.md
 *.log
 .DS_Store

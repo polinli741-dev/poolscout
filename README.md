@@ -14,7 +14,8 @@ carries its source.
 ## Status
 
 Day 1 (2026-12-09): repository skeleton + live new-pool radar.
-Due-diligence pipeline, sentinel, and web UI land over the following days.
+Day 2 (2026-12-09): due-diligence pipeline + cited DD memos.
+Sentinel and web UI land over the following days.
 
 ## Quick start
 
@@ -27,10 +28,33 @@ cp .env.example .env   # then put your own CoinGecko API key in .env
 node src/cli.mjs radar          # one scan of the newest Solana pools
 node src/cli.mjs radar --pages 3
 node src/cli.mjs watch --minutes 5   # poll the radar every 5 minutes
+node src/cli.mjs dd <token-address>  # DD memo for any Solana token
+node src/cli.mjs dd --from-radar 3   # DD memos for the 3 newest radar pools
 ```
 
 Each scan prints a red/yellow/green risk board and saves a JSON snapshot to
-`data/` (gitignored) so later stages can diff pools over time.
+`data/` (gitignored) so later stages can diff pools over time. Each `dd` run
+prints a Markdown due-diligence memo (also saved to `data/`) where every
+finding cites its source endpoint and raw value — mint/freeze authority,
+honeypot flag, holder concentration (LP/pool custody excluded, raw figure
+also shown), holder count, developer holding, liquidity, liquidity/FDV,
+pool age, and trading activity. Unknown data is scored as unknown, never
+as a pass.
+
+Example DD memo (real run, 2026-12-09, pool ~6 seconds old at scan time):
+
+```markdown
+# DD memo — Callstack (CK)
+
+🔴 **Risk score 60/100** — stay away unless you can refute the red findings below.
+
+| | Check | Points | Evidence | Source |
+|---|---|---|---|---|
+| ✅ | mint authority | +0 | no mint authority reported (mint_authority null or 'no') | `GET /onchain/networks/solana/tokens/{address}/info` |
+| ❔ | holder concentration | +15 | top_holders returned an empty list — concentration cannot be verified yet | `GET /onchain/networks/solana/tokens/{address}/top_holders` |
+| ⚠️ | liquidity | +15 | no liquidity reserve reported for this pool | `GET /onchain/pools/megafilter?networks=solana` |
+| ⚠️ | pool age | +10 | pool created 2026-12-09T02:42:38Z (0 minutes old) | `GET /onchain/pools/megafilter?networks=solana` |
+```
 
 Example output (real scan, 2026-12-09):
 
@@ -59,7 +83,8 @@ PoolScout is built on CoinGecko's **onchain** endpoints (Analyst plan):
   — holder-concentration risk for diligence and the sentinel.
 
 The agent polls on an interval (no webhooks) with a small, explicit call
-budget: one radar scan of 40 pools costs 2 API calls. The API key is read
+budget: one radar scan of 40 pools costs 2 API calls; one DD memo costs
+2 calls (token info + top holders), so `dd --from-radar 3` costs 7. The API key is read
 from `.env` only — it is never committed, printed, or logged
 (see `.env.example`).
 
@@ -78,13 +103,16 @@ for the web UI stage.
 Every pool gets a 0–100 risk score built from named signals — pool age,
 liquidity reserve, FDV, unique traders, sell-heavy flow, violent price
 moves — each printed with its point value so any verdict can be audited.
-🔴 ≥ 60 · 🟡 35–59 · 🟢 < 35. Deep checks (mint/freeze authority, holder
-concentration) join in the due-diligence stage.
+🔴 ≥ 60 · 🟡 35–59 · 🟢 < 35. The DD memo uses the same scale with deeper
+checks: live mint authority +25, live freeze authority +20, honeypot +40,
+largest non-custody holder ≥ 50% +25 (≥ 20% +15), unverifiable
+concentration +15, thin/absent liquidity up to +20 — every point printed
+next to the endpoint and value it came from.
 
 ## Roadmap
 
 - [x] New-pool radar (megafilter polling + risk score + snapshots)
-- [ ] Due-diligence pipeline + token DD memo with cited numbers
+- [x] Due-diligence pipeline + token DD memo with cited numbers
 - [ ] Web UI: radar feed, diligence page, daily brief
 - [ ] Phantom connect (read-only watchlist import)
 - [ ] Holdings sentinel: liquidity/price/concentration alerts
