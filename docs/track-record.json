@@ -1,41 +1,41 @@
 {
-  "generatedAt": "2026-12-09T04:34:53.904Z",
+  "generatedAt": "2026-12-10T05:59:23.801Z",
   "poolsRecorded": 696,
   "trackedPools": 110,
   "firstT0": "2026-12-09T02:40:00.202Z",
-  "outcomesRecorded": 62,
-  "outcomesPending": 268,
-  "outcomesDueNow": 12,
+  "outcomesRecorded": 330,
+  "outcomesPending": 0,
+  "outcomesDueNow": 0,
   "byLight": {
     "red": {
       "tracked": 38,
       "horizons": {
         "1h": {
-          "n": 22,
-          "dead": 3,
-          "survived": 19,
-          "migrated": 0,
+          "n": 38,
+          "dead": 8,
+          "survived": 29,
+          "migrated": 1,
           "unknown": 0,
-          "deathRatePct": 13.636363636363635,
-          "survivalRatePct": 86.36363636363636
+          "deathRatePct": 21.62162162162162,
+          "survivalRatePct": 78.37837837837837
         },
         "6h": {
-          "n": 0,
-          "dead": 0,
-          "survived": 0,
-          "migrated": 0,
+          "n": 38,
+          "dead": 8,
+          "survived": 29,
+          "migrated": 1,
           "unknown": 0,
-          "deathRatePct": null,
-          "survivalRatePct": null
+          "deathRatePct": 21.62162162162162,
+          "survivalRatePct": 78.37837837837837
         },
         "24h": {
-          "n": 0,
-          "dead": 0,
-          "survived": 0,
-          "migrated": 0,
+          "n": 38,
+          "dead": 8,
+          "survived": 29,
+          "migrated": 1,
           "unknown": 0,
-          "deathRatePct": null,
-          "survivalRatePct": null
+          "deathRatePct": 21.62162162162162,
+          "survivalRatePct": 78.37837837837837
         }
       }
     },
@@ -43,31 +43,31 @@
       "tracked": 38,
       "horizons": {
         "1h": {
-          "n": 22,
-          "dead": 3,
-          "survived": 19,
+          "n": 38,
+          "dead": 8,
+          "survived": 30,
           "migrated": 0,
           "unknown": 0,
-          "deathRatePct": 13.636363636363635,
-          "survivalRatePct": 86.36363636363636
+          "deathRatePct": 21.052631578947366,
+          "survivalRatePct": 78.94736842105263
         },
         "6h": {
-          "n": 0,
-          "dead": 0,
-          "survived": 0,
+          "n": 38,
+          "dead": 8,
+          "survived": 30,
           "migrated": 0,
           "unknown": 0,
-          "deathRatePct": null,
-          "survivalRatePct": null
+          "deathRatePct": 21.052631578947366,
+          "survivalRatePct": 78.94736842105263
         },
         "24h": {
-          "n": 0,
-          "dead": 0,
-          "survived": 0,
+          "n": 38,
+          "dead": 8,
+          "survived": 30,
           "migrated": 0,
           "unknown": 0,
-          "deathRatePct": null,
-          "survivalRatePct": null
+          "deathRatePct": 21.052631578947366,
+          "survivalRatePct": 78.94736842105263
         }
       }
     },
@@ -75,31 +75,31 @@
       "tracked": 34,
       "horizons": {
         "1h": {
-          "n": 18,
-          "dead": 5,
-          "survived": 3,
-          "migrated": 10,
+          "n": 34,
+          "dead": 10,
+          "survived": 5,
+          "migrated": 19,
           "unknown": 0,
-          "deathRatePct": 62.5,
-          "survivalRatePct": 37.5
+          "deathRatePct": 66.66666666666666,
+          "survivalRatePct": 33.33333333333333
         },
         "6h": {
-          "n": 0,
-          "dead": 0,
-          "survived": 0,
-          "migrated": 0,
+          "n": 34,
+          "dead": 11,
+          "survived": 3,
+          "migrated": 20,
           "unknown": 0,
-          "deathRatePct": null,
-          "survivalRatePct": null
+          "deathRatePct": 78.57142857142857,
+          "survivalRatePct": 21.428571428571427
         },
         "24h": {
-          "n": 0,
-          "dead": 0,
-          "survived": 0,
-          "migrated": 0,
+          "n": 34,
+          "dead": 11,
+          "survived": 3,
+          "migrated": 20,
           "unknown": 0,
-          "deathRatePct": null,
-          "survivalRatePct": null
+          "deathRatePct": 78.57142857142857,
+          "survivalRatePct": 21.428571428571427
         }
       }
     }
@@ -142,9 +142,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "HgRhn4VHbiD8ntaSJ7P7mC4hVfHBuxwzqostA2m1vEtu",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.664893055555556,
+          "status": "dead",
+          "reason": "price down 99.9% from T0",
+          "reserveUsd": 1.7588,
+          "priceUsd": 1.3083468203213126e-9,
+          "fdvUsd": 2.41807399,
+          "reserveChangePct": null,
+          "priceChangePct": -99.92202948854822,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "HgRhn4VHbiD8ntaSJ7P7mC4hVfHBuxwzqostA2m1vEtu",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 25.674790833333333,
+          "status": "dead",
+          "reason": "price down 99.9% from T0",
+          "reserveUsd": 1.7588,
+          "priceUsd": 1.3083468203213126e-9,
+          "fdvUsd": 2.41807399,
+          "reserveChangePct": null,
+          "priceChangePct": -99.92202948854822,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "HgRhn4VHbiD8ntaSJ7P7mC4hVfHBuxwzqostA2m1vEtu",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 25.68561083333333,
+          "status": "dead",
+          "reason": "price down 99.9% from T0",
+          "reserveUsd": 1.7588,
+          "priceUsd": 1.3083468203213126e-9,
+          "fdvUsd": 2.41807399,
+          "reserveChangePct": null,
+          "priceChangePct": -99.92202948854822,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -174,9 +219,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "87wy26vEigkxNdyEPwcbhH25gnqSnSgNe8iPihdgW1Xf",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.664893055555556,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +28.4% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 0.00004712637271985542,
+          "fdvUsd": 47126.37272,
+          "reserveChangePct": -100,
+          "priceChangePct": 28.367017955604233,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "87wy26vEigkxNdyEPwcbhH25gnqSnSgNe8iPihdgW1Xf",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 25.674790833333333,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +28.4% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 0.00004712637271985542,
+          "fdvUsd": 47126.37272,
+          "reserveChangePct": -100,
+          "priceChangePct": 28.367017955604233,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "87wy26vEigkxNdyEPwcbhH25gnqSnSgNe8iPihdgW1Xf",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 25.68561083333333,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +28.4% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 0.00004712637271985542,
+          "fdvUsd": 47126.37272,
+          "reserveChangePct": -100,
+          "priceChangePct": 28.367017955604233,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -214,9 +304,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "4fKFLxYjXHQqKGf4MY5xSGfDic3NfMpwpifqjHUvBuSv",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.664893055555556,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 381.803,
+          "priceUsd": 4.682977558e-7,
+          "fdvUsd": 936.5955116,
+          "reserveChangePct": -78.64589946515866,
+          "priceChangePct": -74.18064296534413,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "4fKFLxYjXHQqKGf4MY5xSGfDic3NfMpwpifqjHUvBuSv",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 25.674790833333333,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 381.803,
+          "priceUsd": 4.682977558e-7,
+          "fdvUsd": 936.5955116,
+          "reserveChangePct": -78.64589946515866,
+          "priceChangePct": -74.18064296534413,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "4fKFLxYjXHQqKGf4MY5xSGfDic3NfMpwpifqjHUvBuSv",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 25.68561083333333,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 381.803,
+          "priceUsd": 4.682977558e-7,
+          "fdvUsd": 936.5955116,
+          "reserveChangePct": -78.64589946515866,
+          "priceChangePct": -74.18064296534413,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -242,9 +377,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "HArywp7n7o9tLRydZCbApFPuC5rQoyUEheuNs8mx9FPK",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.664893055555556,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +93.0% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 2.013049721e-7,
+          "priceUsd": 0.000011961128464246313,
+          "fdvUsd": 8753.8295421345,
+          "reserveChangePct": -99.9999999983651,
+          "priceChangePct": 92.9772494650113,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "HArywp7n7o9tLRydZCbApFPuC5rQoyUEheuNs8mx9FPK",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 25.674790833333333,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +93.0% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 2.013049721e-7,
+          "priceUsd": 0.000011961128464246313,
+          "fdvUsd": 8753.8295421345,
+          "reserveChangePct": -99.9999999983651,
+          "priceChangePct": 92.9772494650113,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "HArywp7n7o9tLRydZCbApFPuC5rQoyUEheuNs8mx9FPK",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 25.68561083333333,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +93.0% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 2.013049721e-7,
+          "priceUsd": 0.000011961128464246313,
+          "fdvUsd": 8753.8295421345,
+          "reserveChangePct": -99.9999999983651,
+          "priceChangePct": 92.9772494650113,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -282,9 +462,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "HG7XmxCc48Cqgjagqm4yjkDzHasAmt4ADiqfTi6bzGa8",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.664893055555556,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +0.0% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 1.489064228e-10,
+          "fdvUsd": 0.1194517856,
+          "reserveChangePct": -100,
+          "priceChangePct": 0,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "HG7XmxCc48Cqgjagqm4yjkDzHasAmt4ADiqfTi6bzGa8",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 25.674790833333333,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +0.0% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 1.489064228e-10,
+          "fdvUsd": 0.1194517856,
+          "reserveChangePct": -100,
+          "priceChangePct": 0,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "HG7XmxCc48Cqgjagqm4yjkDzHasAmt4ADiqfTi6bzGa8",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 25.68561083333333,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +0.0% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 1.489064228e-10,
+          "fdvUsd": 0.1194517856,
+          "reserveChangePct": -100,
+          "priceChangePct": 0,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -322,9 +547,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "DCBCd4HrirW1pv8X32psg2Kh6QWhXWPfGbdy42SfjPmc",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.664893055555556,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 282.9137,
+          "priceUsd": 3.933158693e-7,
+          "fdvUsd": 786.6317386,
+          "reserveChangePct": -67.53636835039839,
+          "priceChangePct": -53.891703645841496,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "DCBCd4HrirW1pv8X32psg2Kh6QWhXWPfGbdy42SfjPmc",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 25.674790833333333,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 282.9137,
+          "priceUsd": 3.933158693e-7,
+          "fdvUsd": 786.6317386,
+          "reserveChangePct": -67.53636835039839,
+          "priceChangePct": -53.891703645841496,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "DCBCd4HrirW1pv8X32psg2Kh6QWhXWPfGbdy42SfjPmc",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 25.68561083333333,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 282.9137,
+          "priceUsd": 3.933158693e-7,
+          "fdvUsd": 786.6317386,
+          "reserveChangePct": -67.53636835039839,
+          "priceChangePct": -53.891703645841496,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -362,9 +632,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "CbUJaHfAxq8AaiAhQj93VYqzYRd2G7PnE8G6qGFRqCt7",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.733278333333335,
+          "status": "dead",
+          "reason": "price down 92.4% from T0",
+          "reserveUsd": 178.1638,
+          "priceUsd": 1.3244301096178084e-7,
+          "fdvUsd": 264.886022,
+          "reserveChangePct": -87.06056311744658,
+          "priceChangePct": -92.37524513150329,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "CbUJaHfAxq8AaiAhQj93VYqzYRd2G7PnE8G6qGFRqCt7",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 25.74317611111111,
+          "status": "dead",
+          "reason": "price down 92.4% from T0",
+          "reserveUsd": 178.1638,
+          "priceUsd": 1.3244301096178084e-7,
+          "fdvUsd": 264.886022,
+          "reserveChangePct": -87.06056311744658,
+          "priceChangePct": -92.37524513150329,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "CbUJaHfAxq8AaiAhQj93VYqzYRd2G7PnE8G6qGFRqCt7",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 25.75399611111111,
+          "status": "dead",
+          "reason": "price down 92.4% from T0",
+          "reserveUsd": 178.1638,
+          "priceUsd": 1.3244301096178084e-7,
+          "fdvUsd": 264.886022,
+          "reserveChangePct": -87.06056311744658,
+          "priceChangePct": -92.37524513150329,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -390,9 +705,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "CdFLwJU1LQ9ZmP1CnoAuUkSHQHbCppo59eGsjYdSfQLm",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.733278333333335,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +119357.2% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 0.0061,
+          "priceUsd": 0.006226305133,
+          "fdvUsd": 4758024.96799195,
+          "reserveChangePct": -99.99994138771896,
+          "priceChangePct": 119357.15970484748,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "CdFLwJU1LQ9ZmP1CnoAuUkSHQHbCppo59eGsjYdSfQLm",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 25.74317611111111,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +119357.2% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 0.0061,
+          "priceUsd": 0.006226305133,
+          "fdvUsd": 4758024.96799195,
+          "reserveChangePct": -99.99994138771896,
+          "priceChangePct": 119357.15970484748,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "CdFLwJU1LQ9ZmP1CnoAuUkSHQHbCppo59eGsjYdSfQLm",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 25.75399611111111,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +119357.2% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 0.0061,
+          "priceUsd": 0.006226305133,
+          "fdvUsd": 4758024.96799195,
+          "reserveChangePct": -99.99994138771896,
+          "priceChangePct": 119357.15970484748,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -422,9 +782,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "EfoRsZRBAC4tXHh2QSuKj47Au9SY4A6E4P7uyRrFsQtj",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.733278333333335,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +3.2% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 0.00002880179963,
+          "fdvUsd": 28801.0700292059,
+          "reserveChangePct": -100,
+          "priceChangePct": 3.18314551828762,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "EfoRsZRBAC4tXHh2QSuKj47Au9SY4A6E4P7uyRrFsQtj",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 25.74317611111111,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +3.2% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 0.00002880179963,
+          "fdvUsd": 28801.0700292059,
+          "reserveChangePct": -100,
+          "priceChangePct": 3.18314551828762,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "EfoRsZRBAC4tXHh2QSuKj47Au9SY4A6E4P7uyRrFsQtj",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 25.75399611111111,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +3.2% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 0.00002880179963,
+          "fdvUsd": 28801.0700292059,
+          "reserveChangePct": -100,
+          "priceChangePct": 3.18314551828762,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -462,9 +867,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "Fk156WfHzdCj272mjyKtN2f2WStR29nApWpdLrzjUpoA",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.733278333333335,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1459.8292,
+          "priceUsd": 0.000002070711806,
+          "fdvUsd": 4141.423612,
+          "reserveChangePct": 77.34831786091932,
+          "priceChangePct": 100.10338077793166,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "Fk156WfHzdCj272mjyKtN2f2WStR29nApWpdLrzjUpoA",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 25.74317611111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1459.8292,
+          "priceUsd": 0.000002070711806,
+          "fdvUsd": 4141.423612,
+          "reserveChangePct": 77.34831786091932,
+          "priceChangePct": 100.10338077793166,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "Fk156WfHzdCj272mjyKtN2f2WStR29nApWpdLrzjUpoA",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 25.75399611111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1459.8292,
+          "priceUsd": 0.000002070711806,
+          "fdvUsd": 4141.423612,
+          "reserveChangePct": 77.34831786091932,
+          "priceChangePct": 100.10338077793166,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -502,9 +952,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "BexiVi7wCzFz7BvbYpaEi7QmVv3r7JJ4Gwg7N9gadQvD",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.733278333333335,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 4.549,
+          "priceUsd": 0.000004558251150605954,
+          "fdvUsd": 4553.8545428041,
+          "reserveChangePct": -19.07650095151697,
+          "priceChangePct": 5.560814630856573,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "BexiVi7wCzFz7BvbYpaEi7QmVv3r7JJ4Gwg7N9gadQvD",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 25.74317611111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 4.549,
+          "priceUsd": 0.000004558251150605954,
+          "fdvUsd": 4553.8545428041,
+          "reserveChangePct": -19.07650095151697,
+          "priceChangePct": 5.560814630856573,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "BexiVi7wCzFz7BvbYpaEi7QmVv3r7JJ4Gwg7N9gadQvD",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 25.75399611111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 4.549,
+          "priceUsd": 0.000004558251150605954,
+          "fdvUsd": 4553.8545428041,
+          "reserveChangePct": -19.07650095151697,
+          "priceChangePct": 5.560814630856573,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -538,9 +1033,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "B4P8H5xjs5KkKuTXRoqWdfFjS6y5GXKgLekB9VQU6z7q",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.733278333333335,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 817.7154,
+          "priceUsd": 0.00000101060067,
+          "fdvUsd": 2021.2003754517,
+          "reserveChangePct": -61.750317774639186,
+          "priceChangePct": -62.74143705598755,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "B4P8H5xjs5KkKuTXRoqWdfFjS6y5GXKgLekB9VQU6z7q",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 25.74317611111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 817.7154,
+          "priceUsd": 0.00000101060067,
+          "fdvUsd": 2021.2003754517,
+          "reserveChangePct": -61.750317774639186,
+          "priceChangePct": -62.74143705598755,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "B4P8H5xjs5KkKuTXRoqWdfFjS6y5GXKgLekB9VQU6z7q",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 25.75399611111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 817.7154,
+          "priceUsd": 0.00000101060067,
+          "fdvUsd": 2021.2003754517,
+          "reserveChangePct": -61.750317774639186,
+          "priceChangePct": -62.74143705598755,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -578,9 +1118,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "9YB8ZZHvEYWePhP1WozQAgn3w9inEBz1k5HKyEx7RRoB",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.83155888888889,
+          "status": "dead",
+          "reason": "price down 97.7% from T0",
+          "reserveUsd": 0,
+          "priceUsd": 3.575001924e-8,
+          "fdvUsd": 71.2005432241,
+          "reserveChangePct": -100,
+          "priceChangePct": -97.65656553348948,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "9YB8ZZHvEYWePhP1WozQAgn3w9inEBz1k5HKyEx7RRoB",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 25.841456666666666,
+          "status": "dead",
+          "reason": "price down 97.7% from T0",
+          "reserveUsd": 0,
+          "priceUsd": 3.575001924e-8,
+          "fdvUsd": 71.2005432241,
+          "reserveChangePct": -100,
+          "priceChangePct": -97.65656553348948,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "9YB8ZZHvEYWePhP1WozQAgn3w9inEBz1k5HKyEx7RRoB",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 25.85227666666667,
+          "status": "dead",
+          "reason": "price down 97.7% from T0",
+          "reserveUsd": 0,
+          "priceUsd": 3.575001924e-8,
+          "fdvUsd": 71.2005432241,
+          "reserveChangePct": -100,
+          "priceChangePct": -97.65656553348948,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -618,9 +1203,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "4tKzGEj31Ru6LxKzijujLDrnbzKxoqXmAUyKmm74kckS",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.83155888888889,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 402.7262,
+          "priceUsd": 5.827080119e-7,
+          "fdvUsd": 1165.4160238,
+          "reserveChangePct": -10.865629845683888,
+          "priceChangePct": 15.072076816513915,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "4tKzGEj31Ru6LxKzijujLDrnbzKxoqXmAUyKmm74kckS",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 25.841456666666666,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 402.7262,
+          "priceUsd": 5.827080119e-7,
+          "fdvUsd": 1165.4160238,
+          "reserveChangePct": -10.865629845683888,
+          "priceChangePct": 15.072076816513915,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "4tKzGEj31Ru6LxKzijujLDrnbzKxoqXmAUyKmm74kckS",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 25.85227666666667,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 402.7262,
+          "priceUsd": 5.827080119e-7,
+          "fdvUsd": 1165.4160238,
+          "reserveChangePct": -10.865629845683888,
+          "priceChangePct": 15.072076816513915,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -654,9 +1284,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "9tPCb8vbYd8TK91LXswfZzgZjXsd8DPqwgGgb7cYKPJq",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.83155888888889,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1432.4854,
+          "priceUsd": 0.0000017716516804203492,
+          "fdvUsd": 1771.65168,
+          "reserveChangePct": -2.2902845063075072,
+          "priceChangePct": -4.507017555196826,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "9tPCb8vbYd8TK91LXswfZzgZjXsd8DPqwgGgb7cYKPJq",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 25.841456666666666,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1432.4854,
+          "priceUsd": 0.0000017716516804203492,
+          "fdvUsd": 1771.65168,
+          "reserveChangePct": -2.2902845063075072,
+          "priceChangePct": -4.507017555196826,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "9tPCb8vbYd8TK91LXswfZzgZjXsd8DPqwgGgb7cYKPJq",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 25.85227666666667,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1432.4854,
+          "priceUsd": 0.0000017716516804203492,
+          "fdvUsd": 1771.65168,
+          "reserveChangePct": -2.2902845063075072,
+          "priceChangePct": -4.507017555196826,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -686,9 +1361,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "8PmTBf5CyrN5HYgQGsGYfHPUriNeMz8dEJkxMW3GARfV",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.83155888888889,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +1.2% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 0.00005436213904708285,
+          "fdvUsd": 54362.13905,
+          "reserveChangePct": -100,
+          "priceChangePct": 1.1787806783225425,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "8PmTBf5CyrN5HYgQGsGYfHPUriNeMz8dEJkxMW3GARfV",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 25.841456666666666,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +1.2% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 0.00005436213904708285,
+          "fdvUsd": 54362.13905,
+          "reserveChangePct": -100,
+          "priceChangePct": 1.1787806783225425,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "8PmTBf5CyrN5HYgQGsGYfHPUriNeMz8dEJkxMW3GARfV",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 25.85227666666667,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +1.2% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 0.00005436213904708285,
+          "fdvUsd": 54362.13905,
+          "reserveChangePct": -100,
+          "priceChangePct": 1.1787806783225425,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -726,9 +1446,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "tAKh1Q87Jeaw2irmCNdM6bkR8mgKjHTXTLi6T6Ag5mg",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.83155888888889,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 3680.0024,
+          "priceUsd": 0.000004644494523430129,
+          "fdvUsd": 9288.989046,
+          "reserveChangePct": 283.22364604987274,
+          "priceChangePct": 99.4857309531047,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "tAKh1Q87Jeaw2irmCNdM6bkR8mgKjHTXTLi6T6Ag5mg",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 25.841456666666666,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 3680.0024,
+          "priceUsd": 0.000004644494523430129,
+          "fdvUsd": 9288.989046,
+          "reserveChangePct": 283.22364604987274,
+          "priceChangePct": 99.4857309531047,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "tAKh1Q87Jeaw2irmCNdM6bkR8mgKjHTXTLi6T6Ag5mg",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 25.85227666666667,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 3680.0024,
+          "priceUsd": 0.000004644494523430129,
+          "fdvUsd": 9288.989046,
+          "reserveChangePct": 283.22364604987274,
+          "priceChangePct": 99.4857309531047,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -754,9 +1519,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "Fv4TVZsKaFpiS8Xp6wirjnBVENT2vfLNtMafk5NdZV11",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.83155888888889,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +13.9% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 0.00001786858215,
+          "fdvUsd": 16117.9376124947,
+          "reserveChangePct": -100,
+          "priceChangePct": 13.880565579306348,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "Fv4TVZsKaFpiS8Xp6wirjnBVENT2vfLNtMafk5NdZV11",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 25.841456666666666,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +13.9% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 0.00001786858215,
+          "fdvUsd": 16117.9376124947,
+          "reserveChangePct": -100,
+          "priceChangePct": 13.880565579306348,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "Fv4TVZsKaFpiS8Xp6wirjnBVENT2vfLNtMafk5NdZV11",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 25.85227666666667,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +13.9% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 0.00001786858215,
+          "fdvUsd": 16117.9376124947,
+          "reserveChangePct": -100,
+          "priceChangePct": 13.880565579306348,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -790,9 +1600,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "EtEPiykLKDvoMDaGLRum4mL14iGgsqgPpDY9SCDDsVom",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.998245,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1534.1498,
+          "priceUsd": 0.0000018923441594513562,
+          "fdvUsd": 1761.822886,
+          "reserveChangePct": 2.904086992818405,
+          "priceChangePct": -4.87581574938341,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "EtEPiykLKDvoMDaGLRum4mL14iGgsqgPpDY9SCDDsVom",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 26.008142777777778,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1534.1498,
+          "priceUsd": 0.0000018923441594513562,
+          "fdvUsd": 1761.822886,
+          "reserveChangePct": 2.904086992818405,
+          "priceChangePct": -4.87581574938341,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "EtEPiykLKDvoMDaGLRum4mL14iGgsqgPpDY9SCDDsVom",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 26.018962777777777,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1534.1498,
+          "priceUsd": 0.0000018923441594513562,
+          "fdvUsd": 1761.822886,
+          "reserveChangePct": 2.904086992818405,
+          "priceChangePct": -4.87581574938341,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -830,9 +1685,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "72Zut2zCtSeCwbdRWfWWKgQEvUihwJ1W4jFd8kPog9wB",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.998245,
+          "status": "dead",
+          "reason": "reserve collapsed and price down 52.7% from T0 (multi-signal)",
+          "reserveUsd": 0,
+          "priceUsd": 1.658886117e-7,
+          "fdvUsd": 330.8772859569,
+          "reserveChangePct": -100,
+          "priceChangePct": -52.73529255424149,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "72Zut2zCtSeCwbdRWfWWKgQEvUihwJ1W4jFd8kPog9wB",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 26.008142777777778,
+          "status": "dead",
+          "reason": "reserve collapsed and price down 52.7% from T0 (multi-signal)",
+          "reserveUsd": 0,
+          "priceUsd": 1.658886117e-7,
+          "fdvUsd": 330.8772859569,
+          "reserveChangePct": -100,
+          "priceChangePct": -52.73529255424149,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "72Zut2zCtSeCwbdRWfWWKgQEvUihwJ1W4jFd8kPog9wB",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 26.018962777777777,
+          "status": "dead",
+          "reason": "reserve collapsed and price down 52.7% from T0 (multi-signal)",
+          "reserveUsd": 0,
+          "priceUsd": 1.658886117e-7,
+          "fdvUsd": 330.8772859569,
+          "reserveChangePct": -100,
+          "priceChangePct": -52.73529255424149,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -866,9 +1766,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "4xbbqnosycWWm6pneZEaEGn8XyvfNrxxcJwnXkhLnaYB",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.998245,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1971.5411,
+          "priceUsd": 0.000002682219768,
+          "fdvUsd": 5364.439536,
+          "reserveChangePct": 2.0779563171372417,
+          "priceChangePct": 0,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "4xbbqnosycWWm6pneZEaEGn8XyvfNrxxcJwnXkhLnaYB",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 26.008142777777778,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1971.5411,
+          "priceUsd": 0.000002682219768,
+          "fdvUsd": 5364.439536,
+          "reserveChangePct": 2.0779563171372417,
+          "priceChangePct": 0,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "4xbbqnosycWWm6pneZEaEGn8XyvfNrxxcJwnXkhLnaYB",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 26.018962777777777,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1971.5411,
+          "priceUsd": 0.000002682219768,
+          "fdvUsd": 5364.439536,
+          "reserveChangePct": 2.0779563171372417,
+          "priceChangePct": 0,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -894,9 +1839,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "BptF8STdC7UoguWksHe2pFE2Kh4sVjQbAAdKTCXwakSi",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.998245,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +116.9% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 0.0122,
+          "priceUsd": 0.00008243096342589944,
+          "fdvUsd": 82430.96343,
+          "reserveChangePct": -99.99990489420651,
+          "priceChangePct": 116.85649364804102,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "BptF8STdC7UoguWksHe2pFE2Kh4sVjQbAAdKTCXwakSi",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 26.008142777777778,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +116.9% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 0.0122,
+          "priceUsd": 0.00008243096342589944,
+          "fdvUsd": 82430.96343,
+          "reserveChangePct": -99.99990489420651,
+          "priceChangePct": 116.85649364804102,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "BptF8STdC7UoguWksHe2pFE2Kh4sVjQbAAdKTCXwakSi",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 26.018962777777777,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +116.9% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 0.0122,
+          "priceUsd": 0.00008243096342589944,
+          "fdvUsd": 82430.96343,
+          "reserveChangePct": -99.99990489420651,
+          "priceChangePct": 116.85649364804102,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -934,9 +1924,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "GLiSswAASrya4yY6AAjV1kdzjP4QswroWw4zAB9pchaZ",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.998245,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 0,
+          "priceUsd": 2.686166739e-11,
+          "fdvUsd": 0.02686166739,
+          "reserveChangePct": null,
+          "priceChangePct": 0,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "GLiSswAASrya4yY6AAjV1kdzjP4QswroWw4zAB9pchaZ",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 26.008142777777778,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 0,
+          "priceUsd": 2.686166739e-11,
+          "fdvUsd": 0.02686166739,
+          "reserveChangePct": null,
+          "priceChangePct": 0,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "GLiSswAASrya4yY6AAjV1kdzjP4QswroWw4zAB9pchaZ",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 26.018962777777777,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 0,
+          "priceUsd": 2.686166739e-11,
+          "fdvUsd": 0.02686166739,
+          "reserveChangePct": null,
+          "priceChangePct": 0,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -966,9 +2001,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "7H5FMaYqZ9rUyGJcVbKGXnxjRWRynqe2hDdFhKmLCWUu",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 25.998245,
+          "status": "dead",
+          "reason": "price down 100.0% from T0",
+          "reserveUsd": 0.6025,
+          "priceUsd": 3.2321052880260415e-10,
+          "fdvUsd": 0.3232105288,
+          "reserveChangePct": -99.96090930979337,
+          "priceChangePct": -99.99945968841068,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "7H5FMaYqZ9rUyGJcVbKGXnxjRWRynqe2hDdFhKmLCWUu",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 26.008142777777778,
+          "status": "dead",
+          "reason": "price down 100.0% from T0",
+          "reserveUsd": 0.6025,
+          "priceUsd": 3.2321052880260415e-10,
+          "fdvUsd": 0.3232105288,
+          "reserveChangePct": -99.96090930979337,
+          "priceChangePct": -99.99945968841068,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "7H5FMaYqZ9rUyGJcVbKGXnxjRWRynqe2hDdFhKmLCWUu",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 26.018962777777777,
+          "status": "dead",
+          "reason": "price down 100.0% from T0",
+          "reserveUsd": 0.6025,
+          "priceUsd": 3.2321052880260415e-10,
+          "fdvUsd": 0.3232105288,
+          "reserveChangePct": -99.96090930979337,
+          "priceChangePct": -99.99945968841068,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1006,9 +2086,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "2e6LdxRXXVHKwDYQEvdhEeHj8VEjsYgzUbBo4KrpRC8C",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.05875027777778,
+          "status": "dead",
+          "reason": "price down 96.0% from T0",
+          "reserveUsd": 13.0238,
+          "priceUsd": 1.586477112e-8,
+          "fdvUsd": 31.72954224,
+          "reserveChangePct": -98.46503161265495,
+          "priceChangePct": -96.02364037922396,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "2e6LdxRXXVHKwDYQEvdhEeHj8VEjsYgzUbBo4KrpRC8C",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 26.068648055555556,
+          "status": "dead",
+          "reason": "price down 96.0% from T0",
+          "reserveUsd": 13.0238,
+          "priceUsd": 1.586477112e-8,
+          "fdvUsd": 31.72954224,
+          "reserveChangePct": -98.46503161265495,
+          "priceChangePct": -96.02364037922396,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "2e6LdxRXXVHKwDYQEvdhEeHj8VEjsYgzUbBo4KrpRC8C",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.0740575,
+          "status": "dead",
+          "reason": "price down 96.0% from T0",
+          "reserveUsd": 13.0238,
+          "priceUsd": 1.586477112e-8,
+          "fdvUsd": 31.72954224,
+          "reserveChangePct": -98.46503161265495,
+          "priceChangePct": -96.02364037922396,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1046,9 +2171,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "GCiZJ1xBC1Lgm7cdMbeeze6QphXDaaBJxhvk25MaSnxo",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.05875027777778,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1355.8704,
+          "priceUsd": 0.0000017108043510365116,
+          "fdvUsd": 1710.804351,
+          "reserveChangePct": -18.141410223847288,
+          "priceChangePct": -19.572208058541797,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "GCiZJ1xBC1Lgm7cdMbeeze6QphXDaaBJxhvk25MaSnxo",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 26.068648055555556,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1355.8704,
+          "priceUsd": 0.0000017108043510365116,
+          "fdvUsd": 1710.804351,
+          "reserveChangePct": -18.141410223847288,
+          "priceChangePct": -19.572208058541797,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "GCiZJ1xBC1Lgm7cdMbeeze6QphXDaaBJxhvk25MaSnxo",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.0740575,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1355.8704,
+          "priceUsd": 0.0000017108043510365116,
+          "fdvUsd": 1710.804351,
+          "reserveChangePct": -18.141410223847288,
+          "priceChangePct": -19.572208058541797,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1086,9 +2256,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "8SCenRJBGZ5FPhVdABMJ3briK7S4BxM1A7qRnavWWt9R",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.05875027777778,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1364.0803,
+          "priceUsd": 0.000001690234805,
+          "fdvUsd": 1690.234805,
+          "reserveChangePct": 0.26204780821616785,
+          "priceChangePct": -1.5037440431540878,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "8SCenRJBGZ5FPhVdABMJ3briK7S4BxM1A7qRnavWWt9R",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 26.068648055555556,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1364.0803,
+          "priceUsd": 0.000001690234805,
+          "fdvUsd": 1690.234805,
+          "reserveChangePct": 0.26204780821616785,
+          "priceChangePct": -1.5037440431540878,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "8SCenRJBGZ5FPhVdABMJ3briK7S4BxM1A7qRnavWWt9R",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 26.079468055555555,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1364.0803,
+          "priceUsd": 0.000001690234805,
+          "fdvUsd": 1690.234805,
+          "reserveChangePct": 0.26204780821616785,
+          "priceChangePct": -1.5037440431540878,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1126,9 +2341,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "2NC5fYefVXSo7u933V6vP6LVEDWVy4YDHSWNamRKcqPC",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.05875027777778,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 158.0195,
+          "priceUsd": 1.364186719e-7,
+          "fdvUsd": 272.8373438,
+          "reserveChangePct": -82.84952904974674,
+          "priceChangePct": -81.74341350206834,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "2NC5fYefVXSo7u933V6vP6LVEDWVy4YDHSWNamRKcqPC",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 26.068648055555556,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 158.0195,
+          "priceUsd": 1.364186719e-7,
+          "fdvUsd": 272.8373438,
+          "reserveChangePct": -82.84952904974674,
+          "priceChangePct": -81.74341350206834,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "2NC5fYefVXSo7u933V6vP6LVEDWVy4YDHSWNamRKcqPC",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 26.079468055555555,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 158.0195,
+          "priceUsd": 1.364186719e-7,
+          "fdvUsd": 272.8373438,
+          "reserveChangePct": -82.84952904974674,
+          "priceChangePct": -81.74341350206834,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1154,9 +2414,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "EmzwdCF2PFAaafkwV9PaT5mfYFSWQU9hzcVZ1rZ2PmbP",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.05875027777778,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 27277.4561,
+          "priceUsd": 0.0000751594514389291,
+          "fdvUsd": 9.0073872243,
+          "reserveChangePct": 158.05021325137446,
+          "priceChangePct": 696.5980612104921,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "EmzwdCF2PFAaafkwV9PaT5mfYFSWQU9hzcVZ1rZ2PmbP",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 26.068648055555556,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 27277.4561,
+          "priceUsd": 0.0000751594514389291,
+          "fdvUsd": 9.0073872243,
+          "reserveChangePct": 158.05021325137446,
+          "priceChangePct": 696.5980612104921,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "EmzwdCF2PFAaafkwV9PaT5mfYFSWQU9hzcVZ1rZ2PmbP",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 26.079468055555555,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 27277.4561,
+          "priceUsd": 0.0000751594514389291,
+          "fdvUsd": 9.0073872243,
+          "reserveChangePct": 158.05021325137446,
+          "priceChangePct": 696.5980612104921,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1186,9 +2491,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "D77zbU6hvKQznDKjCS3h8NcoetJrzksETS1KSjDWypQF",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.05875027777778,
+          "status": "dead",
+          "reason": "price down 90.6% from T0",
+          "reserveUsd": 1901.5381,
+          "priceUsd": 0.000002024444059649464,
+          "fdvUsd": 1941.7155078185,
+          "reserveChangePct": -78.63492405449131,
+          "priceChangePct": -90.55305625316107,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "D77zbU6hvKQznDKjCS3h8NcoetJrzksETS1KSjDWypQF",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 26.068648055555556,
+          "status": "dead",
+          "reason": "price down 90.6% from T0",
+          "reserveUsd": 1901.5381,
+          "priceUsd": 0.000002024444059649464,
+          "fdvUsd": 1941.7155078185,
+          "reserveChangePct": -78.63492405449131,
+          "priceChangePct": -90.55305625316107,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "D77zbU6hvKQznDKjCS3h8NcoetJrzksETS1KSjDWypQF",
+          "horizon": "24h",
+          "at": "2026-12-10T05:59:08.194Z",
+          "hoursAfterT0": 26.079468055555555,
+          "status": "dead",
+          "reason": "price down 90.6% from T0",
+          "reserveUsd": 1903.4056,
+          "priceUsd": 0.000002024444059649464,
+          "fdvUsd": 1941.7155078185,
+          "reserveChangePct": -78.6139414197872,
+          "priceChangePct": -90.55305625316107,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1226,9 +2576,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "248bD1M4o66HSDwd8sdgTEhC8JAYPrJmRE94VBssns8i",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.225419444444444,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 423.8928,
+          "priceUsd": 5.022475551907677e-7,
+          "fdvUsd": 1004.4951104,
+          "reserveChangePct": -82.92536003301716,
+          "priceChangePct": -70.22965341295937,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "248bD1M4o66HSDwd8sdgTEhC8JAYPrJmRE94VBssns8i",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 26.23531722222222,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 423.8928,
+          "priceUsd": 5.022475551907677e-7,
+          "fdvUsd": 1004.4951104,
+          "reserveChangePct": -82.92536003301716,
+          "priceChangePct": -70.22965341295937,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "248bD1M4o66HSDwd8sdgTEhC8JAYPrJmRE94VBssns8i",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.240726666666667,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 423.8928,
+          "priceUsd": 5.022475551907677e-7,
+          "fdvUsd": 1004.4951104,
+          "reserveChangePct": -82.92536003301716,
+          "priceChangePct": -70.22965341295937,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1266,9 +2661,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "BHwKFuE6TaU5Arj8x4gmc7tVtwDvaWy7ymWtAQ4BggXT",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.225419444444444,
+          "status": "dead",
+          "reason": "price down 95.6% from T0",
+          "reserveUsd": 77.467,
+          "priceUsd": 1.053108376091434e-7,
+          "fdvUsd": 210.6216752,
+          "reserveChangePct": -96.70692768873572,
+          "priceChangePct": -95.6083653208243,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "BHwKFuE6TaU5Arj8x4gmc7tVtwDvaWy7ymWtAQ4BggXT",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 26.23531722222222,
+          "status": "dead",
+          "reason": "price down 95.6% from T0",
+          "reserveUsd": 77.467,
+          "priceUsd": 1.053108376091434e-7,
+          "fdvUsd": 210.6216752,
+          "reserveChangePct": -96.70692768873572,
+          "priceChangePct": -95.6083653208243,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "BHwKFuE6TaU5Arj8x4gmc7tVtwDvaWy7ymWtAQ4BggXT",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.240726666666667,
+          "status": "dead",
+          "reason": "price down 95.6% from T0",
+          "reserveUsd": 77.467,
+          "priceUsd": 1.053108376091434e-7,
+          "fdvUsd": 210.6216752,
+          "reserveChangePct": -96.70692768873572,
+          "priceChangePct": -95.6083653208243,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1306,9 +2746,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "8Zp21GvFQTr3eVZ6uUrDFXz9gvwcyHSCTa15RWUanbcn",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.225419444444444,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 551.6717,
+          "priceUsd": 5.956449784613178e-7,
+          "fdvUsd": 1191.289957,
+          "reserveChangePct": -44.545653481386225,
+          "priceChangePct": -69.96982863381787,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "8Zp21GvFQTr3eVZ6uUrDFXz9gvwcyHSCTa15RWUanbcn",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 26.23531722222222,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 551.6717,
+          "priceUsd": 5.956449784613178e-7,
+          "fdvUsd": 1191.289957,
+          "reserveChangePct": -44.545653481386225,
+          "priceChangePct": -69.96982863381787,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "8Zp21GvFQTr3eVZ6uUrDFXz9gvwcyHSCTa15RWUanbcn",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.240726666666667,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 551.6717,
+          "priceUsd": 5.956449784613178e-7,
+          "fdvUsd": 1191.289957,
+          "reserveChangePct": -44.545653481386225,
+          "priceChangePct": -69.96982863381787,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1346,9 +2831,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "67GUwjK7tmt8xHiVVWkGHJJ6nk7d3ify4Che7KekvAML",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.225419444444444,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 169.4245,
+          "priceUsd": 1.5206993387125211e-7,
+          "fdvUsd": 396.3486578,
+          "reserveChangePct": -72.73340587279993,
+          "priceChangePct": -83.0074750575181,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "67GUwjK7tmt8xHiVVWkGHJJ6nk7d3ify4Che7KekvAML",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 26.23531722222222,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 169.4245,
+          "priceUsd": 1.5206993387125211e-7,
+          "fdvUsd": 396.3486578,
+          "reserveChangePct": -72.73340587279993,
+          "priceChangePct": -83.0074750575181,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "67GUwjK7tmt8xHiVVWkGHJJ6nk7d3ify4Che7KekvAML",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.240726666666667,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 169.4245,
+          "priceUsd": 1.5206993387125211e-7,
+          "fdvUsd": 396.3486578,
+          "reserveChangePct": -72.73340587279993,
+          "priceChangePct": -83.0074750575181,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1378,9 +2908,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "8vQQ5PxVtQun8zywrQixuZ581ZTaKudUFBisXXmiZ9vR",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.225419444444444,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 2512.1366,
+          "priceUsd": 0.000003097604158203214,
+          "fdvUsd": 3097.604158,
+          "reserveChangePct": -39.455307673227225,
+          "priceChangePct": -45.34617285532602,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "8vQQ5PxVtQun8zywrQixuZ581ZTaKudUFBisXXmiZ9vR",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 26.23531722222222,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 2512.1366,
+          "priceUsd": 0.000003097604158203214,
+          "fdvUsd": 3097.604158,
+          "reserveChangePct": -39.455307673227225,
+          "priceChangePct": -45.34617285532602,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "8vQQ5PxVtQun8zywrQixuZ581ZTaKudUFBisXXmiZ9vR",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.240726666666667,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 2512.1366,
+          "priceUsd": 0.000003097604158203214,
+          "fdvUsd": 3097.604158,
+          "reserveChangePct": -39.455307673227225,
+          "priceChangePct": -45.34617285532602,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1406,9 +2981,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "2DUg4LyyggJqiy8XPUGnDhBznuVQFAkAQamPKeYk328k",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.225419444444444,
+          "status": "dead",
+          "reason": "price down 93.5% from T0",
+          "reserveUsd": 1764.8661,
+          "priceUsd": 0.0000017966107382882124,
+          "fdvUsd": 1726.7642853909,
+          "reserveChangePct": -83.05738812578205,
+          "priceChangePct": -93.49049944438991,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "2DUg4LyyggJqiy8XPUGnDhBznuVQFAkAQamPKeYk328k",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 26.23531722222222,
+          "status": "dead",
+          "reason": "price down 93.5% from T0",
+          "reserveUsd": 1764.8661,
+          "priceUsd": 0.0000017966107382882124,
+          "fdvUsd": 1726.7642853909,
+          "reserveChangePct": -83.05738812578205,
+          "priceChangePct": -93.49049944438991,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "2DUg4LyyggJqiy8XPUGnDhBznuVQFAkAQamPKeYk328k",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.240726666666667,
+          "status": "dead",
+          "reason": "price down 93.5% from T0",
+          "reserveUsd": 1764.8661,
+          "priceUsd": 0.0000017966107382882124,
+          "fdvUsd": 1726.7642853909,
+          "reserveChangePct": -83.05738812578205,
+          "priceChangePct": -93.49049944438991,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1442,9 +3062,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "GBGrQTCCGQvmzba7dmZh8NLD8VSrSRe86aKXPUi38A3q",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.392095833333332,
+          "status": "dead",
+          "reason": "price down 100.0% from T0",
+          "reserveUsd": 0.4443,
+          "priceUsd": 1.6247607512595984e-10,
+          "fdvUsd": 0.2865928262,
+          "reserveChangePct": null,
+          "priceChangePct": -99.99965605291719,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "GBGrQTCCGQvmzba7dmZh8NLD8VSrSRe86aKXPUi38A3q",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.397268055555557,
+          "status": "dead",
+          "reason": "price down 100.0% from T0",
+          "reserveUsd": 0.4443,
+          "priceUsd": 1.6247607512595984e-10,
+          "fdvUsd": 0.2865928262,
+          "reserveChangePct": null,
+          "priceChangePct": -99.99965605291719,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "GBGrQTCCGQvmzba7dmZh8NLD8VSrSRe86aKXPUi38A3q",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.407403055555555,
+          "status": "dead",
+          "reason": "price down 100.0% from T0",
+          "reserveUsd": 0.4443,
+          "priceUsd": 1.6247607512595984e-10,
+          "fdvUsd": 0.2865928262,
+          "reserveChangePct": null,
+          "priceChangePct": -99.99965605291719,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1482,9 +3147,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "GTYYjw8yETAs6bRk6RCrxsFimckXegW4xFKhVMqU4FMX",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.392095833333332,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1171.42,
+          "priceUsd": 0.000001458921324,
+          "fdvUsd": 2917.842648,
+          "reserveChangePct": -24.73077450638283,
+          "priceChangePct": -12.244115183236907,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "GTYYjw8yETAs6bRk6RCrxsFimckXegW4xFKhVMqU4FMX",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.397268055555557,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1171.42,
+          "priceUsd": 0.000001458921324,
+          "fdvUsd": 2917.842648,
+          "reserveChangePct": -24.73077450638283,
+          "priceChangePct": -12.244115183236907,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "GTYYjw8yETAs6bRk6RCrxsFimckXegW4xFKhVMqU4FMX",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.407403055555555,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1171.42,
+          "priceUsd": 0.000001458921324,
+          "fdvUsd": 2917.842648,
+          "reserveChangePct": -24.73077450638283,
+          "priceChangePct": -12.244115183236907,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1522,9 +3232,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "4d8K96gq4kM29eRQxky35t2Dbt2RjM1fBRjFwEQyiTNy",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.392095833333332,
+          "status": "dead",
+          "reason": "price down 98.0% from T0",
+          "reserveUsd": 9.8408,
+          "priceUsd": 1.178974552e-8,
+          "fdvUsd": 23.57949104,
+          "reserveChangePct": -97.86766127076848,
+          "priceChangePct": -97.97844320721828,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "4d8K96gq4kM29eRQxky35t2Dbt2RjM1fBRjFwEQyiTNy",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.397268055555557,
+          "status": "dead",
+          "reason": "price down 98.0% from T0",
+          "reserveUsd": 9.8408,
+          "priceUsd": 1.178974552e-8,
+          "fdvUsd": 23.57949104,
+          "reserveChangePct": -97.86766127076848,
+          "priceChangePct": -97.97844320721828,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "4d8K96gq4kM29eRQxky35t2Dbt2RjM1fBRjFwEQyiTNy",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.407403055555555,
+          "status": "dead",
+          "reason": "price down 98.0% from T0",
+          "reserveUsd": 9.8408,
+          "priceUsd": 1.178974552e-8,
+          "fdvUsd": 23.57949104,
+          "reserveChangePct": -97.86766127076848,
+          "priceChangePct": -97.97844320721828,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1562,9 +3317,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "HprzffB23pDVyUJtMXhi1UpnFuQCxYroKmDgyQxs37dS",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.392095833333332,
+          "status": "dead",
+          "reason": "price down 94.4% from T0",
+          "reserveUsd": 44.5972,
+          "priceUsd": 3.988595891e-8,
+          "fdvUsd": 79.77191782,
+          "reserveChangePct": -92.32211442605097,
+          "priceChangePct": -94.44044634170538,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "HprzffB23pDVyUJtMXhi1UpnFuQCxYroKmDgyQxs37dS",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.397268055555557,
+          "status": "dead",
+          "reason": "price down 94.4% from T0",
+          "reserveUsd": 44.5972,
+          "priceUsd": 3.988595891e-8,
+          "fdvUsd": 79.77191782,
+          "reserveChangePct": -92.32211442605097,
+          "priceChangePct": -94.44044634170538,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "HprzffB23pDVyUJtMXhi1UpnFuQCxYroKmDgyQxs37dS",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.407403055555555,
+          "status": "dead",
+          "reason": "price down 94.4% from T0",
+          "reserveUsd": 44.5972,
+          "priceUsd": 3.988595891e-8,
+          "fdvUsd": 79.77191782,
+          "reserveChangePct": -92.32211442605097,
+          "priceChangePct": -94.44044634170538,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1594,9 +3394,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "3oEMWpd41vdBH9hMCQwkcqxKWJyaiJv1EtgSY9Mqmre6",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.392095833333332,
+          "status": "dead",
+          "reason": "price down 99.6% from T0",
+          "reserveUsd": 8.3455,
+          "priceUsd": 0.0000020858667043010255,
+          "fdvUsd": 31.28800056,
+          "reserveChangePct": -99.94069790753078,
+          "priceChangePct": -99.55634265382481,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "3oEMWpd41vdBH9hMCQwkcqxKWJyaiJv1EtgSY9Mqmre6",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 26.401993611111113,
+          "status": "dead",
+          "reason": "price down 99.6% from T0",
+          "reserveUsd": 8.3455,
+          "priceUsd": 0.0000020858667043010255,
+          "fdvUsd": 31.28800056,
+          "reserveChangePct": -99.94069790753078,
+          "priceChangePct": -99.55634265382481,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "3oEMWpd41vdBH9hMCQwkcqxKWJyaiJv1EtgSY9Mqmre6",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.407403055555555,
+          "status": "dead",
+          "reason": "price down 99.6% from T0",
+          "reserveUsd": 8.3455,
+          "priceUsd": 0.0000020858667043010255,
+          "fdvUsd": 31.28800056,
+          "reserveChangePct": -99.94069790753078,
+          "priceChangePct": -99.55634265382481,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1626,9 +3471,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "7ptjG5boxUHAjHfZm7Bgud2xpUka22GCmZqrNKvyRf8F",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.392095833333332,
+          "status": "dead",
+          "reason": "price down 100.0% from T0",
+          "reserveUsd": 0.8033,
+          "priceUsd": 3.0546525359294147e-10,
+          "fdvUsd": 0.2755045332,
+          "reserveChangePct": -99.92577519780961,
+          "priceChangePct": -99.99830201159614,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "7ptjG5boxUHAjHfZm7Bgud2xpUka22GCmZqrNKvyRf8F",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 26.401993611111113,
+          "status": "dead",
+          "reason": "price down 100.0% from T0",
+          "reserveUsd": 0.8033,
+          "priceUsd": 3.0546525359294147e-10,
+          "fdvUsd": 0.2755045332,
+          "reserveChangePct": -99.92577519780961,
+          "priceChangePct": -99.99830201159614,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "7ptjG5boxUHAjHfZm7Bgud2xpUka22GCmZqrNKvyRf8F",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.407403055555555,
+          "status": "dead",
+          "reason": "price down 100.0% from T0",
+          "reserveUsd": 0.8033,
+          "priceUsd": 3.0546525359294147e-10,
+          "fdvUsd": 0.2755045332,
+          "reserveChangePct": -99.92577519780961,
+          "priceChangePct": -99.99830201159614,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1662,9 +3552,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "71exHsGYjgZe1xqNGBjebxe26hAuqtHqpChDM61xjANp",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.558768333333333,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 2311.5099,
+          "priceUsd": 0.000002854336814,
+          "fdvUsd": 5708.673628,
+          "reserveChangePct": 2.8244400637459237,
+          "priceChangePct": 0.02626199564403454,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "71exHsGYjgZe1xqNGBjebxe26hAuqtHqpChDM61xjANp",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.563940555555554,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 2311.5099,
+          "priceUsd": 0.000002854336814,
+          "fdvUsd": 5708.673628,
+          "reserveChangePct": 2.8244400637459237,
+          "priceChangePct": 0.02626199564403454,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "71exHsGYjgZe1xqNGBjebxe26hAuqtHqpChDM61xjANp",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.574075555555556,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 2311.5099,
+          "priceUsd": 0.000002854336814,
+          "fdvUsd": 5708.673628,
+          "reserveChangePct": 2.8244400637459237,
+          "priceChangePct": 0.02626199564403454,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1702,9 +3637,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "96UrbVconB2tSWXJz64c1qg6HA5fyh3mSSTNcRy9dBVw",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.558768333333333,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1486.4245,
+          "priceUsd": 0.000001826264087,
+          "fdvUsd": 3652.528174,
+          "reserveChangePct": 12.698039670864466,
+          "priceChangePct": 9.815002506796358,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "96UrbVconB2tSWXJz64c1qg6HA5fyh3mSSTNcRy9dBVw",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.563940555555554,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1486.4245,
+          "priceUsd": 0.000001826264087,
+          "fdvUsd": 3652.528174,
+          "reserveChangePct": 12.698039670864466,
+          "priceChangePct": 9.815002506796358,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "96UrbVconB2tSWXJz64c1qg6HA5fyh3mSSTNcRy9dBVw",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.574075555555556,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1486.4245,
+          "priceUsd": 0.000001826264087,
+          "fdvUsd": 3652.528174,
+          "reserveChangePct": 12.698039670864466,
+          "priceChangePct": 9.815002506796358,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1742,9 +3722,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "AtzsKYrqgpCnAeBJfDZUm1ZBJ9WpXryw9XLYEXtzM6Y1",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.558768333333333,
+          "status": "dead",
+          "reason": "price down 99.7% from T0",
+          "reserveUsd": 4.4731,
+          "priceUsd": 4.227031431e-9,
+          "fdvUsd": 8.454062862,
+          "reserveChangePct": -99.50270533861423,
+          "priceChangePct": -99.74582190460171,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "AtzsKYrqgpCnAeBJfDZUm1ZBJ9WpXryw9XLYEXtzM6Y1",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.563940555555554,
+          "status": "dead",
+          "reason": "price down 99.7% from T0",
+          "reserveUsd": 4.4731,
+          "priceUsd": 4.227031431e-9,
+          "fdvUsd": 8.454062862,
+          "reserveChangePct": -99.50270533861423,
+          "priceChangePct": -99.74582190460171,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "AtzsKYrqgpCnAeBJfDZUm1ZBJ9WpXryw9XLYEXtzM6Y1",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.574075555555556,
+          "status": "dead",
+          "reason": "price down 99.7% from T0",
+          "reserveUsd": 4.4731,
+          "priceUsd": 4.227031431e-9,
+          "fdvUsd": 8.454062862,
+          "reserveChangePct": -99.50270533861423,
+          "priceChangePct": -99.74582190460171,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1774,9 +3799,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "BdeELyG7SLZun4vyx63LHFoQj5GjDLMyMxVdK6wdgUxF",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.558768333333333,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +100.5% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 2.08017271e-7,
+          "priceUsd": 0.000012576315108498456,
+          "fdvUsd": 8914.6040643288,
+          "reserveChangePct": -99.9999999982869,
+          "priceChangePct": 100.53967472503606,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "BdeELyG7SLZun4vyx63LHFoQj5GjDLMyMxVdK6wdgUxF",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.563940555555554,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +100.5% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 2.08017271e-7,
+          "priceUsd": 0.000012576315108498456,
+          "fdvUsd": 8914.6040643288,
+          "reserveChangePct": -99.9999999982869,
+          "priceChangePct": 100.53967472503606,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "BdeELyG7SLZun4vyx63LHFoQj5GjDLMyMxVdK6wdgUxF",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.574075555555556,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +100.5% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 2.08017271e-7,
+          "priceUsd": 0.000012576315108498456,
+          "fdvUsd": 8914.6040643288,
+          "reserveChangePct": -99.9999999982869,
+          "priceChangePct": 100.53967472503606,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1802,9 +3872,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "2x1Agn9YTX1hSGEgu41wsQtZhZb1MkVLshgBFbbVzCza",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.558768333333333,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +16.0% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 0.00001774031148,
+          "fdvUsd": 16072.2765707595,
+          "reserveChangePct": -100,
+          "priceChangePct": 16.018122112727735,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "2x1Agn9YTX1hSGEgu41wsQtZhZb1MkVLshgBFbbVzCza",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.563940555555554,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +16.0% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 0.00001774031148,
+          "fdvUsd": 16072.2765707595,
+          "reserveChangePct": -100,
+          "priceChangePct": 16.018122112727735,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "2x1Agn9YTX1hSGEgu41wsQtZhZb1MkVLshgBFbbVzCza",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.574075555555556,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +16.0% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 0.00001774031148,
+          "fdvUsd": 16072.2765707595,
+          "reserveChangePct": -100,
+          "priceChangePct": 16.018122112727735,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1842,9 +3957,54 @@
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "JB4Y9Ya2PkZXu5BskVhDcbAGPp4EU1rv7TbuubaZZbAE",
+          "horizon": "1h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 26.558768333333333,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 257.2922,
+          "priceUsd": 3.117491278e-7,
+          "fdvUsd": 623.4982556,
+          "reserveChangePct": -21.93688559083555,
+          "priceChangePct": -38.27264225118797,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "JB4Y9Ya2PkZXu5BskVhDcbAGPp4EU1rv7TbuubaZZbAE",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.563940555555554,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 257.2922,
+          "priceUsd": 3.117491278e-7,
+          "fdvUsd": 623.4982556,
+          "reserveChangePct": -21.93688559083555,
+          "priceChangePct": -38.27264225118797,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "JB4Y9Ya2PkZXu5BskVhDcbAGPp4EU1rv7TbuubaZZbAE",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.574075555555556,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 257.2922,
+          "priceUsd": 3.117491278e-7,
+          "fdvUsd": 623.4982556,
+          "reserveChangePct": -21.93688559083555,
+          "priceChangePct": -38.27264225118797,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1898,8 +4058,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "DbJqq5gefkX2MAZ8GEDgXMtVU1pKHa44FHWNmqDsvVym",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.730610555555554,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 579.8858,
+          "priceUsd": 7.096341796e-7,
+          "fdvUsd": 1419.2683592,
+          "reserveChangePct": -55.998335337674746,
+          "priceChangePct": -57.29397912064187,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "DbJqq5gefkX2MAZ8GEDgXMtVU1pKHa44FHWNmqDsvVym",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.740745555555556,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 579.8858,
+          "priceUsd": 7.096341796e-7,
+          "fdvUsd": 1419.2683592,
+          "reserveChangePct": -55.998335337674746,
+          "priceChangePct": -57.29397912064187,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -1953,8 +4143,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "Ea6xmKmV2zFhFJs2eHys2S2CAW6ec9eFEXgEZ8hNDiYV",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.730610555555554,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1668.7814,
+          "priceUsd": 0.000002983050439,
+          "fdvUsd": 5966.100878,
+          "reserveChangePct": -32.85013579641519,
+          "priceChangePct": 35.07778601721234,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "Ea6xmKmV2zFhFJs2eHys2S2CAW6ec9eFEXgEZ8hNDiYV",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.740745555555556,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1668.7814,
+          "priceUsd": 0.000002983050439,
+          "fdvUsd": 5966.100878,
+          "reserveChangePct": -32.85013579641519,
+          "priceChangePct": 35.07778601721234,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -2000,8 +4220,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "5ZSayxYFuHJhJF8cjU5HaqG3pMVZk6y5KtqvNiisMX73",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.730610555555554,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +339.9% — liquidity migrated or reserve not reported for this DEX (pump-fun), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 0.000022395811025558433,
+          "fdvUsd": 21176.3899478576,
+          "reserveChangePct": -100,
+          "priceChangePct": 339.9082723241698,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "5ZSayxYFuHJhJF8cjU5HaqG3pMVZk6y5KtqvNiisMX73",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.740745555555556,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +339.9% — liquidity migrated or reserve not reported for this DEX (pump-fun), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 0.000022395811025558433,
+          "fdvUsd": 21176.3899478576,
+          "reserveChangePct": -100,
+          "priceChangePct": 339.9082723241698,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -2055,8 +4305,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "CRK64D4AL2kBZWdWyymJGrhL4vvLPAg9gKoMAQnY2jNi",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.730610555555554,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 445.0351,
+          "priceUsd": 4.0407608230251483e-7,
+          "fdvUsd": 808.1521646,
+          "reserveChangePct": 1.8961725549995652,
+          "priceChangePct": -60.24620850440338,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "CRK64D4AL2kBZWdWyymJGrhL4vvLPAg9gKoMAQnY2jNi",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.740745555555556,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 445.0351,
+          "priceUsd": 4.0407608230251483e-7,
+          "fdvUsd": 808.1521646,
+          "reserveChangePct": 1.8961725549995652,
+          "priceChangePct": -60.24620850440338,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -2110,8 +4390,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "BojYHSPaq8mDHMxb2i5MpAtfKgCXyz4PWhEZGrYLKRSW",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.730610555555554,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 728.1254,
+          "priceUsd": 7.512440166e-7,
+          "fdvUsd": 1502.4880332,
+          "reserveChangePct": 2.7320900940711548,
+          "priceChangePct": 0.034097537865120674,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "BojYHSPaq8mDHMxb2i5MpAtfKgCXyz4PWhEZGrYLKRSW",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.740745555555556,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 728.1254,
+          "priceUsd": 7.512440166e-7,
+          "fdvUsd": 1502.4880332,
+          "reserveChangePct": 2.7320900940711548,
+          "priceChangePct": 0.034097537865120674,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -2161,8 +4471,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "HhxDSfBWhs93y8w4i6eGkZs3V5RRMt6KyuCj5GQumb3t",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.897281666666668,
+          "status": "dead",
+          "reason": "price down 99.4% from T0",
+          "reserveUsd": 44.2869,
+          "priceUsd": 4.231264421e-8,
+          "fdvUsd": 84.62528842,
+          "reserveChangePct": -98.95495172702363,
+          "priceChangePct": -99.42107524120019,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "HhxDSfBWhs93y8w4i6eGkZs3V5RRMt6KyuCj5GQumb3t",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.907416666666666,
+          "status": "dead",
+          "reason": "price down 99.4% from T0",
+          "reserveUsd": 44.2869,
+          "priceUsd": 4.231264421e-8,
+          "fdvUsd": 84.62528842,
+          "reserveChangePct": -98.95495172702363,
+          "priceChangePct": -99.42107524120019,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -2216,8 +4556,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "56EQXuR9EjiZnXRCnFqcarPuepHQFwawPT1xBp3QeVXo",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.897281666666668,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 2724.6977,
+          "priceUsd": 0.0000034159643205847176,
+          "fdvUsd": 6831.928642,
+          "reserveChangePct": 2.677137649851778,
+          "priceChangePct": 105.8747233862322,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "56EQXuR9EjiZnXRCnFqcarPuepHQFwawPT1xBp3QeVXo",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.907416666666666,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 2724.6977,
+          "priceUsd": 0.0000034159643205847176,
+          "fdvUsd": 6831.928642,
+          "reserveChangePct": 2.677137649851778,
+          "priceChangePct": 105.8747233862322,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -2263,8 +4633,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "EE91acUYLZooihqm5scat1PCjKpa77Lh1WzCbGNtGtK9",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.897281666666668,
+          "status": "dead",
+          "reason": "price down 100.0% from T0",
+          "reserveUsd": 0.5778,
+          "priceUsd": 3.2042202071648153e-10,
+          "fdvUsd": 0.1695712265,
+          "reserveChangePct": -99.95546932350442,
+          "priceChangePct": -99.99937492589345,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "EE91acUYLZooihqm5scat1PCjKpa77Lh1WzCbGNtGtK9",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.907416666666666,
+          "status": "dead",
+          "reason": "price down 100.0% from T0",
+          "reserveUsd": 0.5778,
+          "priceUsd": 3.2042202071648153e-10,
+          "fdvUsd": 0.1695712265,
+          "reserveChangePct": -99.95546932350442,
+          "priceChangePct": -99.99937492589345,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -2306,8 +4706,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "HzzE2tUxgkz73R9oBAmsy3gUAL6xeMmtxrcVUgLBF76t",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.897281666666668,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +2090.4% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 0.1887,
+          "priceUsd": 0.00026909690400190965,
+          "fdvUsd": 269096.904,
+          "reserveChangePct": -99.99921992491834,
+          "priceChangePct": 2090.350211521441,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "HzzE2tUxgkz73R9oBAmsy3gUAL6xeMmtxrcVUgLBF76t",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.907416666666666,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +2090.4% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 0.1887,
+          "priceUsd": 0.00026909690400190965,
+          "fdvUsd": 269096.904,
+          "reserveChangePct": -99.99921992491834,
+          "priceChangePct": 2090.350211521441,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -2361,8 +4791,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "AALqJnjDJKyUnkt7xWiNc8av5Fw9CyT1A3hp1YXAjHsy",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.897281666666668,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 919.6476,
+          "priceUsd": 0.0000011369830151379202,
+          "fdvUsd": 2306.341148,
+          "reserveChangePct": 40.675126113097804,
+          "priceChangePct": 261.01189382847764,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "AALqJnjDJKyUnkt7xWiNc8av5Fw9CyT1A3hp1YXAjHsy",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.907416666666666,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 919.6476,
+          "priceUsd": 0.0000011369830151379202,
+          "fdvUsd": 2306.341148,
+          "reserveChangePct": 40.675126113097804,
+          "priceChangePct": 261.01189382847764,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -2416,8 +4876,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "6qjhzYf2F8WbeRZmxb1T622Epr1PHRDCeQGRPusMkrvB",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.897281666666668,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 18.3671,
+          "priceUsd": 2.280276494e-8,
+          "fdvUsd": 45.60552988,
+          "reserveChangePct": -82.59791520994757,
+          "priceChangePct": -82.71699596122282,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "6qjhzYf2F8WbeRZmxb1T622Epr1PHRDCeQGRPusMkrvB",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.907416666666666,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 18.3671,
+          "priceUsd": 2.280276494e-8,
+          "fdvUsd": 45.60552988,
+          "reserveChangePct": -82.59791520994757,
+          "priceChangePct": -82.71699596122282,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -2471,8 +4961,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "4bF9Csw98Z1GRyfw53eFMR6XCPNuTQn9YvRor1QFmZdP",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.907264444444444,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 4241.0037,
+          "priceUsd": 0.000005462634801947284,
+          "fdvUsd": 10925.269604,
+          "reserveChangePct": -6.170028062773001,
+          "priceChangePct": 225.97843415151334,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "4bF9Csw98Z1GRyfw53eFMR6XCPNuTQn9YvRor1QFmZdP",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.917399444444445,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 4241.0037,
+          "priceUsd": 0.000005462634801947284,
+          "fdvUsd": 10925.269604,
+          "reserveChangePct": -6.170028062773001,
+          "priceChangePct": 225.97843415151334,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -2522,8 +5042,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "6nY9zVrJ6nmmutKnASv8hA6mSmBVFAJbD6CGVASoDtku",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.907264444444444,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 769.4606,
+          "priceUsd": 8.771733563e-7,
+          "fdvUsd": 1754.3467126,
+          "reserveChangePct": -48.472437610059714,
+          "priceChangePct": -65.2732724521948,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "6nY9zVrJ6nmmutKnASv8hA6mSmBVFAJbD6CGVASoDtku",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.917399444444445,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 769.4606,
+          "priceUsd": 8.771733563e-7,
+          "fdvUsd": 1754.3467126,
+          "reserveChangePct": -48.472437610059714,
+          "priceChangePct": -65.2732724521948,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -2565,8 +5115,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "E3njSWcUyxtgTdAwZCEagRL7ied4p88J2JBoccP42n3z",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.907264444444444,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +2127.0% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 0.00287003254050077,
+          "priceUsd": 0.0001268930961,
+          "fdvUsd": 126893.0961,
+          "reserveChangePct": -99.99997578942583,
+          "priceChangePct": 2127.035397726172,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "E3njSWcUyxtgTdAwZCEagRL7ied4p88J2JBoccP42n3z",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.917399444444445,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +2127.0% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 0.00287003254050077,
+          "priceUsd": 0.0001268930961,
+          "fdvUsd": 126893.0961,
+          "reserveChangePct": -99.99997578942583,
+          "priceChangePct": 2127.035397726172,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -2620,8 +5200,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "3h2tQCPZzLnRaQkVXqPhtVWCJw6DrLa5NChgXfXVPAkR",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.907264444444444,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 144.588,
+          "priceUsd": 1.782114288e-7,
+          "fdvUsd": 356.4228576,
+          "reserveChangePct": -61.56229600483246,
+          "priceChangePct": -86.1136369182194,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "3h2tQCPZzLnRaQkVXqPhtVWCJw6DrLa5NChgXfXVPAkR",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.917399444444445,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 144.588,
+          "priceUsd": 1.782114288e-7,
+          "fdvUsd": 356.4228576,
+          "reserveChangePct": -61.56229600483246,
+          "priceChangePct": -86.1136369182194,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -2667,8 +5277,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "88AEsEYjwhfJ3zsng6nPF6jkxi8bkFMznCd5hBtgpbJu",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.907264444444444,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1509.4419,
+          "priceUsd": 0.0000015397983846263325,
+          "fdvUsd": 1440.2666796311,
+          "reserveChangePct": -72.58192765422741,
+          "priceChangePct": -88.39990715345907,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "88AEsEYjwhfJ3zsng6nPF6jkxi8bkFMznCd5hBtgpbJu",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.917399444444445,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1509.4419,
+          "priceUsd": 0.0000015397983846263325,
+          "fdvUsd": 1440.2666796311,
+          "reserveChangePct": -72.58192765422741,
+          "priceChangePct": -88.39990715345907,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -2722,8 +5362,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "6ZKDp8jc8U6Ns84P6UwDU8X8kUiaoaR7RqBtcvF7fm31",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.907264444444444,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 118.6318,
+          "priceUsd": 1.6408570014617756e-7,
+          "fdvUsd": 328.1714002,
+          "reserveChangePct": -39.45284329482185,
+          "priceChangePct": -74.57907347050433,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "6ZKDp8jc8U6Ns84P6UwDU8X8kUiaoaR7RqBtcvF7fm31",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.917399444444445,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 118.6318,
+          "priceUsd": 1.6408570014617756e-7,
+          "fdvUsd": 328.1714002,
+          "reserveChangePct": -39.45284329482185,
+          "priceChangePct": -74.57907347050433,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -2777,8 +5447,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "EsBGcKNKs1PQDJTK4BEiMZE3qYGXdoKeVD5xn8AkJ4oB",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.927569444444444,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1377.4357,
+          "priceUsd": 0.000001649989059,
+          "fdvUsd": 1649.989059,
+          "reserveChangePct": 5.015315797892155,
+          "priceChangePct": -0.2120313051859382,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "EsBGcKNKs1PQDJTK4BEiMZE3qYGXdoKeVD5xn8AkJ4oB",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.937704444444446,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1377.4357,
+          "priceUsd": 0.000001649989059,
+          "fdvUsd": 1649.989059,
+          "reserveChangePct": 5.015315797892155,
+          "priceChangePct": -0.2120313051859382,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -2832,8 +5532,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "2n1sw63Y7xEW6LRLhVAMMtF5N55vdoTfGWoRJESyA6d6",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.927569444444444,
+          "status": "dead",
+          "reason": "reserve collapsed and price down 79.7% from T0 (multi-signal)",
+          "reserveUsd": 99.0536,
+          "priceUsd": 1.063074958e-7,
+          "fdvUsd": 212.6149916,
+          "reserveChangePct": -90.71253939760749,
+          "priceChangePct": -79.70540712012728,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "2n1sw63Y7xEW6LRLhVAMMtF5N55vdoTfGWoRJESyA6d6",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.937704444444446,
+          "status": "dead",
+          "reason": "reserve collapsed and price down 79.7% from T0 (multi-signal)",
+          "reserveUsd": 99.0536,
+          "priceUsd": 1.063074958e-7,
+          "fdvUsd": 212.6149916,
+          "reserveChangePct": -90.71253939760749,
+          "priceChangePct": -79.70540712012728,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -2887,8 +5617,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "DJ9yRvE6BQghDHkYnuW9zVAJBaHTdVeEYhpEYyFSz7ij",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.927569444444444,
+          "status": "dead",
+          "reason": "price down 93.1% from T0",
+          "reserveUsd": 22.9194,
+          "priceUsd": 2.642652445e-8,
+          "fdvUsd": 52.8529661857,
+          "reserveChangePct": -95.93830672222519,
+          "priceChangePct": -93.09189564543068,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "DJ9yRvE6BQghDHkYnuW9zVAJBaHTdVeEYhpEYyFSz7ij",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.937704444444446,
+          "status": "dead",
+          "reason": "price down 93.1% from T0",
+          "reserveUsd": 22.9194,
+          "priceUsd": 2.642652445e-8,
+          "fdvUsd": 52.8529661857,
+          "reserveChangePct": -95.93830672222519,
+          "priceChangePct": -93.09189564543068,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -2942,8 +5702,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "JE8HQTZ2BcmSQ4rCNZNHpsNkp1FTzfLUveh9qoiSWjmo",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.927569444444444,
+          "status": "dead",
+          "reason": "price down 95.3% from T0",
+          "reserveUsd": 6.5788,
+          "priceUsd": 1.0220483171341486e-8,
+          "fdvUsd": 20.44096634,
+          "reserveChangePct": -96.41663702681312,
+          "priceChangePct": -95.27645898325504,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "JE8HQTZ2BcmSQ4rCNZNHpsNkp1FTzfLUveh9qoiSWjmo",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.937704444444446,
+          "status": "dead",
+          "reason": "price down 95.3% from T0",
+          "reserveUsd": 6.5788,
+          "priceUsd": 1.0220483171341486e-8,
+          "fdvUsd": 20.44096634,
+          "reserveChangePct": -96.41663702681312,
+          "priceChangePct": -95.27645898325504,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -2997,8 +5787,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "8PHyTPiaqycT2bb2dYBojHSwfcYm7vukEC9dKMuLmj9F",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.94513388888889,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 7237.8796,
+          "priceUsd": 0.0000094614257735882,
+          "fdvUsd": 18922.851548,
+          "reserveChangePct": 569.7667816245438,
+          "priceChangePct": 391.0893765670514,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "8PHyTPiaqycT2bb2dYBojHSwfcYm7vukEC9dKMuLmj9F",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.955268888888888,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 7237.8796,
+          "priceUsd": 0.0000094614257735882,
+          "fdvUsd": 18922.851548,
+          "reserveChangePct": 569.7667816245438,
+          "priceChangePct": 391.0893765670514,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -3040,8 +5860,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "GXzUuFeNhyKXTdu1vojNmoYByJ4h6Lw72KedtW4Nch3",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.94513388888889,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +348.4% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 0.00008418414252,
+          "priceUsd": 0.00011941211056856646,
+          "fdvUsd": 118717.9401,
+          "reserveChangePct": -99.9999992123284,
+          "priceChangePct": 348.41515032189585,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "GXzUuFeNhyKXTdu1vojNmoYByJ4h6Lw72KedtW4Nch3",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.955268888888888,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +348.4% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 0.00008418414252,
+          "priceUsd": 0.00011941211056856646,
+          "fdvUsd": 118717.9401,
+          "reserveChangePct": -99.9999992123284,
+          "priceChangePct": 348.41515032189585,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -3095,8 +5945,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "B4HTRKUhgeV7i5MF8HRgarwr9AcNsDxBpeaP9ffSLh3J",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.94513388888889,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1384.5714,
+          "priceUsd": 0.000001694365985,
+          "fdvUsd": 1694.365985,
+          "reserveChangePct": -0.25002128898423137,
+          "priceChangePct": -2.9910944546474036,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "B4HTRKUhgeV7i5MF8HRgarwr9AcNsDxBpeaP9ffSLh3J",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.955268888888888,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1384.5714,
+          "priceUsd": 0.000001694365985,
+          "fdvUsd": 1694.365985,
+          "reserveChangePct": -0.25002128898423137,
+          "priceChangePct": -2.9910944546474036,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -3150,8 +6030,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "DAy3TVPRamdwASj94zVWpUMFpPUYv53EitjvDsiDpdrK",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.94513388888889,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 217.3142,
+          "priceUsd": 2.591405664e-7,
+          "fdvUsd": 518.2811327402,
+          "reserveChangePct": -26.78517282691165,
+          "priceChangePct": -29.283785694822136,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "DAy3TVPRamdwASj94zVWpUMFpPUYv53EitjvDsiDpdrK",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.955268888888888,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 217.3142,
+          "priceUsd": 2.591405664e-7,
+          "fdvUsd": 518.2811327402,
+          "reserveChangePct": -26.78517282691165,
+          "priceChangePct": -29.283785694822136,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -3205,8 +6115,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "74E9um1XA9USMkhwTNb9aX8YxKmWxzGApyy9ov3N9y8n",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 26.94513388888889,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 0,
+          "priceUsd": 1.430402324e-10,
+          "fdvUsd": 0.1430402324,
+          "reserveChangePct": null,
+          "priceChangePct": 0,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "74E9um1XA9USMkhwTNb9aX8YxKmWxzGApyy9ov3N9y8n",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 26.955268888888888,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 0,
+          "priceUsd": 1.430402324e-10,
+          "fdvUsd": 0.1430402324,
+          "reserveChangePct": null,
+          "priceChangePct": 0,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -3248,8 +6188,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "2bwXASxn9fGNfBafMQW8VsMkTUcbJLGmUzG1h6wB1qPW",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.00303111111111,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +90370116.4% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 0.0487,
+          "priceUsd": 11.938369595229561,
+          "fdvUsd": 11938260372.3468,
+          "reserveChangePct": -99.99980317078688,
+          "priceChangePct": 90370116.35364626,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "2bwXASxn9fGNfBafMQW8VsMkTUcbJLGmUzG1h6wB1qPW",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 27.01316611111111,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +90370116.4% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 0.0487,
+          "priceUsd": 11.938369595229561,
+          "fdvUsd": 11938260372.3468,
+          "reserveChangePct": -99.99980317078688,
+          "priceChangePct": 90370116.35364626,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -3303,8 +6273,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "CzyQjBqSxyXiHhGXZC47rhXG62vdTZPexyFwRz3RLyYy",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.00303111111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 2548.4119,
+          "priceUsd": 0.000003064158112,
+          "fdvUsd": 3064.158112,
+          "reserveChangePct": 4.888979090172619,
+          "priceChangePct": 0,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "CzyQjBqSxyXiHhGXZC47rhXG62vdTZPexyFwRz3RLyYy",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 27.01316611111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 2548.4119,
+          "priceUsd": 0.000003064158112,
+          "fdvUsd": 3064.158112,
+          "reserveChangePct": 4.888979090172619,
+          "priceChangePct": 0,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -3350,8 +6350,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "H3TZ7EgR2HV6akia5d7bhhXE34A9cetfRfz6oDzaWSQG",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.00303111111111,
+          "status": "dead",
+          "reason": "price down 100.0% from T0",
+          "reserveUsd": 0.4075,
+          "priceUsd": 1.5446125266481664e-10,
+          "fdvUsd": 0.1544612527,
+          "reserveChangePct": -99.9713495796333,
+          "priceChangePct": -99.99978011100711,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "H3TZ7EgR2HV6akia5d7bhhXE34A9cetfRfz6oDzaWSQG",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 27.01316611111111,
+          "status": "dead",
+          "reason": "price down 100.0% from T0",
+          "reserveUsd": 0.4075,
+          "priceUsd": 1.5446125266481664e-10,
+          "fdvUsd": 0.1544612527,
+          "reserveChangePct": -99.9713495796333,
+          "priceChangePct": -99.99978011100711,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -3405,8 +6435,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "4cPQonzrwk6VkPFHqotQm4WoFBxDEvrAuzajQ4ffoXMs",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.00303111111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1349.9428,
+          "priceUsd": 0.000001687057467,
+          "fdvUsd": 1687.057467,
+          "reserveChangePct": -6.27121441340408,
+          "priceChangePct": -7.443837602102524,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "4cPQonzrwk6VkPFHqotQm4WoFBxDEvrAuzajQ4ffoXMs",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 27.01316611111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1349.9428,
+          "priceUsd": 0.000001687057467,
+          "fdvUsd": 1687.057467,
+          "reserveChangePct": -6.27121441340408,
+          "priceChangePct": -7.443837602102524,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -3460,8 +6520,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "HqRh2DUbMiDpjjiHWgD1AmF7HaFYd4vZJvumiYsEhKVC",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.00303111111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 171.8832,
+          "priceUsd": 2.179357142e-7,
+          "fdvUsd": 435.8714284,
+          "reserveChangePct": -76.03990895111873,
+          "priceChangePct": -76.07184580276596,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "HqRh2DUbMiDpjjiHWgD1AmF7HaFYd4vZJvumiYsEhKVC",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 27.01316611111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 171.8832,
+          "priceUsd": 2.179357142e-7,
+          "fdvUsd": 435.8714284,
+          "reserveChangePct": -76.03990895111873,
+          "priceChangePct": -76.07184580276596,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -3515,8 +6605,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "4EXEXSdN1TBwyhPVY6QLi1TMhsDGza53T97ctoM7gPTK",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.00303111111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1151.8295,
+          "priceUsd": 0.000001413157888,
+          "fdvUsd": 2826.315776,
+          "reserveChangePct": 22.18499318601145,
+          "priceChangePct": 40.182753146545096,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "4EXEXSdN1TBwyhPVY6QLi1TMhsDGza53T97ctoM7gPTK",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 27.01316611111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1151.8295,
+          "priceUsd": 0.000001413157888,
+          "fdvUsd": 2826.315776,
+          "reserveChangePct": 22.18499318601145,
+          "priceChangePct": 40.182753146545096,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -3570,8 +6690,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "E3DBLYE9hXbwWwXhyVyjuGg5sReG7jhLvB99ziyyHvCX",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.10504,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 2626.3074,
+          "priceUsd": 0.000003087642181172009,
+          "fdvUsd": 3087.642181,
+          "reserveChangePct": -10.352738980065824,
+          "priceChangePct": -11.357051915946172,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "E3DBLYE9hXbwWwXhyVyjuGg5sReG7jhLvB99ziyyHvCX",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 27.115175,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 2626.3074,
+          "priceUsd": 0.000003087642181172009,
+          "fdvUsd": 3087.642181,
+          "reserveChangePct": -10.352738980065824,
+          "priceChangePct": -11.357051915946172,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -3625,8 +6775,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "DF3E9xuhuYvq6LrnXim6zsJGH1XVZMvq9cjYsxnAcpag",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.10504,
+          "status": "dead",
+          "reason": "price down 92.1% from T0",
+          "reserveUsd": 185.7042,
+          "priceUsd": 1.711710639e-7,
+          "fdvUsd": 342.3421278,
+          "reserveChangePct": -88.87780478099944,
+          "priceChangePct": -92.07637221784744,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "DF3E9xuhuYvq6LrnXim6zsJGH1XVZMvq9cjYsxnAcpag",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 27.115175,
+          "status": "dead",
+          "reason": "price down 92.1% from T0",
+          "reserveUsd": 185.7042,
+          "priceUsd": 1.711710639e-7,
+          "fdvUsd": 342.3421278,
+          "reserveChangePct": -88.87780478099944,
+          "priceChangePct": -92.07637221784744,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -3672,8 +6852,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "7ufDAPcp8RzJic9gqwhAWe86GdWnxM1DvMf98NgDPyvp",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.10504,
+          "status": "dead",
+          "reason": "price down 100.0% from T0",
+          "reserveUsd": 1.2043,
+          "priceUsd": 4.734951681450063e-10,
+          "fdvUsd": 0.2674785981,
+          "reserveChangePct": -99.88561701655594,
+          "priceChangePct": -99.99728560658227,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "7ufDAPcp8RzJic9gqwhAWe86GdWnxM1DvMf98NgDPyvp",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 27.115175,
+          "status": "dead",
+          "reason": "price down 100.0% from T0",
+          "reserveUsd": 1.2043,
+          "priceUsd": 4.734951681450063e-10,
+          "fdvUsd": 0.2674785981,
+          "reserveChangePct": -99.88561701655594,
+          "priceChangePct": -99.99728560658227,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -3715,8 +6925,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "CVqS3SsmjM4LvXjjTGitArvQ6TNYBs4mtMspZwe8DHqF",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.10504,
+          "status": "dead",
+          "reason": "price down 99.9% from T0",
+          "reserveUsd": 1.9961,
+          "priceUsd": 6.3371900104490755e-9,
+          "fdvUsd": 4.5587468231,
+          "reserveChangePct": -99.9806919761285,
+          "priceChangePct": -99.88049461842917,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "CVqS3SsmjM4LvXjjTGitArvQ6TNYBs4mtMspZwe8DHqF",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 27.115175,
+          "status": "dead",
+          "reason": "price down 99.9% from T0",
+          "reserveUsd": 1.9961,
+          "priceUsd": 6.3371900104490755e-9,
+          "fdvUsd": 4.5587468231,
+          "reserveChangePct": -99.9806919761285,
+          "priceChangePct": -99.88049461842917,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -3770,8 +7010,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "AoDqJVCUjfH3rvCbfMm2DKDdnYVuXt5vebroi7np4p2n",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.10504,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 826.1261,
+          "priceUsd": 0.000001085822369,
+          "fdvUsd": 2171.644738,
+          "reserveChangePct": 45.53582391796273,
+          "priceChangePct": 99.81608679096048,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "AoDqJVCUjfH3rvCbfMm2DKDdnYVuXt5vebroi7np4p2n",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 27.115175,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 826.1261,
+          "priceUsd": 0.000001085822369,
+          "fdvUsd": 2171.644738,
+          "reserveChangePct": 45.53582391796273,
+          "priceChangePct": 99.81608679096048,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -3825,8 +7095,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "84fKKWHKyCY2U5fdRd5J73NJdquSXdR7mvHWftKf7s5d",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.10504,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 302.6563,
+          "priceUsd": 3.703597461e-7,
+          "fdvUsd": 740.7176601888,
+          "reserveChangePct": 2.230203506998898,
+          "priceChangePct": -0.5186762510997885,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "84fKKWHKyCY2U5fdRd5J73NJdquSXdR7mvHWftKf7s5d",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 27.115175,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 302.6563,
+          "priceUsd": 3.703597461e-7,
+          "fdvUsd": 740.7176601888,
+          "reserveChangePct": 2.230203506998898,
+          "priceChangePct": -0.5186762510997885,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -3880,8 +7180,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "2tGHq2iavLtiQ5SwZjCJxufoxoy31TbLQvTsM2XxqUM7",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.157153055555554,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 449.989,
+          "priceUsd": 5.475475884388238e-7,
+          "fdvUsd": 1095.0951768,
+          "reserveChangePct": -47.8489362313654,
+          "priceChangePct": -16.140658175675533,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "2tGHq2iavLtiQ5SwZjCJxufoxoy31TbLQvTsM2XxqUM7",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 27.16187861111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 449.989,
+          "priceUsd": 5.475475884388238e-7,
+          "fdvUsd": 1095.0951768,
+          "reserveChangePct": -47.8489362313654,
+          "priceChangePct": -16.140658175675533,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -3935,8 +7265,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "87UdW7X8yjqf6dodY4oswSq1JGWDvvEv6YANfgmCKSjg",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.157153055555554,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 158.6464,
+          "priceUsd": 1.965039589e-7,
+          "fdvUsd": 393.0079178,
+          "reserveChangePct": -72.24512389207595,
+          "priceChangePct": -61.24413455451876,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "87UdW7X8yjqf6dodY4oswSq1JGWDvvEv6YANfgmCKSjg",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 27.16187861111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 158.6464,
+          "priceUsd": 1.965039589e-7,
+          "fdvUsd": 393.0079178,
+          "reserveChangePct": -72.24512389207595,
+          "priceChangePct": -61.24413455451876,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -3986,8 +7346,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "ALEu8FQKbLpy8PUMP9vs7j38B51jvxzAWWAGYd28qMo5",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.157153055555554,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1367.3058,
+          "priceUsd": 0.000001674919151,
+          "fdvUsd": 1674.919151,
+          "reserveChangePct": -6.841141143146248,
+          "priceChangePct": -45.1079410059577,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "ALEu8FQKbLpy8PUMP9vs7j38B51jvxzAWWAGYd28qMo5",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 27.16187861111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1367.3058,
+          "priceUsd": 0.000001674919151,
+          "fdvUsd": 1674.919151,
+          "reserveChangePct": -6.841141143146248,
+          "priceChangePct": -45.1079410059577,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -4041,8 +7431,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "CYzYoqC9Fh68DWWFf31Lr4A41LRCeXRJrtTLXkPLyJKe",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.157153055555554,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 293.1076,
+          "priceUsd": 3.432291441e-7,
+          "fdvUsd": 686.4582882,
+          "reserveChangePct": -78.99176263357194,
+          "priceChangePct": -80.5354804862451,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "CYzYoqC9Fh68DWWFf31Lr4A41LRCeXRJrtTLXkPLyJKe",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 27.16187861111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 293.1076,
+          "priceUsd": 3.432291441e-7,
+          "fdvUsd": 686.4582882,
+          "reserveChangePct": -78.99176263357194,
+          "priceChangePct": -80.5354804862451,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -4084,8 +7504,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "8wQ7Qexhnqa8P29mCNdgaAhWWUh75mpSxRwAq2ibWgez",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.157153055555554,
+          "status": "dead",
+          "reason": "price down 94.5% from T0",
+          "reserveUsd": 2413.8992,
+          "priceUsd": 0.0000023550426248920624,
+          "fdvUsd": 2231.4192025356,
+          "reserveChangePct": -85.75083906211106,
+          "priceChangePct": -94.47741702817369,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "8wQ7Qexhnqa8P29mCNdgaAhWWUh75mpSxRwAq2ibWgez",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 27.167288055555556,
+          "status": "dead",
+          "reason": "price down 94.5% from T0",
+          "reserveUsd": 2413.8992,
+          "priceUsd": 0.0000023550426248920624,
+          "fdvUsd": 2231.4192025356,
+          "reserveChangePct": -85.75083906211106,
+          "priceChangePct": -94.47741702817369,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -4129,8 +7579,38 @@
           "originalStatus": "dead",
           "reclassified": "v2 multi-signal rule"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "GyAkUsRsqKWxfVrg7EfVE6GexAJmUaYyV9UYTTnJrGQu",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.157153055555554,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +10.7% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 0.00001761469312,
+          "fdvUsd": 15946.1349193386,
+          "reserveChangePct": -100,
+          "priceChangePct": 10.657780081286623,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "GyAkUsRsqKWxfVrg7EfVE6GexAJmUaYyV9UYTTnJrGQu",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:48.716Z",
+          "hoursAfterT0": 27.167288055555556,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +10.7% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 0.00001761469312,
+          "fdvUsd": 15946.1349193386,
+          "reserveChangePct": -100,
+          "priceChangePct": 10.657780081286623,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -4184,8 +7664,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "5sz7cyn3sY4RVc2khA9aFD58Z1nNjETNNT26dEaX4Pof",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.189613055555554,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1810.5638,
+          "priceUsd": 0.000002711307552205951,
+          "fdvUsd": 5422.615104,
+          "reserveChangePct": null,
+          "priceChangePct": 62.26312654307805,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "5sz7cyn3sY4RVc2khA9aFD58Z1nNjETNNT26dEaX4Pof",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 27.19433861111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1810.5638,
+          "priceUsd": 0.000002711307552205951,
+          "fdvUsd": 5422.615104,
+          "reserveChangePct": null,
+          "priceChangePct": 62.26312654307805,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -4239,8 +7749,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "GiUtVLpPA6AZ58HrrU4FxFT7uUnTXpnTRgJNG3vVnEze",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.189613055555554,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 2803.5218,
+          "priceUsd": 0.000003517407551,
+          "fdvUsd": 7034.815102,
+          "reserveChangePct": null,
+          "priceChangePct": 111.04980110416993,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "GiUtVLpPA6AZ58HrrU4FxFT7uUnTXpnTRgJNG3vVnEze",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 27.19433861111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 2803.5218,
+          "priceUsd": 0.000003517407551,
+          "fdvUsd": 7034.815102,
+          "reserveChangePct": null,
+          "priceChangePct": 111.04980110416993,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -4294,8 +7834,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "H7HJ6AfXkYFMeaWFHAuXxskhQmVVVhHqLoWXbcKszFbD",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.189613055555554,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 638.8639,
+          "priceUsd": 7.786708017e-7,
+          "fdvUsd": 1557.3416034,
+          "reserveChangePct": -1.3470006882474106,
+          "priceChangePct": -3.9454473402552557,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "H7HJ6AfXkYFMeaWFHAuXxskhQmVVVhHqLoWXbcKszFbD",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 27.19433861111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 638.8639,
+          "priceUsd": 7.786708017e-7,
+          "fdvUsd": 1557.3416034,
+          "reserveChangePct": -1.3470006882474106,
+          "priceChangePct": -3.9454473402552557,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -4343,8 +7913,38 @@
           "originalStatus": "dead",
           "reclassified": "v2 multi-signal rule"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "8apMCgF8NE7Lk2S4izSADNsr8f6XT9rBQPS8ytdD4oF3",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.189613055555554,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +12.1% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 0.00002224853672,
+          "fdvUsd": 22248.53672,
+          "reserveChangePct": -100,
+          "priceChangePct": 12.11680501717817,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "8apMCgF8NE7Lk2S4izSADNsr8f6XT9rBQPS8ytdD4oF3",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 27.19433861111111,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +12.1% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 0.00002224853672,
+          "fdvUsd": 22248.53672,
+          "reserveChangePct": -100,
+          "priceChangePct": 12.11680501717817,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -4400,8 +8000,38 @@
           "originalStatus": "dead",
           "reclassified": "v2 multi-signal rule"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "J1toohGafUmJkHchp7cFuKopEonrwYVPqmEhbQ3VeQUH",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.189613055555554,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 82.7921,
+          "priceUsd": 9.540455716e-8,
+          "fdvUsd": 190.8075781774,
+          "reserveChangePct": -24.531168957838243,
+          "priceChangePct": -19.414005457440137,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "J1toohGafUmJkHchp7cFuKopEonrwYVPqmEhbQ3VeQUH",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 27.19433861111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 82.7921,
+          "priceUsd": 9.540455716e-8,
+          "fdvUsd": 190.8075781774,
+          "reserveChangePct": -24.531168957838243,
+          "priceChangePct": -19.414005457440137,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -4445,8 +8075,38 @@
           "originalStatus": "dead",
           "reclassified": "v2 multi-signal rule"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "HKLJ1h8BpGxRCXxHBDTE6Bb6jdYKttcvz43832WSkeni",
+          "horizon": "6h",
+          "at": "2026-12-10T05:58:12.230Z",
+          "hoursAfterT0": 27.189613055555554,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +104496599.2% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 2.45952736509197e-7,
+          "priceUsd": 8.428015948104822,
+          "fdvUsd": 8428015948.1,
+          "reserveChangePct": -99.99999999823433,
+          "priceChangePct": 104496599.21849304,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "HKLJ1h8BpGxRCXxHBDTE6Bb6jdYKttcvz43832WSkeni",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 27.19433861111111,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +104496599.2% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 2.45952736509197e-7,
+          "priceUsd": 8.428015948104822,
+          "fdvUsd": 8428015948.1,
+          "reserveChangePct": -99.99999999823433,
+          "priceChangePct": 104496599.21849304,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -4500,8 +8160,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "9rRMHBynLycbMMFQGqZM79DQyJgdRCkP2SFNmL6HpQzx",
+          "horizon": "6h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 27.217793611111112,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 308.517,
+          "priceUsd": 3.777283736e-7,
+          "fdvUsd": 755.4567472,
+          "reserveChangePct": null,
+          "priceChangePct": -77.29080095726567,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "9rRMHBynLycbMMFQGqZM79DQyJgdRCkP2SFNmL6HpQzx",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 27.22769138888889,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 308.517,
+          "priceUsd": 3.777283736e-7,
+          "fdvUsd": 755.4567472,
+          "reserveChangePct": null,
+          "priceChangePct": -77.29080095726567,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     },
     {
@@ -4555,8 +8245,38 @@
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
-        "6h": null,
-        "24h": null
+        "6h": {
+          "type": "outcome",
+          "poolAddress": "6fuxNVUSDKVg8iF3Fjuo1e5swhfPuUUw5i8B3Sy7gG8r",
+          "horizon": "6h",
+          "at": "2026-12-10T05:57:53.610Z",
+          "hoursAfterT0": 27.217793611111112,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1349.5411,
+          "priceUsd": 0.0000016572138628186013,
+          "fdvUsd": 1657.213863,
+          "reserveChangePct": null,
+          "priceChangePct": -42.42912605838739,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "24h": {
+          "type": "outcome",
+          "poolAddress": "6fuxNVUSDKVg8iF3Fjuo1e5swhfPuUUw5i8B3Sy7gG8r",
+          "horizon": "24h",
+          "at": "2026-12-10T05:58:29.242Z",
+          "hoursAfterT0": 27.22769138888889,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1349.5411,
+          "priceUsd": 0.0000016572138628186013,
+          "fdvUsd": 1657.213863,
+          "reserveChangePct": null,
+          "priceChangePct": -42.42912605838739,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        }
       }
     }
   ]
