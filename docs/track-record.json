@@ -1,105 +1,105 @@
 {
-  "generatedAt": "2026-12-19T03:48:09.809Z",
-  "poolsRecorded": 23748,
-  "trackedPools": 3555,
+  "generatedAt": "2026-12-21T01:50:46.801Z",
+  "poolsRecorded": 33102,
+  "trackedPools": 4937,
   "firstT0": "2026-12-09T02:40:00.202Z",
-  "outcomesRecorded": 9681,
-  "outcomesPending": 984,
-  "outcomesDueNow": 6,
+  "outcomesRecorded": 13929,
+  "outcomesPending": 882,
+  "outcomesDueNow": 4,
   "byLight": {
     "red": {
-      "tracked": 1180,
+      "tracked": 1602,
       "horizons": {
         "1h": {
-          "n": 1169,
-          "dead": 288,
-          "survived": 842,
-          "migrated": 39,
+          "n": 1592,
+          "dead": 400,
+          "survived": 1127,
+          "migrated": 65,
           "unknown": 0,
-          "deathRatePct": 25.486725663716815,
-          "survivalRatePct": 74.51327433628319
+          "deathRatePct": 26.195153896529145,
+          "survivalRatePct": 73.80484610347085
         },
         "6h": {
-          "n": 1115,
-          "dead": 272,
-          "survived": 802,
-          "migrated": 41,
+          "n": 1550,
+          "dead": 387,
+          "survived": 1097,
+          "migrated": 66,
           "unknown": 0,
-          "deathRatePct": 25.32588454376164,
-          "survivalRatePct": 74.67411545623837
+          "deathRatePct": 26.078167115902968,
+          "survivalRatePct": 73.92183288409704
         },
         "24h": {
-          "n": 934,
-          "dead": 223,
-          "survived": 678,
-          "migrated": 33,
+          "n": 1399,
+          "dead": 349,
+          "survived": 988,
+          "migrated": 62,
           "unknown": 0,
-          "deathRatePct": 24.75027746947836,
-          "survivalRatePct": 75.24972253052165
+          "deathRatePct": 26.103216155572177,
+          "survivalRatePct": 73.89678384442783
         }
       }
     },
     "yellow": {
-      "tracked": 1236,
+      "tracked": 1728,
       "horizons": {
         "1h": {
-          "n": 1224,
-          "dead": 211,
-          "survived": 996,
-          "migrated": 17,
+          "n": 1716,
+          "dead": 311,
+          "survived": 1380,
+          "migrated": 25,
           "unknown": 0,
-          "deathRatePct": 17.48135874067937,
-          "survivalRatePct": 82.51864125932062
+          "deathRatePct": 18.391484328799525,
+          "survivalRatePct": 81.60851567120048
         },
         "6h": {
-          "n": 1168,
-          "dead": 206,
-          "survived": 941,
-          "migrated": 21,
+          "n": 1668,
+          "dead": 305,
+          "survived": 1334,
+          "migrated": 29,
           "unknown": 0,
-          "deathRatePct": 17.959895379250217,
-          "survivalRatePct": 82.04010462074979
+          "deathRatePct": 18.60890787065284,
+          "survivalRatePct": 81.39109212934716
         },
         "24h": {
-          "n": 970,
-          "dead": 164,
-          "survived": 787,
-          "migrated": 19,
+          "n": 1482,
+          "dead": 268,
+          "survived": 1187,
+          "migrated": 27,
           "unknown": 0,
-          "deathRatePct": 17.245005257623554,
-          "survivalRatePct": 82.75499474237644
+          "deathRatePct": 18.419243986254298,
+          "survivalRatePct": 81.5807560137457
         }
       }
     },
     "green": {
-      "tracked": 1139,
+      "tracked": 1607,
       "horizons": {
         "1h": {
-          "n": 1127,
-          "dead": 334,
-          "survived": 302,
-          "migrated": 491,
+          "n": 1596,
+          "dead": 458,
+          "survived": 438,
+          "migrated": 700,
           "unknown": 0,
-          "deathRatePct": 52.51572327044025,
-          "survivalRatePct": 47.48427672955975
+          "deathRatePct": 51.11607142857143,
+          "survivalRatePct": 48.88392857142857
         },
         "6h": {
-          "n": 1080,
-          "dead": 329,
-          "survived": 223,
-          "migrated": 528,
+          "n": 1554,
+          "dead": 472,
+          "survived": 334,
+          "migrated": 748,
           "unknown": 0,
-          "deathRatePct": 59.60144927536232,
-          "survivalRatePct": 40.39855072463768
+          "deathRatePct": 58.56079404466501,
+          "survivalRatePct": 41.43920595533499
         },
         "24h": {
-          "n": 894,
-          "dead": 276,
-          "survived": 179,
-          "migrated": 439,
+          "n": 1372,
+          "dead": 416,
+          "survived": 282,
+          "migrated": 674,
           "unknown": 0,
-          "deathRatePct": 60.65934065934066,
-          "survivalRatePct": 39.34065934065934
+          "deathRatePct": 59.598853868194844,
+          "survivalRatePct": 40.40114613180516
         }
       }
     }
@@ -109,265 +109,9 @@
   "recent": [
     {
       "type": "t0",
-      "poolAddress": "89xRCDP8SpcDNwhmAWh9gZctwY82o6YQAeAcaQDyBdiD",
-      "baseToken": "uic9JkHdgxtNABkbCginFHzst9TmUsz52xCTxkjpump",
-      "name": "INUX / SOL",
-      "dex": "pump-fun",
-      "light": "yellow",
-      "score": 45,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        },
-        {
-          "points": 15,
-          "reason": "no reported liquidity reserve"
-        },
-        {
-          "points": 10,
-          "reason": "only 1 unique traders in the last hour"
-        }
-      ],
-      "reserveUsd": null,
-      "priceUsd": 1.669850304e-06,
-      "fdvUsd": null,
-      "poolCreatedAt": "2026-12-19T03:38:16Z",
-      "scannedAt": "2026-12-19T03:38:22.597Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "8rd694LYXZwEoWdozHzLUWUpwfQ4yzUiWr7h6CCTNZdD",
-      "baseToken": "C2B4NNP3AQ3zpi9AJBH19tVq5uhMfvtpEb5hZ9fjGjvz",
-      "name": "SACK / SOL",
-      "dex": "meteora-damm-v2",
-      "light": "yellow",
-      "score": 45,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        },
-        {
-          "points": 15,
-          "reason": "no reported liquidity reserve"
-        },
-        {
-          "points": 10,
-          "reason": "only 1 unique traders in the last hour"
-        }
-      ],
-      "reserveUsd": null,
-      "priceUsd": 1.12511846e-05,
-      "fdvUsd": null,
-      "poolCreatedAt": "2026-12-19T03:38:15Z",
-      "scannedAt": "2026-12-19T03:38:22.597Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "6vnYyzeFHgn2QDPa5mCZiQoMXoZiVmSEEimYAYwhWp2B",
-      "baseToken": "EcR8z3F61FYC8zYonT9zecjzTmJTeAVYfeEaV7q6394T",
-      "name": "TikTok US / SOL",
-      "dex": "pump-fun",
-      "light": "green",
-      "score": 30,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        },
-        {
-          "points": 10,
-          "reason": "modest liquidity ($2898)"
-        }
-      ],
-      "reserveUsd": 2898.1227,
-      "priceUsd": 4.544259368e-06,
-      "fdvUsd": null,
-      "poolCreatedAt": "2026-12-19T03:37:59Z",
-      "scannedAt": "2026-12-19T03:38:22.597Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "HJzJa9GLQaZPw4q6kd617HZoshzn3mL7qT1SspfRtqXM",
-      "baseToken": "8a1AWmx277S8hWe5kAYPDRbFyiy6yEkq7CATbVErpump",
-      "name": "mingus / SOL",
-      "dex": "pump-fun",
-      "light": "green",
-      "score": 30,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        },
-        {
-          "points": 10,
-          "reason": "modest liquidity ($1588)"
-        }
-      ],
-      "reserveUsd": 1587.9943,
-      "priceUsd": 1.963700616e-06,
-      "fdvUsd": null,
-      "poolCreatedAt": "2026-12-19T03:37:55Z",
-      "scannedAt": "2026-12-19T03:38:22.597Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "BLbiJKurUfX2CDsezupXwaMy3nL89UcWCFGJDbmkcFV",
-      "baseToken": "HfJzHEAk2oxTW598hyxfqB8b6rUTcHUpKuqdAFTbnDwB",
-      "name": "FORD / SOL",
-      "dex": "pump-fun",
-      "light": "red",
-      "score": 70,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        },
-        {
-          "points": 25,
-          "reason": "thin liquidity ($432)"
-        },
-        {
-          "points": 10,
-          "reason": "only 3 unique traders in the last hour"
-        },
-        {
-          "points": 15,
-          "reason": "sell-heavy flow (68% sells)"
-        }
-      ],
-      "reserveUsd": 431.7585,
-      "priceUsd": 4.746569795e-07,
-      "fdvUsd": null,
-      "poolCreatedAt": "2026-12-19T03:37:13Z",
-      "scannedAt": "2026-12-19T03:38:22.597Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "9ybxSN2eGXEp4rZaVPTAvKfJqxkUHGTwRUu5r4LHpa25",
-      "baseToken": "HDcxPEyddupk7CCW58BsTQnWdh3KbZaYF7CGezc8pump",
-      "name": "allot / SOL",
-      "dex": "pump-fun",
-      "light": "yellow",
-      "score": 50,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        },
-        {
-          "points": 10,
-          "reason": "modest liquidity ($1790)"
-        },
-        {
-          "points": 10,
-          "reason": "tiny FDV ($2266)"
-        },
-        {
-          "points": 10,
-          "reason": "only 3 unique traders in the last hour"
-        }
-      ],
-      "reserveUsd": 1790.39496573804,
-      "priceUsd": 2.26578116e-06,
-      "fdvUsd": 2265.78116,
-      "poolCreatedAt": "2026-12-19T03:28:12Z",
-      "scannedAt": "2026-12-19T03:28:22.548Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "F5JhTz7cDnWgrx6muRpMe53VvGdg7jLiKiZNnJNyho7w",
-      "baseToken": "hHLNWBiGiJXQmcvGUCJEsoP8czotWFngTBLscJypump",
-      "name": "sol / SOL",
-      "dex": "pump-fun",
-      "light": "yellow",
-      "score": 50,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        },
-        {
-          "points": 10,
-          "reason": "modest liquidity ($1062)"
-        },
-        {
-          "points": 10,
-          "reason": "tiny FDV ($3341)"
-        },
-        {
-          "points": 10,
-          "reason": "only 2 unique traders in the last hour"
-        }
-      ],
-      "reserveUsd": 1062.39890842893,
-      "priceUsd": 1.670606955e-06,
-      "fdvUsd": 3341.21391,
-      "poolCreatedAt": "2026-12-19T03:28:11Z",
-      "scannedAt": "2026-12-19T03:28:22.548Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "JE9JRJcrZxkurU1P7VVxNMyoKZxkbYUQaGjihQLrwjuL",
-      "baseToken": "D6x7ComGXjXDNJ7EbEdQjnZKs5TEtQswZ7fhKnBJFDkE",
-      "name": "FALCON / SOL",
+      "poolAddress": "unn7ygtSwowFA5XryBZRgQNe3nRq1MESPLWaZiiANz3",
+      "baseToken": "4nJ4oavXiJTRuv1Lo1MJpCQ2STJ3WayqXYXwnri2pump",
+      "name": "CHIMP / SOL",
       "dex": "pump-fun",
       "light": "red",
       "score": 65,
@@ -378,22 +122,22 @@
         },
         {
           "points": 25,
-          "reason": "thin liquidity ($225)"
+          "reason": "thin liquidity ($624)"
         },
         {
           "points": 10,
-          "reason": "tiny FDV ($1467)"
+          "reason": "tiny FDV ($1740)"
         },
         {
           "points": 10,
-          "reason": "only 2 unique traders in the last hour"
+          "reason": "only 3 unique traders in the last hour"
         }
       ],
-      "reserveUsd": 225.005989055923,
-      "priceUsd": 7.334352275e-07,
-      "fdvUsd": 1466.870455,
-      "poolCreatedAt": "2026-12-19T03:28:07Z",
-      "scannedAt": "2026-12-19T03:28:22.548Z",
+      "reserveUsd": 624.178267976998,
+      "priceUsd": 8.701049023e-7,
+      "fdvUsd": 1740.2098046,
+      "poolCreatedAt": "2026-12-21T01:43:01Z",
+      "scannedAt": "2026-12-21T01:43:19.053Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
@@ -405,9 +149,453 @@
     },
     {
       "type": "t0",
-      "poolAddress": "ACjaduTMUJvU8KonYDbZmMKWUg6fUyBMMNK96w4Ty1m9",
-      "baseToken": "Amhht1M97zyT1FSLcFzBqPxwcCpvsnJoPM2Y7FMDeP7y",
-      "name": "SANTAHAT / SOL",
+      "poolAddress": "7DD1r8ViL3iZtTuu223XxnY8t2Mi4rd3xANWU8soJTSL",
+      "baseToken": "Dk7j9dsF7PszxjRufcmH3st16deKuHwFH4zhRd1vC3UQ",
+      "name": "Notito / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($427)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($1032)"
+        },
+        {
+          "points": 10,
+          "reason": "only 8 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 426.857588899713,
+      "priceUsd": 5.16192527e-7,
+      "fdvUsd": 1032.385054,
+      "poolCreatedAt": "2026-12-21T01:43:00Z",
+      "scannedAt": "2026-12-21T01:43:19.053Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": null,
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "3pcB4QTm1Bzn4y74HpuvW637qM9qrjJTJNzPzwZie2Ap",
+      "baseToken": "7BphngKUGQvHey4pZ9Edpkfz9feJPkCd6xrrXYLJpump",
+      "name": "Bruv / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 50,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "modest liquidity ($3661)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($3939)"
+        },
+        {
+          "points": 10,
+          "reason": "only 1 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 3661.48512878106,
+      "priceUsd": 0.000001969436765,
+      "fdvUsd": 3938.87353,
+      "poolCreatedAt": "2026-12-21T01:42:55Z",
+      "scannedAt": "2026-12-21T01:43:19.053Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": null,
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "CZGZGJxC7Do5xaaHgCBZyGVXvXGESLzbSKhXRAk4Duwt",
+      "baseToken": "BxLmy5gfMoD2nr4wzCHvwK2BF4tCKS1PfBzebyBvpump",
+      "name": "hit / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 50,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "modest liquidity ($1847)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($2383)"
+        },
+        {
+          "points": 10,
+          "reason": "only 3 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 1846.7137,
+      "priceUsd": 0.000001191697581,
+      "fdvUsd": 2383.395162,
+      "poolCreatedAt": "2026-12-21T01:42:55Z",
+      "scannedAt": "2026-12-21T01:43:19.053Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": null,
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "6e1ozuJss5sq4aMnZ8hTaEkq1n5p4UEvKrGyTxwVebw6",
+      "baseToken": "eqM5GJNua8p1zxpwYReUYcQYQEYdnddXn9FdzHz75bw",
+      "name": "DAUGHTER / SOL",
+      "dex": "meteora-dbc",
+      "light": "green",
+      "score": 30,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "only 5 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 22576.7701,
+      "priceUsd": 0.00002269041864,
+      "fdvUsd": 22690.41864,
+      "poolCreatedAt": "2026-12-21T01:42:44Z",
+      "scannedAt": "2026-12-21T01:43:19.053Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": null,
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "DbfwFA1bQpPBn7ufT6hYqhoYxvAh9hv8cwbQRyH28Le",
+      "baseToken": "Fg9yCp2HHvvYsEYW4wZkXyV4kJGETHv4K8YKz9cpR95Y",
+      "name": "PROBE / SOL",
+      "dex": "pumpswap",
+      "light": "green",
+      "score": 20,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        }
+      ],
+      "reserveUsd": 62663.2271,
+      "priceUsd": 0.000001680309086,
+      "fdvUsd": 168030.9086,
+      "poolCreatedAt": "2026-12-21T01:42:20Z",
+      "scannedAt": "2026-12-21T01:43:19.053Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": null,
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "Ge3w32zYof1FgTTigo92aXnbq4KPNibDmuPbsFNT7wX3",
+      "baseToken": "97FhuoZTNKMTSR8LzFdCaNeKmxmy2yNSfBRQ3mnwpump",
+      "name": "P / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 55,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($675)"
+        },
+        {
+          "points": 10,
+          "reason": "only 1 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 674.950317476241,
+      "priceUsd": 8.465231056e-7,
+      "fdvUsd": null,
+      "poolCreatedAt": "2026-12-21T01:33:08Z",
+      "scannedAt": "2026-12-21T01:33:19.014Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": null,
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "DtvtZusShpxjfod9NnmAaKCPzVGLAWGCrJ3BoPqL9V9b",
+      "baseToken": "FKRRyYfh4hHFKcrimNPJ1ismVC9jVJfm252ABWPtGX4s",
+      "name": "Pablo / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 40,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "modest liquidity ($1528)"
+        },
+        {
+          "points": 10,
+          "reason": "only 7 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 1528.059187774,
+      "priceUsd": 0.000001942211769,
+      "fdvUsd": null,
+      "poolCreatedAt": "2026-12-21T01:33:07Z",
+      "scannedAt": "2026-12-21T01:33:19.014Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": null,
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "6ih2ZNi1HzgmSbtDKtV4kYfvjnyoLfjyRxaJTLFqtrXb",
+      "baseToken": "72zRpsbTCCzmom5X6e9dSU2brLjpwMipuRmTsA2TPPP5",
+      "name": "PABLITO / SOL",
+      "dex": "pump-fun",
+      "light": "green",
+      "score": 30,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "modest liquidity ($1821)"
+        }
+      ],
+      "reserveUsd": 1821.416,
+      "priceUsd": 0.000002390414257,
+      "fdvUsd": null,
+      "poolCreatedAt": "2026-12-21T01:32:41Z",
+      "scannedAt": "2026-12-21T01:33:19.014Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": null,
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "Gh2nD4FNRrsvZv3HCYadyRW6J2NHzon9Uifa52roBQTR",
+      "baseToken": "95rVGDBYdt4Pj7qgszZpipYvcBzvBRkyNA1jeNDW48d",
+      "name": "$Neutro / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 50,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "modest liquidity ($1310)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($4620)"
+        },
+        {
+          "points": 10,
+          "reason": "only 3 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 1309.6949,
+      "priceUsd": 0.000002309886058,
+      "fdvUsd": 4619.772116,
+      "poolCreatedAt": "2026-12-21T01:22:59Z",
+      "scannedAt": "2026-12-21T01:23:18.959Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": null,
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "47MMU6aLUaJzDqeXx6xRASGsro3Zu3VbTnSdj4vjdgt6",
+      "baseToken": "F5EBdAHbbFK53L6vtNQi9baUJQBBeuXpQvw8HQrK6mh2",
+      "name": "FOXV / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($640)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($1090)"
+        },
+        {
+          "points": 10,
+          "reason": "only 4 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 640.021,
+      "priceUsd": 5.450299319e-7,
+      "fdvUsd": 1090.0598638,
+      "poolCreatedAt": "2026-12-21T01:22:57Z",
+      "scannedAt": "2026-12-21T01:23:18.959Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": null,
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "8PJsWqKU5cHVABQAup6PPY4iacdUmEpNYtUwfG61RuAk",
+      "baseToken": "rJetEMY6Lz4k7JmPRm5PuXtAbeVJD9WeJ4DqZ47capx",
+      "name": "SCHEDULE / CAPX",
+      "dex": "meteora-dbc",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($673)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($625)"
+        },
+        {
+          "points": 10,
+          "reason": "only 3 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 672.7749,
+      "priceUsd": 6.254976887e-7,
+      "fdvUsd": 625.4976887,
+      "poolCreatedAt": "2026-12-21T01:22:57Z",
+      "scannedAt": "2026-12-21T01:23:18.959Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": null,
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "AVFq9HAorL3DLdvTnWxDQTgXCYij4eH5TezocZj7SLoF",
+      "baseToken": "3u2QqBGsNziQaYZsbGhhn83ZMm44T2abqMwdbQvbpump",
+      "name": "me0w / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 50,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "modest liquidity ($1316)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($1646)"
+        },
+        {
+          "points": 10,
+          "reason": "only 2 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 1315.8429,
+      "priceUsd": 0.000001646136928,
+      "fdvUsd": 1646.136928,
+      "poolCreatedAt": "2026-12-21T01:22:57Z",
+      "scannedAt": "2026-12-21T01:23:18.959Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": null,
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "H5Tive596LRgtMY9cX1AjGHYLYQ1qVJ6HvmjXXHPyBuU",
+      "baseToken": "Abb2VR5SxvMUCjNE7eCeP6sJ2koCew8v54LYxfFqpump",
+      "name": "BEACH / SOL",
       "dex": "pumpswap",
       "light": "green",
       "score": 30,
@@ -418,14 +606,14 @@
         },
         {
           "points": 10,
-          "reason": "only 8 unique traders in the last hour"
+          "reason": "modest liquidity ($8586)"
         }
       ],
-      "reserveUsd": 12219.0016,
-      "priceUsd": 3.183713026e-05,
-      "fdvUsd": 31837.13026,
-      "poolCreatedAt": "2026-12-19T03:28:07Z",
-      "scannedAt": "2026-12-19T03:28:22.548Z",
+      "reserveUsd": 8586.3728,
+      "priceUsd": 0.00002325401635,
+      "fdvUsd": 23254.01635,
+      "poolCreatedAt": "2026-12-21T01:22:52Z",
+      "scannedAt": "2026-12-21T01:23:18.959Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
@@ -437,259 +625,23 @@
     },
     {
       "type": "t0",
-      "poolAddress": "EBgC2jx6pdtjRzrw3LLeth4ZUZjtKPU4UrDZZKiPdgv4",
-      "baseToken": "Amhht1M97zyT1FSLcFzBqPxwcCpvsnJoPM2Y7FMDeP7y",
-      "name": "SANTAHAT / SOL",
-      "dex": "meteora-dbc",
-      "light": "red",
-      "score": 65,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        },
-        {
-          "points": 25,
-          "reason": "thin liquidity ($0)"
-        },
-        {
-          "points": 10,
-          "reason": "tiny FDV ($0)"
-        },
-        {
-          "points": 10,
-          "reason": "only 1 unique traders in the last hour"
-        }
-      ],
-      "reserveUsd": 0.021529089400233,
-      "priceUsd": 2.686612589e-11,
-      "fdvUsd": 0.02686612589,
-      "poolCreatedAt": "2026-12-19T03:28:07Z",
-      "scannedAt": "2026-12-19T03:28:22.548Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "GgcSLKqgDqXZjB6KFrUSrREgypMW6FjvmVZTL167cfQF",
-      "baseToken": "2TZGXvEdXjBxfinKc1scmHKv2qVqQyjbKe2dX84gqdQo",
-      "name": "HIGHER / SOL",
-      "dex": "meteora-dbc",
-      "light": "green",
-      "score": 30,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        },
-        {
-          "points": 10,
-          "reason": "only 3 unique traders in the last hour"
-        }
-      ],
-      "reserveUsd": 22154.1057975778,
-      "priceUsd": 2.246025639e-05,
-      "fdvUsd": 22460.25639,
-      "poolCreatedAt": "2026-12-19T03:28:05Z",
-      "scannedAt": "2026-12-19T03:28:22.548Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "Fq3bPcYPJPaYLZNeop5XWiu3eXbuvEgQAQ7enyC14rzY",
-      "baseToken": "8uesS3xQiArCwNVFgPaFH7T9ZLTmkVN6ABGfL5Xepump",
-      "name": "CRIME / SOL",
-      "dex": "pump-fun",
-      "light": "red",
-      "score": 65,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        },
-        {
-          "points": 25,
-          "reason": "thin liquidity ($984)"
-        },
-        {
-          "points": 10,
-          "reason": "tiny FDV ($3770)"
-        },
-        {
-          "points": 10,
-          "reason": "only 2 unique traders in the last hour"
-        }
-      ],
-      "reserveUsd": 984.309,
-      "priceUsd": 1.885219983e-06,
-      "fdvUsd": 3770.439966,
-      "poolCreatedAt": "2026-12-19T03:18:11Z",
-      "scannedAt": "2026-12-19T03:18:22.524Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "5LfTF8zyEUMpzMvHBx1Vottt2CvSDjWFFpB7iwoMcgCh",
-      "baseToken": "AJMbu6kWtCNapCdBxF6DWJcpFSHHpyPmKRhzE317pump",
-      "name": "cap / SOL",
-      "dex": "pump-fun",
-      "light": "yellow",
-      "score": 50,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        },
-        {
-          "points": 10,
-          "reason": "modest liquidity ($1436)"
-        },
-        {
-          "points": 10,
-          "reason": "tiny FDV ($3368)"
-        },
-        {
-          "points": 10,
-          "reason": "only 2 unique traders in the last hour"
-        }
-      ],
-      "reserveUsd": 1436.0224,
-      "priceUsd": 1.683755237e-06,
-      "fdvUsd": 3367.510474,
-      "poolCreatedAt": "2026-12-19T03:18:11Z",
-      "scannedAt": "2026-12-19T03:18:22.524Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "EegoWTDNrGkZnGwvbuuwi9W4XX8agnk7Tq9xUrCGBKAG",
-      "baseToken": "AvUPbSKysrz1RQK7P8LTsqE5FPEfSXkWAZc8otEepump",
-      "name": "$GOAT / SOL",
-      "dex": "pump-fun",
-      "light": "red",
-      "score": 65,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        },
-        {
-          "points": 25,
-          "reason": "thin liquidity ($109)"
-        },
-        {
-          "points": 10,
-          "reason": "tiny FDV ($3340)"
-        },
-        {
-          "points": 10,
-          "reason": "only 7 unique traders in the last hour"
-        }
-      ],
-      "reserveUsd": 108.7518,
-      "priceUsd": 1.669889425e-06,
-      "fdvUsd": 3339.77885,
-      "poolCreatedAt": "2026-12-19T03:18:09Z",
-      "scannedAt": "2026-12-19T03:18:22.524Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "9FQcP1coKR1scYGg6mYopPLczG8uKz8bbdRJrsausut6",
-      "baseToken": "9Y32QydZRj5Bn5cz7Bf9EjdNMxSXbGw4PSkZUVZrpump",
-      "name": "RDREAM / SOL",
-      "dex": "pump-fun",
-      "light": "yellow",
-      "score": 50,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        },
-        {
-          "points": 10,
-          "reason": "modest liquidity ($1374)"
-        },
-        {
-          "points": 10,
-          "reason": "tiny FDV ($1731)"
-        },
-        {
-          "points": 10,
-          "reason": "only 2 unique traders in the last hour"
-        }
-      ],
-      "reserveUsd": 1374.1382,
-      "priceUsd": 1.73132931e-06,
-      "fdvUsd": 1731.32931,
-      "poolCreatedAt": "2026-12-19T03:18:06Z",
-      "scannedAt": "2026-12-19T03:18:22.524Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "GxZVj6yfYCHeS74ubxFAYMscHEagfNbT9a44LZyU5QLd",
-      "baseToken": "4s6sExCigSGpJZGKLLE7DuV5djGQc7qrB9RSYAdNb4v7",
-      "name": "OATMEAL / SOL",
+      "poolAddress": "3QvaFYghpw6GrJtTL87vsGDpjAvfQ4SSqeShZtBitF4n",
+      "baseToken": "7KUAccUAvvjxz5RaaTsv3vqNkN2VA1bsUJ4HpMHCYJfh",
+      "name": "BEACH / SOL",
       "dex": "meteora-damm-v2",
       "light": "green",
-      "score": 30,
+      "score": 20,
       "signals": [
         {
           "points": 20,
           "reason": "pool younger than 5 minutes"
-        },
-        {
-          "points": 10,
-          "reason": "modest liquidity ($1992)"
         }
       ],
-      "reserveUsd": 1992.0899,
-      "priceUsd": 3.196647444e-05,
-      "fdvUsd": 31966.47444,
-      "poolCreatedAt": "2026-12-19T03:17:44Z",
-      "scannedAt": "2026-12-19T03:18:22.524Z",
+      "reserveUsd": 35180.7615,
+      "priceUsd": 0.00001918568916,
+      "fdvUsd": 19185.68916,
+      "poolCreatedAt": "2026-12-21T01:22:20Z",
+      "scannedAt": "2026-12-21T01:23:18.959Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
@@ -701,41 +653,9 @@
     },
     {
       "type": "t0",
-      "poolAddress": "Ea7oxcWK4ZbDE1khJiNz54mazGvXrGbJYLMyZn3QAV2",
-      "baseToken": "3wRkTTZouLicFxopucfTAsXhP1PqKG7PcWawNybuz5Xf",
-      "name": "Santa / SOL",
-      "dex": "meteora-dbc",
-      "light": "green",
-      "score": 30,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        },
-        {
-          "points": 10,
-          "reason": "only 8 unique traders in the last hour"
-        }
-      ],
-      "reserveUsd": 23362.8679,
-      "priceUsd": 2.341328655e-05,
-      "fdvUsd": 23413.28655,
-      "poolCreatedAt": "2026-12-19T03:17:31Z",
-      "scannedAt": "2026-12-19T03:18:22.524Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "BDohDGK8tAbCgnqDTLy1pozQBkrrfZDUEvgZPb1WNybp",
-      "baseToken": "EeKyBfXM5694i7WrkcsHwXwxE9cDsZLCLGkBegkJpump",
-      "name": "PAIN / SOL",
+      "poolAddress": "3XDAjBng2s8P2qmFV8hCiRhDyY9U6k3nG5jKDG7GmB1K",
+      "baseToken": "EnZBUsUaxPjNxkAZZ1ucycLdvUMcpo78Qzs3PfCZpump",
+      "name": "FlyCoin / SOL",
       "dex": "pump-fun",
       "light": "yellow",
       "score": 50,
@@ -746,22 +666,22 @@
         },
         {
           "points": 10,
-          "reason": "modest liquidity ($1320)"
+          "reason": "modest liquidity ($1309)"
         },
         {
           "points": 10,
-          "reason": "tiny FDV ($3329)"
+          "reason": "tiny FDV ($3302)"
         },
         {
           "points": 10,
           "reason": "only 1 unique traders in the last hour"
         }
       ],
-      "reserveUsd": 1320.1501390636,
-      "priceUsd": 1.664544369e-06,
-      "fdvUsd": 3329.088738,
-      "poolCreatedAt": "2026-12-19T03:08:14Z",
-      "scannedAt": "2026-12-19T03:08:22.522Z",
+      "reserveUsd": 1309.43417262021,
+      "priceUsd": 0.000001651032874,
+      "fdvUsd": 3302.065748,
+      "poolCreatedAt": "2026-12-21T01:13:07Z",
+      "scannedAt": "2026-12-21T01:13:18.957Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
@@ -773,9 +693,269 @@
     },
     {
       "type": "t0",
-      "poolAddress": "CEo3NDgWKijdBHwshaYcjLq1D6BL3u9Moe4KkKtJMa7q",
-      "baseToken": "EDdoMjAdVBSug2i4AJbdx2N3dgZc17aNiRJGjxzyt49R",
-      "name": "CATSCLUB / SOL",
+      "poolAddress": "7S9bXSi9TbBfL5gvNTMwTsLZGS59LGoGBfCrzPLJ7nCk",
+      "baseToken": "HkBHepvnPRGKCeJPjUyPnhzfRT8PezxRWrYdJgbypump",
+      "name": "GET PAID / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 50,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "modest liquidity ($1375)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($3297)"
+        },
+        {
+          "points": 10,
+          "reason": "only 1 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 1374.95914497168,
+      "priceUsd": 0.000001648591254,
+      "fdvUsd": 3297.182508,
+      "poolCreatedAt": "2026-12-21T01:13:07Z",
+      "scannedAt": "2026-12-21T01:13:18.957Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": null,
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "G8pP939FF63YR1wKJiJFVtpfj4VXBnqF6GdVdhpXY3qR",
+      "baseToken": "5MDEKRCNiC8YfFGiY7CXVpR9nf4pYNUDr328C5ZNpump",
+      "name": "$KONG / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($654)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($1645)"
+        },
+        {
+          "points": 10,
+          "reason": "only 2 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 653.5277,
+      "priceUsd": 8.224575713e-7,
+      "fdvUsd": 1644.9151426,
+      "poolCreatedAt": "2026-12-21T01:13:03Z",
+      "scannedAt": "2026-12-21T01:13:18.957Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": null,
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "6YUCJRicL21k5zB2wuWyx9dzMsKZT8hFRjYaPkKpu3jH",
+      "baseToken": "6dRQrAMDkwLN4ERiYuCTGEEyR4RU57p5adWmKxLdpump",
+      "name": "BetOnBlak / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($884)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($2228)"
+        },
+        {
+          "points": 10,
+          "reason": "only 2 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 884.0714,
+      "priceUsd": 0.000001113801527,
+      "fdvUsd": 2227.603054,
+      "poolCreatedAt": "2026-12-21T01:12:58Z",
+      "scannedAt": "2026-12-21T01:13:18.957Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": null,
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "G9FqYY4VPwL22mRnBCm6dTNVHoZ1pmsb3787t8zWudW3",
+      "baseToken": "AgECmii9s4M6i4bc3X5p84VGhn9JWhCSFZqgZYkfajUQ",
+      "name": "PROBE / SOL",
+      "dex": "pumpswap",
+      "light": "green",
+      "score": 20,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        }
+      ],
+      "reserveUsd": 11542.0369,
+      "priceUsd": 0.00003285472794,
+      "fdvUsd": 32854.72794,
+      "poolCreatedAt": "2026-12-21T01:12:55Z",
+      "scannedAt": "2026-12-21T01:13:18.957Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": null,
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "8SszfE8mZzTkiqNm2hHmXrUZazCk6D21wXKnwTy4QDFb",
+      "baseToken": "2ZwZSKkEXx1rDxQGkeoo34wWW7vcLkrohV4CcJtmp99W",
+      "name": "FINNBAGS / SOL",
+      "dex": "bags-fm",
+      "light": "green",
+      "score": 30,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "only 5 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 78683.0734,
+      "priceUsd": 0.00007870521199,
+      "fdvUsd": 78705.21199,
+      "poolCreatedAt": "2026-12-21T01:12:53Z",
+      "scannedAt": "2026-12-21T01:13:18.957Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": null,
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "C6NQfg2VVSEDNL3tYM5aojyvRaxACsqDaiPVDLnPjTq1",
+      "baseToken": "94CzNheqnYLx4nU2vWyra9k1EiiwhUx4tdHrBHZQpump",
+      "name": "CashPepe / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 55,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 15,
+          "reason": "no reported liquidity reserve"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($4369)"
+        },
+        {
+          "points": 10,
+          "reason": "only 1 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": null,
+      "priceUsd": 0.00000436851666,
+      "fdvUsd": 4368.51666,
+      "poolCreatedAt": "2026-12-21T01:03:14Z",
+      "scannedAt": "2026-12-21T01:03:18.902Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": null,
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "9BPsyDp3dej3cTANxdh5rxNLyydmcxawjjNNrwmy8NBo",
+      "baseToken": "Aaak7XiEWFxeeSLx1VwzN4DFAMnJX7Sos4a4ajX5pump",
+      "name": "HoScreenr / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 55,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 15,
+          "reason": "no reported liquidity reserve"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($3380)"
+        },
+        {
+          "points": 10,
+          "reason": "only 1 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": null,
+      "priceUsd": 0.000001689991415,
+      "fdvUsd": 3379.98283,
+      "poolCreatedAt": "2026-12-21T01:03:13Z",
+      "scannedAt": "2026-12-21T01:03:18.902Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": null,
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "3obu1BFzVx32Rw89MSG1A1NhLRg2oUvRLRcC4i1aLPHG",
+      "baseToken": "ECpCN5GncGeUujNgBktVLSyQ427RrguW2D41Lk3Lpump",
+      "name": "MONY / SOL",
       "dex": "pump-fun",
       "light": "red",
       "score": 65,
@@ -790,98 +970,18 @@
         },
         {
           "points": 10,
-          "reason": "tiny FDV ($3385)"
-        },
-        {
-          "points": 10,
-          "reason": "only 3 unique traders in the last hour"
-        }
-      ],
-      "reserveUsd": 943.810450599191,
-      "priceUsd": 1.692514776e-06,
-      "fdvUsd": 3385.029552,
-      "poolCreatedAt": "2026-12-19T03:08:11Z",
-      "scannedAt": "2026-12-19T03:08:22.522Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "6zXVkgSRR6rwQUEZoAr37FFePnSmK3makny34Vp2jmzc",
-      "baseToken": "BmDR9jmMZcfAjXT3p2aRirHASfyYhBimnYcRNTZHxjCN",
-      "name": "Anthropad / SOL",
-      "dex": "pump-fun",
-      "light": "yellow",
-      "score": 50,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        },
-        {
-          "points": 10,
-          "reason": "modest liquidity ($2918)"
-        },
-        {
-          "points": 10,
-          "reason": "tiny FDV ($4756)"
-        },
-        {
-          "points": 10,
-          "reason": "only 3 unique traders in the last hour"
-        }
-      ],
-      "reserveUsd": 2918.43547416377,
-      "priceUsd": 4.756050728e-06,
-      "fdvUsd": 4756.050728,
-      "poolCreatedAt": "2026-12-19T03:08:10Z",
-      "scannedAt": "2026-12-19T03:08:22.522Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "J7BoVmgtotPVE4Ww1XyLN4WNnTuV9hRk4hMfaeTpEUUu",
-      "baseToken": "FgWB1ZkeDBSGwCdwMk6KsURS5ryRaEukozsJcByppump",
-      "name": "$MFRG / SOL",
-      "dex": "pump-fun",
-      "light": "red",
-      "score": 65,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        },
-        {
-          "points": 25,
-          "reason": "thin liquidity ($569)"
-        },
-        {
-          "points": 10,
-          "reason": "tiny FDV ($1760)"
+          "reason": "tiny FDV ($3313)"
         },
         {
           "points": 10,
           "reason": "only 2 unique traders in the last hour"
         }
       ],
-      "reserveUsd": 568.5273,
-      "priceUsd": 8.799496962e-07,
-      "fdvUsd": 1759.8993924,
-      "poolCreatedAt": "2026-12-19T03:08:06Z",
-      "scannedAt": "2026-12-19T03:08:22.522Z",
+      "reserveUsd": 943.858220646812,
+      "priceUsd": 0.000001656326026,
+      "fdvUsd": 3312.652052,
+      "poolCreatedAt": "2026-12-21T01:03:01Z",
+      "scannedAt": "2026-12-21T01:03:18.902Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
@@ -893,41 +993,9 @@
     },
     {
       "type": "t0",
-      "poolAddress": "HZRxER6Gngt3kSniwLnnX8VGWQ4jEZmY22Zg4qiyN76x",
-      "baseToken": "88dJCtsYuGreUqhC4K4J3yZBhvNSwr1esHLkxZbhBAGS",
-      "name": "POPCAT / SOL",
-      "dex": "meteora-damm-v2",
-      "light": "green",
-      "score": 30,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        },
-        {
-          "points": 10,
-          "reason": "modest liquidity ($8308)"
-        }
-      ],
-      "reserveUsd": 8307.7654,
-      "priceUsd": 0.0002076017732,
-      "fdvUsd": 207601.7732,
-      "poolCreatedAt": "2026-12-19T03:07:59Z",
-      "scannedAt": "2026-12-19T03:08:22.522Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "HdjHou5Q7nDix9iQa7cNrKXZhfqoT33UXY7dqWosRaQi",
-      "baseToken": "6CampLPKeWBig35XvCknvhzcaYM81JTD5Jxfqwub2N23",
-      "name": "Marvin / SOL",
+      "poolAddress": "DfuSpbNZJpPKnUHjkxkZgZQ8ew3URCx2iRBJVtubFZKp",
+      "baseToken": "DegNC9pB3A6DwCrWPzcey6F6yj5EMmoF7aeMF6HdSjac",
+      "name": "Rentr / SOL",
       "dex": "pumpswap",
       "light": "green",
       "score": 20,
@@ -937,11 +1005,11 @@
           "reason": "pool younger than 5 minutes"
         }
       ],
-      "reserveUsd": 89765.617,
-      "priceUsd": 4.83242352e-05,
-      "fdvUsd": 48324.2352,
-      "poolCreatedAt": "2026-12-19T03:07:44Z",
-      "scannedAt": "2026-12-19T03:08:22.522Z",
+      "reserveUsd": 12021.577344159,
+      "priceUsd": 0.000006203779117,
+      "fdvUsd": 6203.779117,
+      "poolCreatedAt": "2026-12-21T01:02:53Z",
+      "scannedAt": "2026-12-21T01:03:18.902Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
@@ -953,35 +1021,35 @@
     },
     {
       "type": "t0",
-      "poolAddress": "7Uhaohvxtob1aojbEY8yV6adByfzTzdLAMWxJeLnCans",
-      "baseToken": "diUQ9UVx5v6aKRJVFRVpiFdNMrG35Wy7kTDDmbspump",
-      "name": "ACHIV3 / SOL",
+      "poolAddress": "72cV1GgvLBmyrmfSyDk4AykQPaYMWmjVksvw5QVwBdG7",
+      "baseToken": "4EPb3Vz4HeAgHb8eccyit6Xa4v1xtTVnKZsEnXB7hsWY",
+      "name": "hrldr / SOL",
       "dex": "pump-fun",
-      "light": "yellow",
-      "score": 50,
+      "light": "red",
+      "score": 65,
       "signals": [
         {
           "points": 20,
           "reason": "pool younger than 5 minutes"
         },
         {
-          "points": 10,
-          "reason": "modest liquidity ($1695)"
+          "points": 25,
+          "reason": "thin liquidity ($514)"
         },
         {
           "points": 10,
-          "reason": "tiny FDV ($2235)"
+          "reason": "tiny FDV ($1635)"
         },
         {
           "points": 10,
-          "reason": "only 8 unique traders in the last hour"
+          "reason": "only 9 unique traders in the last hour"
         }
       ],
-      "reserveUsd": 1695.2701,
-      "priceUsd": 2.235421451e-06,
-      "fdvUsd": 2235.421451,
-      "poolCreatedAt": "2026-12-19T02:58:03Z",
-      "scannedAt": "2026-12-19T02:58:22.518Z",
+      "reserveUsd": 513.6157,
+      "priceUsd": 8.177294499e-7,
+      "fdvUsd": 1635.4588998,
+      "poolCreatedAt": "2026-12-21T01:02:50Z",
+      "scannedAt": "2026-12-21T01:03:18.902Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
@@ -993,10 +1061,10 @@
     },
     {
       "type": "t0",
-      "poolAddress": "5FCwvr9WNqZTDXpwoKseEZ3vnpRedCdeGQHf42QdBv3J",
-      "baseToken": "8jHoQ8K7G1ho8F91dj17E56ynypuxnKv54HQVSdzkEiA",
-      "name": "HIGHER / SOL",
-      "dex": "meteora-dbc",
+      "poolAddress": "Bycs5Rn9FTyvTTQNgpVDQubSxwd5zguJp67gmhca4TgU",
+      "baseToken": "3LrJjF8YhS2T1C6erb9CFZL67nUpyssKZVfuCdDRpump",
+      "name": "Fuel / SOL",
+      "dex": "pump-fun",
       "light": "green",
       "score": 30,
       "signals": [
@@ -1006,14 +1074,14 @@
         },
         {
           "points": 10,
-          "reason": "only 4 unique traders in the last hour"
+          "reason": "modest liquidity ($2864)"
         }
       ],
-      "reserveUsd": 23093.8558,
-      "priceUsd": 2.321189843e-05,
-      "fdvUsd": 23211.89843,
-      "poolCreatedAt": "2026-12-19T02:58:02Z",
-      "scannedAt": "2026-12-19T02:58:22.518Z",
+      "reserveUsd": 2864.2727,
+      "priceUsd": 0.000005414228184,
+      "fdvUsd": 5414.228184,
+      "poolCreatedAt": "2026-12-21T01:02:50Z",
+      "scannedAt": "2026-12-21T01:03:18.902Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
@@ -1025,77 +1093,9 @@
     },
     {
       "type": "t0",
-      "poolAddress": "2cKvDNWkNu8T6BtXvMywy42GWriqPQJJhuc4Dh5i964F",
-      "baseToken": "AztEJEyJ3jziyzKGBjZxZVaBCymbuK8VZNvTTM6scKp2",
-      "name": "Avon / SOL",
-      "dex": "meteora-damm-v2",
-      "light": "green",
-      "score": 20,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        }
-      ],
-      "reserveUsd": 34178.6543,
-      "priceUsd": 1.758871264e-05,
-      "fdvUsd": 17588.71264,
-      "poolCreatedAt": "2026-12-19T02:58:01Z",
-      "scannedAt": "2026-12-19T02:58:22.518Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "XjcACxQDDj5zRP4TS4KZNBt7aZdFJwqXpNMUb7ErhrM",
-      "baseToken": "G6guQEJLJnA2mshA7UdQqGnwnNfK1ZiEYLjRqTc1cZ8d",
-      "name": "OWL / SOL",
-      "dex": "pump-fun",
-      "light": "red",
-      "score": 65,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        },
-        {
-          "points": 25,
-          "reason": "thin liquidity ($922)"
-        },
-        {
-          "points": 10,
-          "reason": "tiny FDV ($1691)"
-        },
-        {
-          "points": 10,
-          "reason": "only 3 unique traders in the last hour"
-        }
-      ],
-      "reserveUsd": 922.3763,
-      "priceUsd": 8.453387138e-07,
-      "fdvUsd": 1690.6774276,
-      "poolCreatedAt": "2026-12-19T02:58:00Z",
-      "scannedAt": "2026-12-19T02:58:22.518Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "DHxjJ8Smc2GiZSr63ZV7y6gGjuKfGzxSgtG8WFxoDprL",
-      "baseToken": "8qQfE3wgE685CRcCkVzTkqiNGautTAEGE5Agqx1vpump",
-      "name": "MGOAT / SOL",
+      "poolAddress": "DX2sqQzBoy5KHCdQ8tcv6gXdDTX3Jb6cCURDKBKV2zPS",
+      "baseToken": "9fWEeNA24ctEemAxAr8XHGyEMrBvySfwu9zZqHTCpump",
+      "name": "shrimpnik / SOL",
       "dex": "pump-fun",
       "light": "yellow",
       "score": 50,
@@ -1106,22 +1106,22 @@
         },
         {
           "points": 10,
-          "reason": "modest liquidity ($1141)"
+          "reason": "modest liquidity ($1310)"
         },
         {
           "points": 10,
-          "reason": "tiny FDV ($2235)"
+          "reason": "tiny FDV ($1652)"
         },
         {
           "points": 10,
-          "reason": "only 3 unique traders in the last hour"
+          "reason": "only 1 unique traders in the last hour"
         }
       ],
-      "reserveUsd": 1141.2583,
-      "priceUsd": 1.11771897e-06,
-      "fdvUsd": 2235.43794,
-      "poolCreatedAt": "2026-12-19T02:57:58Z",
-      "scannedAt": "2026-12-19T02:58:22.518Z",
+      "reserveUsd": 1310.4445,
+      "priceUsd": 0.000001652049101,
+      "fdvUsd": 1652.049101,
+      "poolCreatedAt": "2026-12-21T00:52:32Z",
+      "scannedAt": "2026-12-21T00:53:18.937Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
@@ -1133,9 +1133,49 @@
     },
     {
       "type": "t0",
-      "poolAddress": "GPkD9sy5xUeTvFncMEinjvh6kg1UtR881foTKe2qoqt8",
-      "baseToken": "68ee1wfcGgvyJHFYDMYZ2fKYid1pdvp5EHmUEULdmag1",
-      "name": "CAT / SOL",
+      "poolAddress": "6gGEwaiQhkk3ingjpo3KQWhHURgXoxyeW9etE1odcpUt",
+      "baseToken": "HD2uq4Tun1Nq8j2ZUYxvMaKNajqBFGSQVGuYrrQDpump",
+      "name": "1AWKO / OPENAI",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 50,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "modest liquidity ($2492)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($3142)"
+        },
+        {
+          "points": 10,
+          "reason": "only 1 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 2491.7949,
+      "priceUsd": 0.000003142376085,
+      "fdvUsd": 3142.376085,
+      "poolCreatedAt": "2026-12-21T00:52:32Z",
+      "scannedAt": "2026-12-21T00:53:18.937Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": null,
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "5Hmxy77sZ6PscrL1awwAAuYQJpwwVjHAZbH4M3Q6EyVf",
+      "baseToken": "CWy7UDeZW71mwxYix51oDFujF7LtdawKXFW6FTB5FJqL",
+      "name": "$MNYY / SOL",
       "dex": "pump-fun",
       "light": "red",
       "score": 65,
@@ -1146,22 +1186,22 @@
         },
         {
           "points": 25,
-          "reason": "thin liquidity ($481)"
+          "reason": "thin liquidity ($263)"
         },
         {
           "points": 10,
-          "reason": "tiny FDV ($1207)"
+          "reason": "tiny FDV ($943)"
         },
         {
           "points": 10,
-          "reason": "only 6 unique traders in the last hour"
+          "reason": "only 5 unique traders in the last hour"
         }
       ],
-      "reserveUsd": 481.1005,
-      "priceUsd": 6.034348432e-07,
-      "fdvUsd": 1206.8696864,
-      "poolCreatedAt": "2026-12-19T02:57:50Z",
-      "scannedAt": "2026-12-19T02:58:22.518Z",
+      "reserveUsd": 263.3778,
+      "priceUsd": 4.714017173e-7,
+      "fdvUsd": 942.8034346,
+      "poolCreatedAt": "2026-12-21T00:52:29Z",
+      "scannedAt": "2026-12-21T00:53:18.937Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
@@ -1173,10 +1213,416 @@
     },
     {
       "type": "t0",
-      "poolAddress": "Fticmsm4KZbfDgKQMhpcKcSpjjiCPnkB5FvgYC93wQwo",
-      "baseToken": "3AP5GELMijh2TtC5B3CK7nsh4hPCmGZ7dPp4ZCTYd5tU",
-      "name": "Bro / SOL",
+      "poolAddress": "HpZfbsZKmi9y4VDWAx8jMeoPogUCQd2amyB9qyTR4FG6",
+      "baseToken": "9g8ATt2DcunzdRfJiX95XBqadL4HEY7JGuGjzuompump",
+      "name": "Cheese / SOL",
       "dex": "meteora-dbc",
+      "light": "green",
+      "score": 20,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        }
+      ],
+      "reserveUsd": 15295.024,
+      "priceUsd": 0.00001597962419,
+      "fdvUsd": 15979.62419,
+      "poolCreatedAt": "2026-12-21T00:52:27Z",
+      "scannedAt": "2026-12-21T00:53:18.937Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": null,
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "4rRtVfeWw58y5pDh69ZSMLP92Hz4R8J4vRHoymnNg1mk",
+      "baseToken": "AtD3JZmtuC9JF53fkiW5BPcUrpwkrEpTiKkpT3LN9mAT",
+      "name": "BLZTTK / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($574)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($687)"
+        },
+        {
+          "points": 10,
+          "reason": "only 9 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 574.038,
+      "priceUsd": 3.43680117e-7,
+      "fdvUsd": 687.360234,
+      "poolCreatedAt": "2026-12-21T00:52:23Z",
+      "scannedAt": "2026-12-21T00:53:18.937Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": null,
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "8FQWBbDVoZASauYNutsj4TdAET7kA2aHmiafcNGtqQiq",
+      "baseToken": "24zp1WQdXYG5i5EGui91WRdaJJp8pZUCE3JmWqpShrib",
+      "name": "XMASCOIN / SOL",
+      "dex": "pumpswap",
+      "light": "green",
+      "score": 20,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        }
+      ],
+      "reserveUsd": 12572.925,
+      "priceUsd": 0.00006263219416,
+      "fdvUsd": 62632.19416,
+      "poolCreatedAt": "2026-12-21T00:52:16Z",
+      "scannedAt": "2026-12-21T00:53:18.937Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": null,
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "xyoV43aux5f8JbgmeSeeJCdQWbWNkTf92AujU7Jyftt",
+      "baseToken": "FEDKcfQV7n4RMx43cXHguyuwcUYinbzYEEpYpmLspump",
+      "name": "PumpFunded / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 55,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 15,
+          "reason": "no reported liquidity reserve"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($2274)"
+        },
+        {
+          "points": 10,
+          "reason": "only 1 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": null,
+      "priceUsd": 0.000002274431233,
+      "fdvUsd": 2274.431233,
+      "poolCreatedAt": "2026-12-21T00:43:12Z",
+      "scannedAt": "2026-12-21T00:43:18.897Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "xyoV43aux5f8JbgmeSeeJCdQWbWNkTf92AujU7Jyftt",
+          "horizon": "1h",
+          "at": "2026-12-21T01:43:25.291Z",
+          "hoursAfterT0": 1.0017761111111112,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1447.4272,
+          "priceUsd": 0.0000018328848298634416,
+          "fdvUsd": 1832.88483,
+          "reserveChangePct": null,
+          "priceChangePct": -19.41348662162688,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "BMmTK6DsVUBJjJnpzKxTbBj8XhQKFM4V9e54CBdFtUFG",
+      "baseToken": "9JAVDGDBa8q3C1cH5VGdDfkrsvh8L1XtPjgrY5vhpump",
+      "name": "Periodt / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($577)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($3317)"
+        },
+        {
+          "points": 10,
+          "reason": "only 1 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 576.756200909304,
+      "priceUsd": 0.000001658586263,
+      "fdvUsd": 3317.172526,
+      "poolCreatedAt": "2026-12-21T00:43:09Z",
+      "scannedAt": "2026-12-21T00:43:18.897Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "BMmTK6DsVUBJjJnpzKxTbBj8XhQKFM4V9e54CBdFtUFG",
+          "horizon": "1h",
+          "at": "2026-12-21T01:43:25.291Z",
+          "hoursAfterT0": 1.0017761111111112,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1480.8915,
+          "priceUsd": 0.000001948208175619622,
+          "fdvUsd": 3896.416352,
+          "reserveChangePct": 156.7621288969675,
+          "priceChangePct": 17.46197463951997,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "DeV7pC19syV2QpuCBEmZejKMVyXVRMrz3j1DjrhMnUwq",
+      "baseToken": "3XgW1ETAktuQLRPircTemnLb51Fy8AZ3XfmQRow5pump",
+      "name": "Dog Think / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 50,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "modest liquidity ($1839)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($3333)"
+        },
+        {
+          "points": 10,
+          "reason": "only 1 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 1839.45221233613,
+      "priceUsd": 0.000001666664183,
+      "fdvUsd": 3333.328366,
+      "poolCreatedAt": "2026-12-21T00:43:08Z",
+      "scannedAt": "2026-12-21T00:43:18.897Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "DeV7pC19syV2QpuCBEmZejKMVyXVRMrz3j1DjrhMnUwq",
+          "horizon": "1h",
+          "at": "2026-12-21T01:43:25.291Z",
+          "hoursAfterT0": 1.0017761111111112,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 232.2064,
+          "priceUsd": 2.951722191511608e-7,
+          "fdvUsd": 590.3444384,
+          "reserveChangePct": -87.37632875468428,
+          "priceChangePct": -82.28964045895258,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "GgAbFkLXepQbQtjPRJUtdNtSfqS4pm67obRrWeuHgrDs",
+      "baseToken": "HBuZbyQcAFeeayFFwSahD9ssupzN3TXP8xi68AMapump",
+      "name": "ULTRA / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($826)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($1171)"
+        },
+        {
+          "points": 10,
+          "reason": "only 3 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 825.9654,
+      "priceUsd": 5.857102587e-7,
+      "fdvUsd": 1171.4205174,
+      "poolCreatedAt": "2026-12-21T00:42:50Z",
+      "scannedAt": "2026-12-21T00:43:18.897Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "GgAbFkLXepQbQtjPRJUtdNtSfqS4pm67obRrWeuHgrDs",
+          "horizon": "1h",
+          "at": "2026-12-21T01:43:25.291Z",
+          "hoursAfterT0": 1.0017761111111112,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1315.677,
+          "priceUsd": 0.0000013832339505922281,
+          "fdvUsd": 3319.734582,
+          "reserveChangePct": 59.28960220367583,
+          "priceChangePct": 136.16351771989684,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "5YxbJqBKP5p9YM5gqq2BQPidwk2ZHxa2ySrcjnfcuPaj",
+      "baseToken": "HyLzw9ke4wo3RwUFXPJcKDTmeXswu9j65m2uhdngpump",
+      "name": "FR / SOL",
+      "dex": "pump-fun",
+      "light": "green",
+      "score": 30,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "modest liquidity ($2939)"
+        }
+      ],
+      "reserveUsd": 2938.6312,
+      "priceUsd": 0.000005718617654,
+      "fdvUsd": 5718.617654,
+      "poolCreatedAt": "2026-12-21T00:42:33Z",
+      "scannedAt": "2026-12-21T00:43:18.897Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "5YxbJqBKP5p9YM5gqq2BQPidwk2ZHxa2ySrcjnfcuPaj",
+          "horizon": "1h",
+          "at": "2026-12-21T01:43:25.291Z",
+          "hoursAfterT0": 1.0017761111111112,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1308.3121,
+          "priceUsd": 0.0000016505511682585858,
+          "fdvUsd": 1650.551168,
+          "reserveChangePct": -55.478860361926316,
+          "priceChangePct": -71.1372351130334,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "HdusiZbKKNsEXtUsH52Ei8TzLEL91ek4yLzeFK7HoS86",
+      "baseToken": "9aqnwUKaKR2ovgKgUePZUc7ZpzdfFtGrKjMginakpump",
+      "name": "TENEO / SOL",
+      "dex": "pumpswap",
+      "light": "green",
+      "score": 20,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        }
+      ],
+      "reserveUsd": 29039.4766,
+      "priceUsd": 0.00002702967586,
+      "fdvUsd": 27009.676025572,
+      "poolCreatedAt": "2026-12-21T00:42:28Z",
+      "scannedAt": "2026-12-21T00:43:18.897Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "HdusiZbKKNsEXtUsH52Ei8TzLEL91ek4yLzeFK7HoS86",
+          "horizon": "1h",
+          "at": "2026-12-21T01:43:25.291Z",
+          "hoursAfterT0": 1.0017761111111112,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +16.0% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 0.0059,
+          "priceUsd": 0.00003135808407043027,
+          "fdvUsd": 30088.1844333494,
+          "reserveChangePct": -99.9999796828294,
+          "priceChangePct": 16.013540942367303,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "DLBTnBjo92tTxYjhPCTVSjc8DxvQtZgmWP6qR9mzPxWc",
+      "baseToken": "HbgMTrt2yvfNYBkZoYN5a5g7xegPLTjTnrGFSMmppump",
+      "name": "SOOTS / SOL",
+      "dex": "pump-fun",
       "light": "yellow",
       "score": 45,
       "signals": [
@@ -1194,140 +1640,235 @@
         }
       ],
       "reserveUsd": null,
-      "priceUsd": 3.975930833e-05,
-      "fdvUsd": 39759.30833,
-      "poolCreatedAt": "2026-12-19T02:48:10Z",
-      "scannedAt": "2026-12-19T02:48:22.483Z",
+      "priceUsd": 0.000001544526054,
+      "fdvUsd": null,
+      "poolCreatedAt": "2026-12-21T00:33:09Z",
+      "scannedAt": "2026-12-21T00:33:18.856Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "DLBTnBjo92tTxYjhPCTVSjc8DxvQtZgmWP6qR9mzPxWc",
+          "horizon": "1h",
+          "at": "2026-12-21T01:33:25.495Z",
+          "hoursAfterT0": 1.0018441666666666,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 784.213,
+          "priceUsd": 9.924436032537307e-7,
+          "fdvUsd": 1984.8872066,
+          "reserveChangePct": null,
+          "priceChangePct": -35.744456968951155,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
         "6h": null,
         "24h": null
       }
     },
     {
       "type": "t0",
-      "poolAddress": "9xa8hREKVnF5SHNx5nUknRNBRzPJJBPfDk7qwidBG1HL",
-      "baseToken": "3xeknP8bzY9tVjQ6XTgPc4jSg3hpjyRoRwxnrmH3kXhw",
-      "name": "BRAVEFRO / SOL",
-      "dex": "pumpswap",
-      "light": "yellow",
-      "score": 55,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        },
-        {
-          "points": 25,
-          "reason": "thin liquidity ($32)"
-        },
-        {
-          "points": 10,
-          "reason": "tiny FDV ($58)"
-        }
-      ],
-      "reserveUsd": 31.6097655082266,
-      "priceUsd": 2.922958971e-08,
-      "fdvUsd": 58.45917942,
-      "poolCreatedAt": "2026-12-19T02:48:09Z",
-      "scannedAt": "2026-12-19T02:48:22.483Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "7BWDYxj9SVNEFMcykJJLGGpA3pKLdZkysYbqrfcPTpM4",
-      "baseToken": "8ULvgPNj9KJ9HuqcRNcpywVRR226PrA26D2Q38TnPWFL",
-      "name": "Bro / SOL",
-      "dex": "meteora-damm-v2",
-      "light": "red",
-      "score": 65,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        },
-        {
-          "points": 25,
-          "reason": "thin liquidity ($1)"
-        },
-        {
-          "points": 10,
-          "reason": "tiny FDV ($4)"
-        },
-        {
-          "points": 10,
-          "reason": "only 7 unique traders in the last hour"
-        }
-      ],
-      "reserveUsd": 1.14689149756166,
-      "priceUsd": 3.610981293e-09,
-      "fdvUsd": 3.610981293,
-      "poolCreatedAt": "2026-12-19T02:48:05Z",
-      "scannedAt": "2026-12-19T02:48:22.483Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": null,
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "4abUTCYRvwhcdaWo8MmkdviK2822rwcNjg5rC52g6EWo",
-      "baseToken": "37isCxRwH2w7C2LSDZr9aQ4qzdVM7iJG475RdMetpump",
-      "name": "rowin / SOL",
+      "poolAddress": "AetGKkWQruAzCHoe1jpJj51EMfMG62EvHdgw6BaRFN5k",
+      "baseToken": "7B88WLSqEQ9T3dH7v3VnCkJr8DH7y9VT6fuxH54apump",
+      "name": "Freedom / DJT",
       "dex": "pump-fun",
-      "light": "red",
-      "score": 65,
+      "light": "yellow",
+      "score": 45,
       "signals": [
         {
           "points": 20,
           "reason": "pool younger than 5 minutes"
         },
         {
-          "points": 25,
-          "reason": "thin liquidity ($272)"
-        },
-        {
-          "points": 10,
-          "reason": "tiny FDV ($488)"
+          "points": 15,
+          "reason": "no reported liquidity reserve"
         },
         {
           "points": 10,
           "reason": "only 5 unique traders in the last hour"
         }
       ],
-      "reserveUsd": 272.355,
-      "priceUsd": 2.438874224e-07,
-      "fdvUsd": 487.7748448,
-      "poolCreatedAt": "2026-12-19T02:47:52Z",
-      "scannedAt": "2026-12-19T02:48:22.483Z",
+      "reserveUsd": null,
+      "priceUsd": 0.000005890540577,
+      "fdvUsd": null,
+      "poolCreatedAt": "2026-12-21T00:33:06Z",
+      "scannedAt": "2026-12-21T00:33:18.856Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "AetGKkWQruAzCHoe1jpJj51EMfMG62EvHdgw6BaRFN5k",
+          "horizon": "1h",
+          "at": "2026-12-21T01:33:25.495Z",
+          "hoursAfterT0": 1.0018441666666666,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 2357.4197,
+          "priceUsd": 0.0000029808895119578074,
+          "fdvUsd": 2980.889512,
+          "reserveChangePct": null,
+          "priceChangePct": -49.39531486130687,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
         "6h": null,
         "24h": null
       }
     },
     {
       "type": "t0",
-      "poolAddress": "AcQmyzsp9E2dyadHXkAMZxYH47JpbWYmwRNZLf4hU1UU",
-      "baseToken": "CPf5STUvyEqPnJDXwjrDLkD8p3YSxofFJrtWVDrTLPaK",
-      "name": "Holdmas / SOL",
+      "poolAddress": "GCdjUxoSaJVCB6vxDn7EoNcKrh4WqR35iP7R1rrmrUtQ",
+      "baseToken": "AS8PNhLQLq4qCtQrQZJecfzAMsP4unYfvYLZDvmz9unw",
+      "name": "DAUGHTER / SOL",
+      "dex": "pumpswap",
+      "light": "green",
+      "score": 30,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "violent 1h move (113%)"
+        }
+      ],
+      "reserveUsd": 12543.7681,
+      "priceUsd": 0.00006716944316,
+      "fdvUsd": null,
+      "poolCreatedAt": "2026-12-21T00:32:56Z",
+      "scannedAt": "2026-12-21T00:33:18.856Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "GCdjUxoSaJVCB6vxDn7EoNcKrh4WqR35iP7R1rrmrUtQ",
+          "horizon": "1h",
+          "at": "2026-12-21T01:33:25.495Z",
+          "hoursAfterT0": 1.0018441666666666,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 29992.5596,
+          "priceUsd": 0.00023662820779310915,
+          "fdvUsd": 235869.4981,
+          "reserveChangePct": 139.1032691364886,
+          "priceChangePct": 252.28549867452728,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "HMJyR6jhkwtFp6T7MnyQZjEqsgZvMeuNyarD7LpX6VUX",
+      "baseToken": "4fvPqk8XjnqxH52TFSrsFmu6Gr7gqq4SEfRoVva2VqzF",
+      "name": "Christmas / SOL",
+      "dex": "pumpswap",
+      "light": "green",
+      "score": 20,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        }
+      ],
+      "reserveUsd": 24554.8803,
+      "priceUsd": 0.0000127533324,
+      "fdvUsd": null,
+      "poolCreatedAt": "2026-12-21T00:32:48Z",
+      "scannedAt": "2026-12-21T00:33:18.856Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "HMJyR6jhkwtFp6T7MnyQZjEqsgZvMeuNyarD7LpX6VUX",
+          "horizon": "1h",
+          "at": "2026-12-21T01:33:25.495Z",
+          "hoursAfterT0": 1.0018441666666666,
+          "status": "dead",
+          "reason": "price down 100.0% from T0",
+          "reserveUsd": 0.001239950543,
+          "priceUsd": 5.579249875181198e-9,
+          "fdvUsd": 5.5792498806,
+          "reserveChangePct": -99.9999949502888,
+          "priceChangePct": -99.95625261147289,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "68rd4NyTAMiULcPVCfcNY8q76RTKcgBAVfabx97AxsSe",
+      "baseToken": "C96i1jjZafDHrh9SrqfrfVZSmi7Rjgf86ZmqUm7ppump",
+      "name": "SUI / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 50,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "modest liquidity ($1618)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($4106)"
+        },
+        {
+          "points": 10,
+          "reason": "only 2 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 1618.02891788964,
+      "priceUsd": 0.000002053249532,
+      "fdvUsd": 4106.499064,
+      "poolCreatedAt": "2026-12-21T00:18:05Z",
+      "scannedAt": "2026-12-21T00:18:20.255Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "68rd4NyTAMiULcPVCfcNY8q76RTKcgBAVfabx97AxsSe",
+          "horizon": "1h",
+          "at": "2026-12-21T01:23:25.496Z",
+          "hoursAfterT0": 1.0847891666666667,
+          "status": "dead",
+          "reason": "price down 96.2% from T0",
+          "reserveUsd": 66.5617,
+          "priceUsd": 7.876841567014914e-8,
+          "fdvUsd": 157.53683134,
+          "reserveChangePct": -95.8862478127514,
+          "priceChangePct": -96.16371929263642,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "3tXM7SdpZWYSQaiXiaPbSfMdKXwrukNFsdThZYeCJT8Q",
+      "baseToken": "9izW5T182LFViGyaaMMfcfLNAJvc3rjr5dZ7kHn6pbcZ",
+      "name": "Monchy / SOL",
       "dex": "meteora-dbc",
       "light": "green",
       "score": 30,
@@ -1338,29 +1879,99 @@
         },
         {
           "points": 10,
-          "reason": "only 7 unique traders in the last hour"
+          "reason": "only 2 unique traders in the last hour"
         }
       ],
-      "reserveUsd": 23314.8427,
-      "priceUsd": 2.343795033e-05,
-      "fdvUsd": 23437.95033,
-      "poolCreatedAt": "2026-12-19T02:47:35Z",
-      "scannedAt": "2026-12-19T02:48:22.483Z",
+      "reserveUsd": 17012.7546930498,
+      "priceUsd": 0.00001710193987,
+      "fdvUsd": 17101.93987,
+      "poolCreatedAt": "2026-12-21T00:18:04Z",
+      "scannedAt": "2026-12-21T00:18:20.255Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "3tXM7SdpZWYSQaiXiaPbSfMdKXwrukNFsdThZYeCJT8Q",
+          "horizon": "1h",
+          "at": "2026-12-21T01:23:25.496Z",
+          "hoursAfterT0": 1.0847891666666667,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +3.1% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 0.000017637112801788906,
+          "fdvUsd": 17637.1128,
+          "reserveChangePct": -100,
+          "priceChangePct": 3.129311270282843,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
         "6h": null,
         "24h": null
       }
     },
     {
       "type": "t0",
-      "poolAddress": "DpR2BrR6KwpjFHcJLm8jSr4QKsZ9QsW3aR93VHujRVXP",
-      "baseToken": "9a6yM6pPapy33TZH8khELEDneG2mVXKge6x9137dTBea",
-      "name": "qubies / SOL",
-      "dex": "meteora-damm-v2",
+      "poolAddress": "Ca2hfKCNPjUqmw6QC3WytUKwVUJxxHVZo8x7ySXZAzPZ",
+      "baseToken": "BwhTgPTHAb3qPHMdnAMyi9QBY9S9yHUhhWNTjx9Epump",
+      "name": "TRENCH / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 50,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "modest liquidity ($1298)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($3544)"
+        },
+        {
+          "points": 10,
+          "reason": "only 2 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 1297.5997,
+      "priceUsd": 0.000001771806765,
+      "fdvUsd": 3543.61353,
+      "poolCreatedAt": "2026-12-21T00:18:03Z",
+      "scannedAt": "2026-12-21T00:18:20.255Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "Ca2hfKCNPjUqmw6QC3WytUKwVUJxxHVZo8x7ySXZAzPZ",
+          "horizon": "1h",
+          "at": "2026-12-21T01:23:25.496Z",
+          "hoursAfterT0": 1.0847891666666667,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 3504.1436,
+          "priceUsd": 0.000004489886973506374,
+          "fdvUsd": 8979.773948,
+          "reserveChangePct": 170.04812038720414,
+          "priceChangePct": 153.40725987725722,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "8LG2Jupt16s5iD9CYRpZLRiBAJUm2oMFBdgKpQLTPXBX",
+      "baseToken": "8R1ovPLcJtFKYKMnu1gLjvMrvPMoJwtLTGWf7PKSBAGS",
+      "name": "CLAV / SOL",
+      "dex": "bags-fm",
       "light": "green",
       "score": 30,
       "signals": [
@@ -1370,31 +1981,517 @@
         },
         {
           "points": 10,
-          "reason": "modest liquidity ($2085)"
+          "reason": "modest liquidity ($4432)"
         }
       ],
-      "reserveUsd": 2084.8786,
-      "priceUsd": 3.751723738e-05,
-      "fdvUsd": 37517.23738,
-      "poolCreatedAt": "2026-12-19T02:47:29Z",
-      "scannedAt": "2026-12-19T02:48:22.483Z",
+      "reserveUsd": 4432.1048,
+      "priceUsd": 0.000006943136696,
+      "fdvUsd": 6943.136696,
+      "poolCreatedAt": "2026-12-21T00:17:57Z",
+      "scannedAt": "2026-12-21T00:18:20.255Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
-        "1h": null,
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "8LG2Jupt16s5iD9CYRpZLRiBAJUm2oMFBdgKpQLTPXBX",
+          "horizon": "1h",
+          "at": "2026-12-21T01:23:25.496Z",
+          "hoursAfterT0": 1.0847891666666667,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 3371.4754,
+          "priceUsd": 0.00000343744019335276,
+          "fdvUsd": 3433.033342,
+          "reserveChangePct": -23.930602904516164,
+          "priceChangePct": -50.49153799127851,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
         "6h": null,
         "24h": null
       }
     },
     {
       "type": "t0",
-      "poolAddress": "Hxa3YcrupbmwdpbbZ58gYJ9tdhgBsCDQh754gvmB5xhZ",
-      "baseToken": "E9GuZ77KCv3TY9MPTDofDxUZ8e4q8XY6pkNe98THpump",
-      "name": "Oatmeal / SOL",
+      "poolAddress": "4VwGmv8mdYhaEg9f5aYAgPHn4Di3dcj8YRNMvquUvBAH",
+      "baseToken": "7nMHWBqqf6GkH3ygCGQszrqDuDy61NUuw3GoWWgPpump",
+      "name": "beer / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($665)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($1673)"
+        },
+        {
+          "points": 10,
+          "reason": "only 3 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 665.223,
+      "priceUsd": 8.3672517e-7,
+      "fdvUsd": 1673.45034,
+      "poolCreatedAt": "2026-12-21T00:17:51Z",
+      "scannedAt": "2026-12-21T00:18:20.255Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "4VwGmv8mdYhaEg9f5aYAgPHn4Di3dcj8YRNMvquUvBAH",
+          "horizon": "1h",
+          "at": "2026-12-21T01:23:25.496Z",
+          "hoursAfterT0": 1.0847891666666667,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 660.2364,
+          "priceUsd": 8.36725170005499e-7,
+          "fdvUsd": 1673.45034,
+          "reserveChangePct": -0.7496132875742351,
+          "priceChangePct": 6.57210272841837e-10,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "B7SLugiWS5CCewEFthggTPtYYWLRABRUNUdWLHBwBzbP",
+      "baseToken": "4xfDXu9vkHHNLB4MkZT1gMkNgMpHZFFdrQAihaUFpump",
+      "name": "wind / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($723)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($2788)"
+        },
+        {
+          "points": 10,
+          "reason": "only 3 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 723.3396,
+      "priceUsd": 0.000001393765762,
+      "fdvUsd": 2787.531524,
+      "poolCreatedAt": "2026-12-21T00:17:51Z",
+      "scannedAt": "2026-12-21T00:18:20.255Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "B7SLugiWS5CCewEFthggTPtYYWLRABRUNUdWLHBwBzbP",
+          "horizon": "1h",
+          "at": "2026-12-21T01:23:25.496Z",
+          "hoursAfterT0": 1.0847891666666667,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 741.4364,
+          "priceUsd": 9.43105031544192e-7,
+          "fdvUsd": 2259.23469,
+          "reserveChangePct": 2.5018400762242288,
+          "priceChangePct": -32.334036517666156,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "2ycugDdoVvyK8hBk3JiyB6ciXsjryPF5EW5RUs5RBrom",
+      "baseToken": "Avjjg1LxuTDAkUsCbBS5eiLqxesejB1UKN35x625pump",
+      "name": "ROGUE / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 55,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 15,
+          "reason": "no reported liquidity reserve"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($2855)"
+        },
+        {
+          "points": 10,
+          "reason": "only 1 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": null,
+      "priceUsd": 0.000002855300187,
+      "fdvUsd": 2855.300187,
+      "poolCreatedAt": "2026-12-21T00:08:17Z",
+      "scannedAt": "2026-12-21T00:08:20.240Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "2ycugDdoVvyK8hBk3JiyB6ciXsjryPF5EW5RUs5RBrom",
+          "horizon": "1h",
+          "at": "2026-12-21T01:13:25.861Z",
+          "hoursAfterT0": 1.0848947222222223,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1312.1644,
+          "priceUsd": 0.0000016524272356877218,
+          "fdvUsd": 1652.427236,
+          "reserveChangePct": null,
+          "priceChangePct": -42.12772291995364,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "2miDLHtwaaBY3zPGgiyHy6Sr8mhQpF1prJ3EaM6BBxUV",
+      "baseToken": "A8ztPnkpbU2UaDC6KQ9BLHM13h7XiAENaDdvhGfBpump",
+      "name": "PUMP / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($658)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($2867)"
+        },
+        {
+          "points": 10,
+          "reason": "only 4 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 658.3011,
+      "priceUsd": 0.00000143337997,
+      "fdvUsd": 2866.75994,
+      "poolCreatedAt": "2026-12-21T00:08:09Z",
+      "scannedAt": "2026-12-21T00:08:20.240Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "2miDLHtwaaBY3zPGgiyHy6Sr8mhQpF1prJ3EaM6BBxUV",
+          "horizon": "1h",
+          "at": "2026-12-21T01:13:25.861Z",
+          "hoursAfterT0": 1.0848947222222223,
+          "status": "dead",
+          "reason": "price down 99.3% from T0",
+          "reserveUsd": 5.0997,
+          "priceUsd": 9.410382399239483e-9,
+          "fdvUsd": 18.820764798,
+          "reserveChangePct": -99.22532409561522,
+          "priceChangePct": -99.3434830543056,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "8d5YtoCSBMXdSC568Ea4jama3Y13jdTznVDsigp63Ajm",
+      "baseToken": "9oVU5udhQgoHwaCuh2xXXVqL6qeEy2ENF4tcT7Zipump",
+      "name": "Memeunity / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($615)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($731)"
+        },
+        {
+          "points": 10,
+          "reason": "only 4 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 614.961,
+      "priceUsd": 3.657452555e-7,
+      "fdvUsd": 731.490511,
+      "poolCreatedAt": "2026-12-21T00:08:07Z",
+      "scannedAt": "2026-12-21T00:08:20.240Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "8d5YtoCSBMXdSC568Ea4jama3Y13jdTznVDsigp63Ajm",
+          "horizon": "1h",
+          "at": "2026-12-21T01:13:25.861Z",
+          "hoursAfterT0": 1.0848947222222223,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 212.8693,
+          "priceUsd": 2.728981335230989e-7,
+          "fdvUsd": 714.8015244,
+          "reserveChangePct": -65.3849105878259,
+          "priceChangePct": -25.38573517514874,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "42A2EVyxRBDUGnBhXp9viErJi6aMFDoYMZfXSVLrHEtF",
+      "baseToken": "9LKHTEHfcF5Wiqaoni3vKyjF7ikaumW8jnJgsi7npump",
+      "name": "PEPEMAS / SOL",
       "dex": "pump-fun",
       "light": "yellow",
       "score": 40,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "modest liquidity ($2529)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($3721)"
+        }
+      ],
+      "reserveUsd": 2528.7315,
+      "priceUsd": 0.000003721034248,
+      "fdvUsd": 3721.034248,
+      "poolCreatedAt": "2026-12-21T00:08:04Z",
+      "scannedAt": "2026-12-21T00:08:20.240Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "42A2EVyxRBDUGnBhXp9viErJi6aMFDoYMZfXSVLrHEtF",
+          "horizon": "1h",
+          "at": "2026-12-21T01:13:25.861Z",
+          "hoursAfterT0": 1.0848947222222223,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1319.8252,
+          "priceUsd": 0.000001663645044703409,
+          "fdvUsd": 1663.645045,
+          "reserveChangePct": -47.80682725706545,
+          "priceChangePct": -55.290789231580085,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "84hYMAB8nuPX2uqrg7izp7hB4f1C1Ljka8hC5GWiP6jt",
+      "baseToken": "3GNPgV69WTwTWxw49NFcavmVN9YQuwpuC9HjFgTmgmwV",
+      "name": "MARIEANNE / SOL",
+      "dex": "pumpswap",
+      "light": "green",
+      "score": 20,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        }
+      ],
+      "reserveUsd": 12905.1307,
+      "priceUsd": 0.000007096615399,
+      "fdvUsd": 7096.615399,
+      "poolCreatedAt": "2026-12-21T00:07:26Z",
+      "scannedAt": "2026-12-21T00:08:20.240Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "84hYMAB8nuPX2uqrg7izp7hB4f1C1Ljka8hC5GWiP6jt",
+          "horizon": "1h",
+          "at": "2026-12-21T01:13:25.861Z",
+          "hoursAfterT0": 1.0848947222222223,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 17228.2756,
+          "priceUsd": 0.00011304688085648105,
+          "fdvUsd": 171.8278066,
+          "reserveChangePct": 33.49942747964576,
+          "priceChangePct": 1492.9689647886335,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "9tLrdMGnAaUdH7Mpf2virpsR924BxY5MaFsrrDRzZjBp",
+      "baseToken": "AgZr75Jcc1TDNiTUZVoZfEQRWzucGWNiePk4njjMpump",
+      "name": "PUMP / SOL",
+      "dex": "pump-fun",
+      "light": "green",
+      "score": 30,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "violent 1h move (690%)"
+        }
+      ],
+      "reserveUsd": 10279.0524,
+      "priceUsd": 0.00001316056196,
+      "fdvUsd": 26321.12392,
+      "poolCreatedAt": "2026-12-21T00:07:06Z",
+      "scannedAt": "2026-12-21T00:08:20.240Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "9tLrdMGnAaUdH7Mpf2virpsR924BxY5MaFsrrDRzZjBp",
+          "horizon": "1h",
+          "at": "2026-12-21T01:13:25.861Z",
+          "hoursAfterT0": 1.0848947222222223,
+          "status": "dead",
+          "reason": "price down 99.9% from T0",
+          "reserveUsd": 13.6925,
+          "priceUsd": 1.6344193941008684e-8,
+          "fdvUsd": 32.68838788,
+          "reserveChangePct": -99.86679219574755,
+          "priceChangePct": -99.87580930061584,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "37JyfuLgLGj2goFrnR1gcsxgKWNGDv4ipyvuwgypkc9f",
+      "baseToken": "7faZ2zZQkbnL5fvHH6qxED84PjmVHZzxnDP1nR31pump",
+      "name": "Instar2 / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 55,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 15,
+          "reason": "no reported liquidity reserve"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($1732)"
+        },
+        {
+          "points": 10,
+          "reason": "only 1 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": null,
+      "priceUsd": 0.000001731743785,
+      "fdvUsd": 1731.743785,
+      "poolCreatedAt": "2026-12-20T23:58:13Z",
+      "scannedAt": "2026-12-20T23:58:20.191Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "37JyfuLgLGj2goFrnR1gcsxgKWNGDv4ipyvuwgypkc9f",
+          "horizon": "1h",
+          "at": "2026-12-21T01:03:26.106Z",
+          "hoursAfterT0": 1.0849763888888888,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1305.064,
+          "priceUsd": 0.000001646922844656137,
+          "fdvUsd": 1646.922845,
+          "reserveChangePct": null,
+          "priceChangePct": -4.898007492711338,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "F3urNsMg4xmLNq6LdhL2Ypd6kwTppmDx4txSeDFXSQxE",
+      "baseToken": "CP3YriAsVSyVumvH7YbooMgedCr5WHcrmRQUfoS8pump",
+      "name": "P / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 50,
       "signals": [
         {
           "points": 20,
@@ -1406,31 +2503,35 @@
         },
         {
           "points": 10,
-          "reason": "only 3 unique traders in the last hour"
+          "reason": "tiny FDV ($3384)"
+        },
+        {
+          "points": 10,
+          "reason": "only 2 unique traders in the last hour"
         }
       ],
-      "reserveUsd": 1342.46684285265,
-      "priceUsd": 1.692781524e-06,
-      "fdvUsd": null,
-      "poolCreatedAt": "2026-12-19T02:38:12Z",
-      "scannedAt": "2026-12-19T02:38:23.707Z",
+      "reserveUsd": 1341.74803157135,
+      "priceUsd": 0.000001691915499,
+      "fdvUsd": 3383.830998,
+      "poolCreatedAt": "2026-12-20T23:58:12Z",
+      "scannedAt": "2026-12-20T23:58:20.191Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
         "1h": {
           "type": "outcome",
-          "poolAddress": "Hxa3YcrupbmwdpbbZ58gYJ9tdhgBsCDQh754gvmB5xhZ",
+          "poolAddress": "F3urNsMg4xmLNq6LdhL2Ypd6kwTppmDx4txSeDFXSQxE",
           "horizon": "1h",
-          "at": "2026-12-19T03:38:29.434Z",
-          "hoursAfterT0": 1.0015908333333334,
+          "at": "2026-12-21T01:03:26.106Z",
+          "hoursAfterT0": 1.0849763888888888,
           "status": "survived",
           "reason": "pool still trading with liquidity at revisit",
-          "reserveUsd": 1356.9467,
-          "priceUsd": 1.6916323598262902e-06,
-          "fdvUsd": 1709.88872,
-          "reserveChangePct": 1.0786007285350376,
-          "priceChangePct": -0.06788614817784677,
+          "reserveUsd": 483.7188,
+          "priceUsd": 6.233353181500594e-7,
+          "fdvUsd": 1246.6706364,
+          "reserveChangePct": -63.948611168558486,
+          "priceChangePct": -63.15801122937409,
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
@@ -1440,9 +2541,256 @@
     },
     {
       "type": "t0",
-      "poolAddress": "8R9G5wU9NGMFWRrSD21FzDst8kFE33WYj9JNiQLCKhrc",
-      "baseToken": "AJrptfRSNcsrJtfUC7rD9WecRzhyP95q632z4FCspump",
-      "name": "SCRVAN / SOL",
+      "poolAddress": "6nDXfw4AEhLGShC76KcJDD2LdQgKY84buD2GtMTxeazg",
+      "baseToken": "AcLky2HhzqdJPh2ZVJThrkfwNKzNBoq7EERtwWXkpNfo",
+      "name": "BASEDTUR / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($312)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($1655)"
+        },
+        {
+          "points": 10,
+          "reason": "only 4 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 311.62905070383,
+      "priceUsd": 8.275945023e-7,
+      "fdvUsd": 1655.1890046,
+      "poolCreatedAt": "2026-12-20T23:58:05Z",
+      "scannedAt": "2026-12-20T23:58:20.191Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "6nDXfw4AEhLGShC76KcJDD2LdQgKY84buD2GtMTxeazg",
+          "horizon": "1h",
+          "at": "2026-12-21T01:03:26.106Z",
+          "hoursAfterT0": 1.0849763888888888,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 349.7717,
+          "priceUsd": 4.724598594290791e-7,
+          "fdvUsd": 944.9197188,
+          "reserveChangePct": 12.239760449169587,
+          "priceChangePct": -42.911672550258906,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "8Beq4uvjeJKim43RhFfcwLFUCBzkhYLcKgcWzYZ74ZqZ",
+      "baseToken": "Ct98C7J4qDdrycamTkbkTTa2q6iCaJZfzjEk2fzLpump",
+      "name": "EVIL / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($785)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($3115)"
+        },
+        {
+          "points": 10,
+          "reason": "only 2 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 784.961756334674,
+      "priceUsd": 0.000001557477616,
+      "fdvUsd": 3114.955232,
+      "poolCreatedAt": "2026-12-20T23:57:59Z",
+      "scannedAt": "2026-12-20T23:58:20.191Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "8Beq4uvjeJKim43RhFfcwLFUCBzkhYLcKgcWzYZ74ZqZ",
+          "horizon": "1h",
+          "at": "2026-12-21T01:03:26.106Z",
+          "hoursAfterT0": 1.0849763888888888,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 750.8419,
+          "priceUsd": 9.419154556745924e-7,
+          "fdvUsd": 1883.8309114,
+          "reserveChangePct": -4.346690276223688,
+          "priceChangePct": -39.52301811606952,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "4j33avPuTfGdiNygHqNuwJjchX4Uh5tBXj1AuKPbep9E",
+      "baseToken": "L8Et8uZv2Xg1NPzo4TqVnuWYpLHV6RjZpKmT7UjviDE",
+      "name": "daughter / SOL",
+      "dex": "pumpswap",
+      "light": "green",
+      "score": 20,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        }
+      ],
+      "reserveUsd": 66338.633,
+      "priceUsd": 0.000001819444254,
+      "fdvUsd": 181944.4254,
+      "poolCreatedAt": "2026-12-20T23:57:21Z",
+      "scannedAt": "2026-12-20T23:58:20.191Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "4j33avPuTfGdiNygHqNuwJjchX4Uh5tBXj1AuKPbep9E",
+          "horizon": "1h",
+          "at": "2026-12-21T01:03:26.106Z",
+          "hoursAfterT0": 1.0849763888888888,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +519573.8% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 0.001775791128,
+          "priceUsd": 0.009455174243969381,
+          "fdvUsd": 945517424.4,
+          "reserveChangePct": -99.99999732314183,
+          "priceChangePct": 519573.75330035156,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "AyjECNAki3uuEcVDDxkVLjtbLGB76fzAAXMaLagcNsLh",
+      "baseToken": "77MwcWaaBSggUgkZtyaVsPNo4LWgR4Kke4MjWFHVb2GB",
+      "name": "LAMPORT / SOL",
+      "dex": "pumpswap",
+      "light": "green",
+      "score": 20,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        }
+      ],
+      "reserveUsd": 12356.7001,
+      "priceUsd": 0.00000651557287,
+      "fdvUsd": 6515.57287,
+      "poolCreatedAt": "2026-12-20T23:57:20Z",
+      "scannedAt": "2026-12-20T23:58:20.191Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "AyjECNAki3uuEcVDDxkVLjtbLGB76fzAAXMaLagcNsLh",
+          "horizon": "1h",
+          "at": "2026-12-21T01:03:26.106Z",
+          "hoursAfterT0": 1.0849763888888888,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +3.6% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 0.000146758968864173,
+          "priceUsd": 0.0000067519660549649685,
+          "fdvUsd": 6750.9960685372,
+          "reserveChangePct": -99.99999881231261,
+          "priceChangePct": 3.628125871378191,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "GwovYg1i3McnfHEt1wLZA5BFvoD1iDkMCwg3vJPdFW9N",
+      "baseToken": "6QdpDHK3b1SPDYvZjM9tdWN22uQoy66ajc6mkecxHaKy",
+      "name": "HUG / SOL",
+      "dex": "pumpswap",
+      "light": "yellow",
+      "score": 45,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 15,
+          "reason": "no reported liquidity reserve"
+        },
+        {
+          "points": 10,
+          "reason": "only 3 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": null,
+      "priceUsd": 0.000007197085871,
+      "fdvUsd": 7197.085871,
+      "poolCreatedAt": "2026-12-20T23:48:13Z",
+      "scannedAt": "2026-12-20T23:48:20.154Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "GwovYg1i3McnfHEt1wLZA5BFvoD1iDkMCwg3vJPdFW9N",
+          "horizon": "1h",
+          "at": "2026-12-21T00:53:26.108Z",
+          "hoursAfterT0": 1.0849872222222223,
+          "status": "dead",
+          "reason": "price down 99.8% from T0",
+          "reserveUsd": 0.00000316527934572309,
+          "priceUsd": 1.1509276036875074e-8,
+          "fdvUsd": 11.50927604,
+          "reserveChangePct": null,
+          "priceChangePct": -99.84008421959713,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "h47q6SZpU4GWAGwKjztVzA9HeeQvPJi2i2cHnL2RGKk",
+      "baseToken": "2FD22NiTYqu2XXYssePC3YZuDbdTome7jh8qj9EHpump",
+      "name": "SPACEX GIFT / SOL",
       "dex": "pump-fun",
       "light": "yellow",
       "score": 55,
@@ -1452,79 +2800,1127 @@
           "reason": "pool younger than 5 minutes"
         },
         {
+          "points": 15,
+          "reason": "no reported liquidity reserve"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($2788)"
+        },
+        {
+          "points": 10,
+          "reason": "only 1 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": null,
+      "priceUsd": 0.000002787754021,
+      "fdvUsd": 2787.754021,
+      "poolCreatedAt": "2026-12-20T23:48:13Z",
+      "scannedAt": "2026-12-20T23:48:20.154Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "h47q6SZpU4GWAGwKjztVzA9HeeQvPJi2i2cHnL2RGKk",
+          "horizon": "1h",
+          "at": "2026-12-21T00:53:26.108Z",
+          "hoursAfterT0": 1.0849872222222223,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1331.7572,
+          "priceUsd": 0.0000016780121426278988,
+          "fdvUsd": 1678.012143,
+          "reserveChangePct": null,
+          "priceChangePct": -39.80774020994951,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "FUN1HUttUZfC6o1c5ZW1W7fBsovsWjNK5iqD1qiLZPp3",
+      "baseToken": "Fzki6LZFaikohWCUsLGiir5LSA1wLPjJ7kGgxZrXpump",
+      "name": "SPN / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
           "points": 25,
-          "reason": "thin liquidity ($952)"
+          "reason": "thin liquidity ($683)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($3350)"
+        },
+        {
+          "points": 10,
+          "reason": "only 1 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 682.62003719103,
+      "priceUsd": 0.000001674964978,
+      "fdvUsd": 3349.929956,
+      "poolCreatedAt": "2026-12-20T23:48:09Z",
+      "scannedAt": "2026-12-20T23:48:20.154Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "FUN1HUttUZfC6o1c5ZW1W7fBsovsWjNK5iqD1qiLZPp3",
+          "horizon": "1h",
+          "at": "2026-12-21T00:53:26.108Z",
+          "hoursAfterT0": 1.0849872222222223,
+          "status": "dead",
+          "reason": "price down 99.8% from T0",
+          "reserveUsd": 3.5049,
+          "priceUsd": 2.608498390857499e-9,
+          "fdvUsd": 5.216996782,
+          "reserveChangePct": -99.48655184303956,
+          "priceChangePct": -99.84426549658535,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "Ddz9KvyNH6QdZYWmEgdfvH3PbLpc4jKEYpTwVmkw65V7",
+      "baseToken": "DKKrVpwiNaRA1NV12ohrrRqpAvKWZBo1DZVJt568AVn1",
+      "name": "GARY / SOL",
+      "dex": "pumpswap",
+      "light": "green",
+      "score": 20,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        }
+      ],
+      "reserveUsd": 10806.3159,
+      "priceUsd": 0.000005560917265,
+      "fdvUsd": 5560.917265,
+      "poolCreatedAt": "2026-12-20T23:47:50Z",
+      "scannedAt": "2026-12-20T23:48:20.154Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "Ddz9KvyNH6QdZYWmEgdfvH3PbLpc4jKEYpTwVmkw65V7",
+          "horizon": "1h",
+          "at": "2026-12-21T00:53:26.108Z",
+          "hoursAfterT0": 1.0849872222222223,
+          "status": "dead",
+          "reason": "price down 99.4% from T0",
+          "reserveUsd": 0.0059,
+          "priceUsd": 3.121246101844098e-8,
+          "fdvUsd": 31.21246102,
+          "reserveChangePct": -99.9999454022994,
+          "priceChangePct": -99.43871739982737,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "9qPdAfbnXKSx1vvXZXyQXzV5rhVX7ggFRSQ4sgqFnPoa",
+      "baseToken": "6svAo8dt8DXq1s9GpxrtFq47ZJiLBS3aXA8XTa4npump",
+      "name": "ch / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($374)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($992)"
+        },
+        {
+          "points": 10,
+          "reason": "only 5 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 373.8972,
+      "priceUsd": 4.961599727e-7,
+      "fdvUsd": 992.3199454,
+      "poolCreatedAt": "2026-12-20T23:47:46Z",
+      "scannedAt": "2026-12-20T23:48:20.154Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "9qPdAfbnXKSx1vvXZXyQXzV5rhVX7ggFRSQ4sgqFnPoa",
+          "horizon": "1h",
+          "at": "2026-12-21T00:53:26.108Z",
+          "hoursAfterT0": 1.0849872222222223,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1399.8331,
+          "priceUsd": 0.0000019834729770539868,
+          "fdvUsd": 3064.334762,
+          "reserveChangePct": 274.3898322854517,
+          "priceChangePct": 299.7648109863311,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "2SdgGF5ETQbEHLK7Eu7ijNnavHQcMjTiGb144Nyxekco",
+      "baseToken": "CLSsZ4C7TCDKh8fHwYgCuy7BZfrThZY2UmyXe19Sc3dG",
+      "name": "LAYQ / SOL",
+      "dex": "pumpswap",
+      "light": "green",
+      "score": 20,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        }
+      ],
+      "reserveUsd": 12559.7509,
+      "priceUsd": 0.000007411895009,
+      "fdvUsd": 7411.895009,
+      "poolCreatedAt": "2026-12-20T23:47:44Z",
+      "scannedAt": "2026-12-20T23:48:20.154Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "2SdgGF5ETQbEHLK7Eu7ijNnavHQcMjTiGb144Nyxekco",
+          "horizon": "1h",
+          "at": "2026-12-21T00:53:26.108Z",
+          "hoursAfterT0": 1.0849872222222223,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +164.2% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 2.28854391117026e-7,
+          "priceUsd": 0.000019585243887311046,
+          "fdvUsd": 19272.57595,
+          "reserveChangePct": -99.99999999817788,
+          "priceChangePct": 164.24070853040124,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "HwLcUwusyDj93Pc8uh7fPvoiViUL6kXejp8MJQbV9EhE",
+      "baseToken": "9Mr7LUwkCUPdpR9AgCjWiMdqVLCMCb53hnACVyXFpump",
+      "name": "LONG CAT / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($512)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($3327)"
+        },
+        {
+          "points": 10,
+          "reason": "only 1 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 512.288981560453,
+      "priceUsd": 0.000001663587759,
+      "fdvUsd": 3327.175518,
+      "poolCreatedAt": "2026-12-20T23:33:13Z",
+      "scannedAt": "2026-12-20T23:33:20.312Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "HwLcUwusyDj93Pc8uh7fPvoiViUL6kXejp8MJQbV9EhE",
+          "horizon": "1h",
+          "at": "2026-12-21T00:33:25.455Z",
+          "hoursAfterT0": 1.001428611111111,
+          "status": "dead",
+          "reason": "price down 99.6% from T0",
+          "reserveUsd": 5.5884,
+          "priceUsd": 6.967290589237181e-9,
+          "fdvUsd": 13.934581178,
+          "reserveChangePct": -98.90913132994244,
+          "priceChangePct": -99.58118887617775,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "9a3RTNbZfHYLmAf8SYBtnBwXgKHDUbnndc4xG3sZgBrx",
+      "baseToken": "8zwzaCbc5hDz7z1baa7ACewq4U1RxCPqE6eHkwAnpump",
+      "name": "GARY / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 50,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "modest liquidity ($1328)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($1675)"
+        },
+        {
+          "points": 10,
+          "reason": "only 1 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 1328.0534099141,
+      "priceUsd": 0.000001674509406,
+      "fdvUsd": 1674.509406,
+      "poolCreatedAt": "2026-12-20T23:33:09Z",
+      "scannedAt": "2026-12-20T23:33:20.312Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "9a3RTNbZfHYLmAf8SYBtnBwXgKHDUbnndc4xG3sZgBrx",
+          "horizon": "1h",
+          "at": "2026-12-21T00:33:25.455Z",
+          "hoursAfterT0": 1.001428611111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1322.0509,
+          "priceUsd": 0.0000016685740414180704,
+          "fdvUsd": 1668.574041,
+          "reserveChangePct": -0.45197805067857344,
+          "priceChangePct": -0.35445394099683014,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "4jfazkjFbSGYyVTL2y1pWW9d3Ao6yApciFraMEMEukQ3",
+      "baseToken": "4mbFxg2ANskMfMZfy7XFUC8gqobNMpbRWYAmJnbapump",
+      "name": "GETPAID / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($484)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($1961)"
+        },
+        {
+          "points": 10,
+          "reason": "only 1 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 484.289696118776,
+      "priceUsd": 9.806260345e-7,
+      "fdvUsd": 1961.252069,
+      "poolCreatedAt": "2026-12-20T23:33:05Z",
+      "scannedAt": "2026-12-20T23:33:20.312Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "4jfazkjFbSGYyVTL2y1pWW9d3Ao6yApciFraMEMEukQ3",
+          "horizon": "1h",
+          "at": "2026-12-21T00:33:25.455Z",
+          "hoursAfterT0": 1.001428611111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 393.3085,
+          "priceUsd": 5.078182368957376e-7,
+          "fdvUsd": 1015.6364738,
+          "reserveChangePct": -18.78652320045689,
+          "priceChangePct": -48.21489344256874,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "8giUmy8qujbntAtJh6t62LACMizAbWUoaRaHVDbgiLeW",
+      "baseToken": "B5nTZbGaoT3KtvWgcBVnKbG5dPzeth9KHn1YJA1Bpump",
+      "name": "SPACEX GIFT / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 50,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "modest liquidity ($1645)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($2110)"
+        },
+        {
+          "points": 10,
+          "reason": "only 9 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 1644.8892,
+      "priceUsd": 0.000002110391872,
+      "fdvUsd": 2110.391872,
+      "poolCreatedAt": "2026-12-20T23:33:03Z",
+      "scannedAt": "2026-12-20T23:33:20.312Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "8giUmy8qujbntAtJh6t62LACMizAbWUoaRaHVDbgiLeW",
+          "horizon": "1h",
+          "at": "2026-12-21T00:33:25.455Z",
+          "hoursAfterT0": 1.001428611111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1344.2029,
+          "priceUsd": 0.0000016871217279449803,
+          "fdvUsd": 1697.296145,
+          "reserveChangePct": -18.280033694670745,
+          "priceChangePct": -20.05647148621219,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "AoaSUajw4xWAMJHzWJxXDDr61cRBtTYZbiXzbmg3Dd1j",
+      "baseToken": "FcH9x1HA4Wh19UZWy9TtEHyYG4yz5fkT4Qs86xRHLFun",
+      "name": "Cybercab / SOL",
+      "dex": "pumpswap",
+      "light": "green",
+      "score": 20,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        }
+      ],
+      "reserveUsd": 89300.6383,
+      "priceUsd": 0.00004789110512,
+      "fdvUsd": 47891.10512,
+      "poolCreatedAt": "2026-12-20T23:32:41Z",
+      "scannedAt": "2026-12-20T23:33:20.312Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "AoaSUajw4xWAMJHzWJxXDDr61cRBtTYZbiXzbmg3Dd1j",
+          "horizon": "1h",
+          "at": "2026-12-21T00:33:25.455Z",
+          "hoursAfterT0": 1.001428611111111,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $1 but price +1208821.5% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 1.1571,
+          "priceUsd": 0.5789658640447857,
+          "fdvUsd": 578965864,
+          "reserveChangePct": -99.99870426458082,
+          "priceChangePct": 1208821.4951170573,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "5p9Q21hiGHGAYuHPWDzB327EwJtDDyHf8nKupi8LdwUX",
+      "baseToken": "88pmT72dyAaKUkGsdPKTHBwvBZj9R31eRifjyt1HFiBT",
+      "name": "善绵绵 / SOL",
+      "dex": "pumpswap",
+      "light": "green",
+      "score": 30,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "modest liquidity ($8237)"
+        }
+      ],
+      "reserveUsd": 8236.9727,
+      "priceUsd": 0.00002119522895,
+      "fdvUsd": 21195.1276957745,
+      "poolCreatedAt": "2026-12-20T23:32:22Z",
+      "scannedAt": "2026-12-20T23:33:20.312Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "5p9Q21hiGHGAYuHPWDzB327EwJtDDyHf8nKupi8LdwUX",
+          "horizon": "1h",
+          "at": "2026-12-21T00:33:25.455Z",
+          "hoursAfterT0": 1.001428611111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 7325.5596,
+          "priceUsd": 0.00001647949886175834,
+          "fdvUsd": 16479.4201338444,
+          "reserveChangePct": -11.064903735810617,
+          "priceChangePct": -22.249016980973266,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "G9FQL4wEMfEuEmB7ZCrQhxWe3uq9oEcxxnRroXTBxwnA",
+      "baseToken": "Hh2HifNHuRE1wsf59EmSALbALqpRmVZXFtREB1rTpump",
+      "name": "HEADSUP / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 55,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 15,
+          "reason": "no reported liquidity reserve"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($1657)"
+        },
+        {
+          "points": 10,
+          "reason": "only 1 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": null,
+      "priceUsd": 0.000001656992675,
+      "fdvUsd": 1656.992675,
+      "poolCreatedAt": "2026-12-20T23:18:13Z",
+      "scannedAt": "2026-12-20T23:18:21.233Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "G9FQL4wEMfEuEmB7ZCrQhxWe3uq9oEcxxnRroXTBxwnA",
+          "horizon": "1h",
+          "at": "2026-12-21T00:18:29.062Z",
+          "hoursAfterT0": 1.0021747222222221,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1315.1862,
+          "priceUsd": 0.0000016569953110213446,
+          "fdvUsd": 1656.992675,
+          "reserveChangePct": null,
+          "priceChangePct": 0.00015908467094629425,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "EZHh97mj84MH77uqTxFzXbviPH6Maqff9s69ZAi5cpJn",
+      "baseToken": "51P1V3Sv43uJQPmaF3VJD4LRS4qhbAEuZJczGYFspump",
+      "name": "Santa Trump / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 40,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "modest liquidity ($2283)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($3238)"
+        }
+      ],
+      "reserveUsd": 2283.16959360628,
+      "priceUsd": 0.000003237564432,
+      "fdvUsd": 3237.564432,
+      "poolCreatedAt": "2026-12-20T23:18:11Z",
+      "scannedAt": "2026-12-20T23:18:21.233Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "EZHh97mj84MH77uqTxFzXbviPH6Maqff9s69ZAi5cpJn",
+          "horizon": "1h",
+          "at": "2026-12-21T00:18:29.062Z",
+          "hoursAfterT0": 1.0021747222222221,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1365.8687,
+          "priceUsd": 0.0000017229621277030725,
+          "fdvUsd": 1722.478099,
+          "reserveChangePct": -40.17664286415964,
+          "priceChangePct": -46.782151710299225,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "BibcprJ2nbnZ9xc1zvE4j5iNfeWiPS6H8qYPsYszJCpt",
+      "baseToken": "A6rQ7FvCJu5NjLyx4QpqBohoM5Ezfm46KaeBe6r6pump",
+      "name": "DOGE PAID / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($973)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($2764)"
+        },
+        {
+          "points": 10,
+          "reason": "only 3 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 973.0375,
+      "priceUsd": 0.000001382172614,
+      "fdvUsd": 2764.345228,
+      "poolCreatedAt": "2026-12-20T23:18:06Z",
+      "scannedAt": "2026-12-20T23:18:21.233Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "BibcprJ2nbnZ9xc1zvE4j5iNfeWiPS6H8qYPsYszJCpt",
+          "horizon": "1h",
+          "at": "2026-12-21T00:18:29.062Z",
+          "hoursAfterT0": 1.0021747222222221,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 223.276,
+          "priceUsd": 5.073912296849914e-7,
+          "fdvUsd": 1014.7824594,
+          "reserveChangePct": -77.05371067404904,
+          "priceChangePct": -63.29031377516562,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "43tiq5fiFJ3yeRYXToDn2qM7Enwzinze6Vxy51VcAPU9",
+      "baseToken": "98t2mFxW9v7UDUB4x2MsqABidgkCB5x4ADnZkJbpump",
+      "name": "GNB / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($892)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($3018)"
+        },
+        {
+          "points": 10,
+          "reason": "only 3 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 892.19,
+      "priceUsd": 0.000001509200818,
+      "fdvUsd": 3018.401636,
+      "poolCreatedAt": "2026-12-20T23:17:57Z",
+      "scannedAt": "2026-12-20T23:18:21.233Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "43tiq5fiFJ3yeRYXToDn2qM7Enwzinze6Vxy51VcAPU9",
+          "horizon": "1h",
+          "at": "2026-12-21T00:18:29.062Z",
+          "hoursAfterT0": 1.0021747222222221,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1189.3029,
+          "priceUsd": 0.000001500090142410548,
+          "fdvUsd": 3000.180284,
+          "reserveChangePct": 33.30152770149854,
+          "priceChangePct": -0.603675500356908,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "EtdGfwkdU8nXZUXwoR4tmWPU8fnpPD1USEn9JzBmn1qF",
+      "baseToken": "BCQcQk97d4negRxsQDbJDqiRHKDRzUtKgGxBi9gqRbDa",
+      "name": "ADAM / SOL",
+      "dex": "pumpswap",
+      "light": "green",
+      "score": 20,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        }
+      ],
+      "reserveUsd": 12588.1967,
+      "priceUsd": 0.00000732178653,
+      "fdvUsd": 7321.78653,
+      "poolCreatedAt": "2026-12-20T23:17:50Z",
+      "scannedAt": "2026-12-20T23:18:21.233Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "EtdGfwkdU8nXZUXwoR4tmWPU8fnpPD1USEn9JzBmn1qF",
+          "horizon": "1h",
+          "at": "2026-12-21T00:18:29.062Z",
+          "hoursAfterT0": 1.0021747222222221,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +20.5% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 0.00006499951609,
+          "priceUsd": 0.000008819628988497401,
+          "fdvUsd": 8921.0715935511,
+          "reserveChangePct": -99.99999948364712,
+          "priceChangePct": 20.457335820433997,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "E7PHbXFbpS9UHptJD66qnc2Knn3KspCGzfWCmNWuwJJ4",
+      "baseToken": "HxLfy6P3jikmXGr3nAzSYQf5hoq8VrTxAa2xvoMupump",
+      "name": "EIM1 / SOL",
+      "dex": "meteora-damm-v2",
+      "light": "green",
+      "score": 30,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "modest liquidity ($1146)"
+        }
+      ],
+      "reserveUsd": 1145.8616,
+      "priceUsd": 0.00002028139117,
+      "fdvUsd": 20281.39117,
+      "poolCreatedAt": "2026-12-20T23:17:39Z",
+      "scannedAt": "2026-12-20T23:18:21.233Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "E7PHbXFbpS9UHptJD66qnc2Knn3KspCGzfWCmNWuwJJ4",
+          "horizon": "1h",
+          "at": "2026-12-21T00:18:29.062Z",
+          "hoursAfterT0": 1.0021747222222221,
+          "status": "dead",
+          "reason": "price down 100.0% from T0",
+          "reserveUsd": 0.5515,
+          "priceUsd": 2.471035868535302e-10,
+          "fdvUsd": 0.2471035869,
+          "reserveChangePct": -99.95187027822557,
+          "priceChangePct": -99.99878162407705,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "HoUhv8oXeW4zjXd1oekwLMw6xm2tjSfCoc5W1d7bTQH",
+      "baseToken": "8YkjgJDx6UXAbMeLEoXdy1K2D5GcePv64RgbgC7Cpump",
+      "name": "ch / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 55,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 15,
+          "reason": "no reported liquidity reserve"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($3304)"
+        },
+        {
+          "points": 10,
+          "reason": "only 1 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": null,
+      "priceUsd": 0.000001652235638,
+      "fdvUsd": 3304.471276,
+      "poolCreatedAt": "2026-12-20T23:03:08Z",
+      "scannedAt": "2026-12-20T23:03:16.932Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "HoUhv8oXeW4zjXd1oekwLMw6xm2tjSfCoc5W1d7bTQH",
+          "horizon": "1h",
+          "at": "2026-12-21T00:08:27.301Z",
+          "hoursAfterT0": 1.0862136111111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 375.4109,
+          "priceUsd": 4.680223311990795e-7,
+          "fdvUsd": 936.0446624,
+          "reserveChangePct": null,
+          "priceChangePct": -71.67339086296361,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "DiDpjUdS1pTNfx4Gg3fh7L49kchiycr8hhhM1TbM8SSp",
+      "baseToken": "FcKDNJRbP4RHbdc4y4zUuaynwYFjbJLE428ZbV9Jpump",
+      "name": "34% / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 50,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "modest liquidity ($1169)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($3436)"
+        },
+        {
+          "points": 10,
+          "reason": "only 1 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 1168.53717292707,
+      "priceUsd": 0.000001718041461,
+      "fdvUsd": 3436.082922,
+      "poolCreatedAt": "2026-12-20T23:03:01Z",
+      "scannedAt": "2026-12-20T23:03:16.932Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "DiDpjUdS1pTNfx4Gg3fh7L49kchiycr8hhhM1TbM8SSp",
+          "horizon": "1h",
+          "at": "2026-12-21T00:08:27.301Z",
+          "hoursAfterT0": 1.0862136111111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 245.9546,
+          "priceUsd": 2.9662739667928036e-7,
+          "fdvUsd": 593.2547934,
+          "reserveChangePct": -78.95192333643027,
+          "priceChangePct": -82.734561219109,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "5JPK2z1S53eBZzHPNMhgYcUedxe3ALjccD1PFvkENhg2",
+      "baseToken": "Ho76H8Fm47AnLnuS9oKt1M5zokx4yeJ6rTMsqPG2pump",
+      "name": "BUF / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($678)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($1763)"
+        },
+        {
+          "points": 10,
+          "reason": "only 6 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 677.7319,
+      "priceUsd": 8.812775879e-7,
+      "fdvUsd": 1762.5551758,
+      "poolCreatedAt": "2026-12-20T23:02:51Z",
+      "scannedAt": "2026-12-20T23:03:16.932Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "5JPK2z1S53eBZzHPNMhgYcUedxe3ALjccD1PFvkENhg2",
+          "horizon": "1h",
+          "at": "2026-12-21T00:08:27.301Z",
+          "hoursAfterT0": 1.0862136111111111,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 416.2061,
+          "priceUsd": 5.383368134839387e-7,
+          "fdvUsd": 1076.673627,
+          "reserveChangePct": -38.588385761390306,
+          "priceChangePct": -38.91404696144109,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "EERXxdNeTUDFj4kq7QnhHCmXNnzXdmTBjsB1uCVSSRzD",
+      "baseToken": "73TqfZyH4hnUee9DtqXQf2GCuy9adEV8cyou6uFRpump",
+      "name": "wApe / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($144)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($440)"
+        },
+        {
+          "points": 10,
+          "reason": "only 8 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 143.968,
+      "priceUsd": 2.198758367e-7,
+      "fdvUsd": 439.7516734,
+      "poolCreatedAt": "2026-12-20T23:02:44Z",
+      "scannedAt": "2026-12-20T23:03:16.932Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "EERXxdNeTUDFj4kq7QnhHCmXNnzXdmTBjsB1uCVSSRzD",
+          "horizon": "1h",
+          "at": "2026-12-21T00:08:27.301Z",
+          "hoursAfterT0": 1.0862136111111111,
+          "status": "dead",
+          "reason": "price down 99.4% from T0",
+          "reserveUsd": 2.2543,
+          "priceUsd": 1.2526069095772927e-9,
+          "fdvUsd": 2.50521382,
+          "reserveChangePct": -98.43416592576128,
+          "priceChangePct": -99.4303117030152,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "CA7VZXhBGS8L78SKbmkuunQs7pjECQMm9vqxnjgToEeb",
+      "baseToken": "9BaGo1chz4mszHAGiTZwn2zUkAdvCPKC8ZY7CcB2pump",
+      "name": "71 / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 55,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 15,
+          "reason": "no reported liquidity reserve"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($1802)"
         },
         {
           "points": 10,
           "reason": "only 2 unique traders in the last hour"
         }
       ],
-      "reserveUsd": 951.536183589197,
-      "priceUsd": 1.198661203e-06,
-      "fdvUsd": null,
-      "poolCreatedAt": "2026-12-19T02:38:11Z",
-      "scannedAt": "2026-12-19T02:38:23.707Z",
+      "reserveUsd": null,
+      "priceUsd": 0.000001802280704,
+      "fdvUsd": 1802.280704,
+      "poolCreatedAt": "2026-12-20T22:48:10Z",
+      "scannedAt": "2026-12-20T22:48:19.071Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
         "1h": {
           "type": "outcome",
-          "poolAddress": "8R9G5wU9NGMFWRrSD21FzDst8kFE33WYj9JNiQLCKhrc",
+          "poolAddress": "CA7VZXhBGS8L78SKbmkuunQs7pjECQMm9vqxnjgToEeb",
           "horizon": "1h",
-          "at": "2026-12-19T03:38:29.434Z",
-          "hoursAfterT0": 1.0015908333333334,
-          "status": "dead",
-          "reason": "price down 99.8% from T0",
-          "reserveUsd": 3.151,
-          "priceUsd": 2.9888113740009715e-09,
-          "fdvUsd": 5.977622748,
-          "reserveChangePct": -99.66885126868067,
-          "priceChangePct": -99.750654199325,
-          "source": "GET /onchain/networks/solana/pools/{address}",
-          "attribution": "Data by CoinGecko API"
-        },
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "5Ki4rcy6WLBDSg5CgAtHa74aLaizkN3S5uMHUA5nqWMY",
-      "baseToken": "HeW9KMwjYW5P7rkSbRdtCaD6B8tko8FUWNEcQMqdKMJf",
-      "name": "GEMINI HEL / SOL",
-      "dex": "pumpswap",
-      "light": "green",
-      "score": 20,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        }
-      ],
-      "reserveUsd": 93432.2661,
-      "priceUsd": 5.656974923e-05,
-      "fdvUsd": null,
-      "poolCreatedAt": "2026-12-19T02:37:45Z",
-      "scannedAt": "2026-12-19T02:38:23.707Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": {
-          "type": "outcome",
-          "poolAddress": "5Ki4rcy6WLBDSg5CgAtHa74aLaizkN3S5uMHUA5nqWMY",
-          "horizon": "1h",
-          "at": "2026-12-19T03:38:29.434Z",
-          "hoursAfterT0": 1.0015908333333334,
+          "at": "2026-12-20T23:48:26.716Z",
+          "hoursAfterT0": 1.0021236111111111,
           "status": "survived",
           "reason": "pool still trading with liquidity at revisit",
-          "reserveUsd": 130787.7545,
-          "priceUsd": 8.962462219165969e-05,
-          "fdvUsd": 89279.68298,
-          "reserveChangePct": 39.98135757514289,
-          "priceChangePct": 58.43206556788141,
+          "reserveUsd": 1320.8589,
+          "priceUsd": 0.0000016613735565849295,
+          "fdvUsd": 1661.373557,
+          "reserveChangePct": null,
+          "priceChangePct": -7.818268658280574,
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
@@ -1534,40 +3930,52 @@
     },
     {
       "type": "t0",
-      "poolAddress": "DjGmgLuYQbuux2PabNPx6TzGaQYyhQNok7y7Ct4wjQ5c",
-      "baseToken": "9wqerNJP9QaGnJcYmcp2HYwz4H3Pp1VBxmezw645oSrh",
-      "name": "OATMEAL / SOL",
-      "dex": "pumpswap",
-      "light": "green",
-      "score": 20,
+      "poolAddress": "FZHkkBbDoWuToGMsXBi2AXo5G7Rc2aSHXVXo3Y6rYPhr",
+      "baseToken": "GP75uX2pHWZJ3zXLyfXcFRhA7xsEvhnnubXtZU8qpump",
+      "name": "shitcoin / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 55,
       "signals": [
         {
           "points": 20,
           "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 15,
+          "reason": "no reported liquidity reserve"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($3303)"
+        },
+        {
+          "points": 10,
+          "reason": "only 1 unique traders in the last hour"
         }
       ],
-      "reserveUsd": 12588.7858,
-      "priceUsd": 3.824297939e-05,
-      "fdvUsd": null,
-      "poolCreatedAt": "2026-12-19T02:37:42Z",
-      "scannedAt": "2026-12-19T02:38:23.707Z",
+      "reserveUsd": null,
+      "priceUsd": 0.000001651746734,
+      "fdvUsd": 3303.493468,
+      "poolCreatedAt": "2026-12-20T22:48:09Z",
+      "scannedAt": "2026-12-20T22:48:19.071Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
         "1h": {
           "type": "outcome",
-          "poolAddress": "DjGmgLuYQbuux2PabNPx6TzGaQYyhQNok7y7Ct4wjQ5c",
+          "poolAddress": "FZHkkBbDoWuToGMsXBi2AXo5G7Rc2aSHXVXo3Y6rYPhr",
           "horizon": "1h",
-          "at": "2026-12-19T03:38:29.434Z",
-          "hoursAfterT0": 1.0015908333333334,
+          "at": "2026-12-20T23:48:26.716Z",
+          "hoursAfterT0": 1.0021236111111111,
           "status": "dead",
-          "reason": "reserve collapsed and price down 60.5% from T0 (multi-signal)",
-          "reserveUsd": 0.0119,
-          "priceUsd": 1.5112525929826506e-05,
-          "fdvUsd": 197175.3946,
-          "reserveChangePct": -99.99990547142362,
-          "priceChangePct": -60.482875103140586,
+          "reason": "price down 99.7% from T0",
+          "reserveUsd": 6.0156,
+          "priceUsd": 4.231935838911276e-9,
+          "fdvUsd": 8.463871678,
+          "reserveChangePct": null,
+          "priceChangePct": -99.74379027051788,
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
@@ -1577,9 +3985,166 @@
     },
     {
       "type": "t0",
-      "poolAddress": "385jhawn2dgxpxfPEPikgt3YiiX6c6dR4tKpzWqyQJnV",
-      "baseToken": "ASTWBxfFD1Jh7c57gM4434P7W5UVRSYeoWikvhP7pump",
-      "name": "POPCAT / SOL",
+      "poolAddress": "EkKWopgtexkaQ6APFE45En9LmS2fki2p2H1e2b2jxYy7",
+      "baseToken": "ALdJ9znJ9E9TVDnzAsHmL4mz1hEurwBhiiLFbmSUpump",
+      "name": "$SAKURA / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($274)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($504)"
+        },
+        {
+          "points": 10,
+          "reason": "only 3 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 274.08413517693,
+      "priceUsd": 2.518903327e-7,
+      "fdvUsd": 503.7806654,
+      "poolCreatedAt": "2026-12-20T22:47:40Z",
+      "scannedAt": "2026-12-20T22:48:19.071Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "EkKWopgtexkaQ6APFE45En9LmS2fki2p2H1e2b2jxYy7",
+          "horizon": "1h",
+          "at": "2026-12-20T23:48:26.716Z",
+          "hoursAfterT0": 1.0021236111111111,
+          "status": "dead",
+          "reason": "price down 93.4% from T0",
+          "reserveUsd": 13.0466,
+          "priceUsd": 1.6627791457377762e-8,
+          "fdvUsd": 33.25558292,
+          "reserveChangePct": -95.23992879355166,
+          "priceChangePct": -93.39879729438391,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "BnhK8HKNmEg45KMsnYvGKX2scV6oWL5T31KBEWSUYC16",
+      "baseToken": "DN9KaDn5qniGpGQXrDFRyTYDb8FNir5Rw7npCihipump",
+      "name": "broke / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($618)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($580)"
+        },
+        {
+          "points": 10,
+          "reason": "only 3 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 617.647,
+      "priceUsd": 2.902415961e-7,
+      "fdvUsd": 580.4831922,
+      "poolCreatedAt": "2026-12-20T22:47:24Z",
+      "scannedAt": "2026-12-20T22:48:19.071Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "BnhK8HKNmEg45KMsnYvGKX2scV6oWL5T31KBEWSUYC16",
+          "horizon": "1h",
+          "at": "2026-12-20T23:48:26.716Z",
+          "hoursAfterT0": 1.0021236111111111,
+          "status": "dead",
+          "reason": "price down 96.9% from T0",
+          "reserveUsd": 10.2319,
+          "priceUsd": 8.87477209719105e-9,
+          "fdvUsd": 17.749544194,
+          "reserveChangePct": -98.34340650889585,
+          "priceChangePct": -96.94228111461551,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "J2yBpg7uj7jcyu4GvtePTaRsxWtcCvyfxJ2KF3vD3Ea",
+      "baseToken": "JEFJJDH4STucBFtuRSNMKr2uyZvgzUtgaS75WesCnmPc",
+      "name": "kiti / SOL",
+      "dex": "meteora-dbc",
+      "light": "green",
+      "score": 30,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "only 3 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 49529.424,
+      "priceUsd": 0.00005355808847,
+      "fdvUsd": 53558.08847,
+      "poolCreatedAt": "2026-12-20T22:47:23Z",
+      "scannedAt": "2026-12-20T22:48:19.071Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "J2yBpg7uj7jcyu4GvtePTaRsxWtcCvyfxJ2KF3vD3Ea",
+          "horizon": "1h",
+          "at": "2026-12-20T23:48:26.716Z",
+          "hoursAfterT0": 1.0021236111111111,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +10.8% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
+          "reserveUsd": 0,
+          "priceUsd": 0.000059334985370394375,
+          "fdvUsd": 59334.98537,
+          "reserveChangePct": -100,
+          "priceChangePct": 10.786226815451492,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "6g5w2CmW2RdT41LXdpDDP6c6upzgg7VEn8kQjYoTNMc7",
+      "baseToken": "GoC4A6pXiJc6DFHrzaGAixeFwbuScZGVvBbEkYexpump",
+      "name": "TTT / SOL",
       "dex": "pump-fun",
       "light": "yellow",
       "score": 45,
@@ -1594,31 +4159,31 @@
         },
         {
           "points": 10,
-          "reason": "only 1 unique traders in the last hour"
+          "reason": "only 4 unique traders in the last hour"
         }
       ],
       "reserveUsd": null,
-      "priceUsd": 6.394375645e-06,
-      "fdvUsd": 6394.375645,
-      "poolCreatedAt": "2026-12-19T02:28:17Z",
-      "scannedAt": "2026-12-19T02:28:23.671Z",
+      "priceUsd": 5.261762389e-7,
+      "fdvUsd": null,
+      "poolCreatedAt": "2026-12-20T22:32:35Z",
+      "scannedAt": "2026-12-20T22:33:29.523Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
         "1h": {
           "type": "outcome",
-          "poolAddress": "385jhawn2dgxpxfPEPikgt3YiiX6c6dR4tKpzWqyQJnV",
+          "poolAddress": "6g5w2CmW2RdT41LXdpDDP6c6upzgg7VEn8kQjYoTNMc7",
           "horizon": "1h",
-          "at": "2026-12-19T03:28:29.446Z",
-          "hoursAfterT0": 1.0016041666666666,
+          "at": "2026-12-20T23:48:26.716Z",
+          "hoursAfterT0": 1.2492202777777779,
           "status": "survived",
           "reason": "pool still trading with liquidity at revisit",
-          "reserveUsd": 1488.5581,
-          "priceUsd": 1.8784642481350537e-06,
-          "fdvUsd": 2087.926124,
+          "reserveUsd": 56.3312,
+          "priceUsd": 6.689862390374844e-8,
+          "fdvUsd": 133.7972478,
           "reserveChangePct": null,
-          "priceChangePct": -70.62317961247875,
+          "priceChangePct": -87.2858903618294,
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
@@ -1628,9 +4193,9 @@
     },
     {
       "type": "t0",
-      "poolAddress": "HPK2zDDbDqKT9j621WkmTkumheXMw7Zt2uZhUYR7rGm2",
-      "baseToken": "4FsRiJduc59NH4ijkXqAdrMz7ZMhK9tj4uSX4fNcpump",
-      "name": "wApe / SOL",
+      "poolAddress": "6Bj7tXzBp9Y8JBdE12Bmgu2aySu1zTJgUsGrDUSpScPh",
+      "baseToken": "EsHpK87PU4BdCuLdVBu7trprZXewXz4MuXuDLH15pump",
+      "name": "pruple / SOL",
       "dex": "pump-fun",
       "light": "yellow",
       "score": 55,
@@ -1645,35 +4210,35 @@
         },
         {
           "points": 10,
-          "reason": "tiny FDV ($3340)"
+          "reason": "only 4 unique traders in the last hour"
         },
         {
           "points": 10,
-          "reason": "only 1 unique traders in the last hour"
+          "reason": "violent 1h move (146%)"
         }
       ],
       "reserveUsd": null,
-      "priceUsd": 1.669756881e-06,
-      "fdvUsd": 3339.513762,
-      "poolCreatedAt": "2026-12-19T02:28:15Z",
-      "scannedAt": "2026-12-19T02:28:23.671Z",
+      "priceUsd": 0.000004090805576,
+      "fdvUsd": null,
+      "poolCreatedAt": "2026-12-20T22:32:31Z",
+      "scannedAt": "2026-12-20T22:33:29.523Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
         "1h": {
           "type": "outcome",
-          "poolAddress": "HPK2zDDbDqKT9j621WkmTkumheXMw7Zt2uZhUYR7rGm2",
+          "poolAddress": "6Bj7tXzBp9Y8JBdE12Bmgu2aySu1zTJgUsGrDUSpScPh",
           "horizon": "1h",
-          "at": "2026-12-19T03:28:29.446Z",
-          "hoursAfterT0": 1.0016041666666666,
+          "at": "2026-12-20T23:48:26.716Z",
+          "hoursAfterT0": 1.2492202777777779,
           "status": "survived",
           "reason": "pool still trading with liquidity at revisit",
-          "reserveUsd": 1658.9672,
-          "priceUsd": 2.0978949811324054e-06,
-          "fdvUsd": 4195.789962,
+          "reserveUsd": 2105.7335,
+          "priceUsd": 0.000002657651078527552,
+          "fdvUsd": 5315.302158,
           "reserveChangePct": null,
-          "priceChangePct": 25.640744769741442,
+          "priceChangePct": -35.033551970313624,
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
@@ -1683,65 +4248,10 @@
     },
     {
       "type": "t0",
-      "poolAddress": "DJK1HKzhS7PeLneAJ22EUKdPc8gBXKGPvszYM4Fho6vp",
-      "baseToken": "4AxYyj69joBzRdQ1HamCUGebBqEvRzN6nYPiR9J3z8XR",
-      "name": "PEPPER / SOL",
+      "poolAddress": "3GsBqbrdrPH2CrCpeC7Kgdvir1yytBfoYzkp8Nx6gynz",
+      "baseToken": "vPDR8xHrsmvGDCFmDTAu6ecw641M6JrmCEkoN9Cpump",
+      "name": "Apollo / SOL",
       "dex": "pump-fun",
-      "light": "red",
-      "score": 65,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        },
-        {
-          "points": 25,
-          "reason": "thin liquidity ($807)"
-        },
-        {
-          "points": 10,
-          "reason": "tiny FDV ($3345)"
-        },
-        {
-          "points": 10,
-          "reason": "only 2 unique traders in the last hour"
-        }
-      ],
-      "reserveUsd": 807.275577823457,
-      "priceUsd": 1.672407505e-06,
-      "fdvUsd": 3344.81501,
-      "poolCreatedAt": "2026-12-19T02:28:11Z",
-      "scannedAt": "2026-12-19T02:28:23.671Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": {
-          "type": "outcome",
-          "poolAddress": "DJK1HKzhS7PeLneAJ22EUKdPc8gBXKGPvszYM4Fho6vp",
-          "horizon": "1h",
-          "at": "2026-12-19T03:28:29.446Z",
-          "hoursAfterT0": 1.0016041666666666,
-          "status": "survived",
-          "reason": "pool still trading with liquidity at revisit",
-          "reserveUsd": 2252.0578,
-          "priceUsd": 2.8559394092768664e-06,
-          "fdvUsd": 5700.225274,
-          "reserveChangePct": 178.9701388058716,
-          "priceChangePct": 70.76815314081398,
-          "source": "GET /onchain/networks/solana/pools/{address}",
-          "attribution": "Data by CoinGecko API"
-        },
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "Dj9y1916DGNDi9d8zUkXzNhQLUVXfsp7JS6MgrkxX7zT",
-      "baseToken": "DF6YWh52J38yWL9p3gmMrEFJG4hXdCZRnJH3RMJn5rqb",
-      "name": "SONIA / SOL",
-      "dex": "meteora-dbc",
       "light": "green",
       "score": 30,
       "signals": [
@@ -1751,86 +4261,31 @@
         },
         {
           "points": 10,
-          "reason": "only 3 unique traders in the last hour"
+          "reason": "modest liquidity ($2280)"
         }
       ],
-      "reserveUsd": 23181.9026171517,
-      "priceUsd": 2.330031144e-05,
-      "fdvUsd": 23300.31144,
-      "poolCreatedAt": "2026-12-19T02:28:07Z",
-      "scannedAt": "2026-12-19T02:28:23.671Z",
+      "reserveUsd": 2280.1596,
+      "priceUsd": 0.000002916016206,
+      "fdvUsd": null,
+      "poolCreatedAt": "2026-12-20T22:32:08Z",
+      "scannedAt": "2026-12-20T22:33:29.523Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
         "1h": {
           "type": "outcome",
-          "poolAddress": "Dj9y1916DGNDi9d8zUkXzNhQLUVXfsp7JS6MgrkxX7zT",
+          "poolAddress": "3GsBqbrdrPH2CrCpeC7Kgdvir1yytBfoYzkp8Nx6gynz",
           "horizon": "1h",
-          "at": "2026-12-19T03:28:29.446Z",
-          "hoursAfterT0": 1.0016041666666666,
-          "status": "migrated",
-          "reason": "reserve field collapsed to $0 but price +4.3% — liquidity migrated or reserve not reported for this DEX (meteora-dbc), not counted as dead",
-          "reserveUsd": 0,
-          "priceUsd": 2.431235157831662e-05,
-          "fdvUsd": 24312.35158,
-          "reserveChangePct": -100,
-          "priceChangePct": 4.34346184995294,
-          "source": "GET /onchain/networks/solana/pools/{address}",
-          "attribution": "Data by CoinGecko API"
-        },
-        "6h": null,
-        "24h": null
-      }
-    },
-    {
-      "type": "t0",
-      "poolAddress": "vMt8Srr3vXUjJPUGexKMZ2HguhNVXztK1zESFgV5fua",
-      "baseToken": "8u8nq75Aou94fUErhRMWaampjEFvQvHsANEbFEoDpump",
-      "name": "FHC / SOL",
-      "dex": "pump-fun",
-      "light": "red",
-      "score": 65,
-      "signals": [
-        {
-          "points": 20,
-          "reason": "pool younger than 5 minutes"
-        },
-        {
-          "points": 25,
-          "reason": "thin liquidity ($840)"
-        },
-        {
-          "points": 10,
-          "reason": "tiny FDV ($2108)"
-        },
-        {
-          "points": 10,
-          "reason": "only 3 unique traders in the last hour"
-        }
-      ],
-      "reserveUsd": 840.461838232888,
-      "priceUsd": 1.053763347e-06,
-      "fdvUsd": 2107.526694,
-      "poolCreatedAt": "2026-12-19T02:28:06Z",
-      "scannedAt": "2026-12-19T02:28:23.671Z",
-      "tracked": true,
-      "source": "GET /onchain/pools/megafilter?networks=solana",
-      "attribution": "Data by CoinGecko API",
-      "outcomes": {
-        "1h": {
-          "type": "outcome",
-          "poolAddress": "vMt8Srr3vXUjJPUGexKMZ2HguhNVXztK1zESFgV5fua",
-          "horizon": "1h",
-          "at": "2026-12-19T03:28:29.446Z",
-          "hoursAfterT0": 1.0016041666666666,
+          "at": "2026-12-20T23:48:26.716Z",
+          "hoursAfterT0": 1.2492202777777779,
           "status": "survived",
           "reason": "pool still trading with liquidity at revisit",
-          "reserveUsd": 1337.2447,
-          "priceUsd": 1.6771111321022423e-06,
-          "fdvUsd": 3354.222264,
-          "reserveChangePct": 59.1083186848343,
-          "priceChangePct": 59.15443793683613,
+          "reserveUsd": 1411.841,
+          "priceUsd": 0.00000176100497934263,
+          "fdvUsd": 1761.004979,
+          "reserveChangePct": -38.08148341896769,
+          "priceChangePct": -39.609218367196206,
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
@@ -1840,40 +4295,44 @@
     },
     {
       "type": "t0",
-      "poolAddress": "6yd6BZR8HckAXKsRdGZ59dcaBcNoCvEaxyYFGipm8Qi3",
-      "baseToken": "3EJH4urQmKUVzWYN5TgM3cqiaa55XQbB9L65G9ji1yGQ",
-      "name": "Claude AI / SOL",
-      "dex": "pumpswap",
+      "poolAddress": "9XkscEJmRKWhmMv5XH6hKyAKSj3VymXEHKfTTrgYjZx8",
+      "baseToken": "CLjA7HNyp5xuqGEHhHbTDfrCCt6kSsPbCSfUPr8SETCH",
+      "name": "SAYAILOR / WBTC",
+      "dex": "pump-fun",
       "light": "green",
-      "score": 20,
+      "score": 30,
       "signals": [
         {
           "points": 20,
           "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "modest liquidity ($3100)"
         }
       ],
-      "reserveUsd": 10652.9513,
-      "priceUsd": 3.350035301e-05,
-      "fdvUsd": 33500.35301,
-      "poolCreatedAt": "2026-12-19T02:27:46Z",
-      "scannedAt": "2026-12-19T02:28:23.671Z",
+      "reserveUsd": 3100.4967,
+      "priceUsd": 0.000004003117632,
+      "fdvUsd": null,
+      "poolCreatedAt": "2026-12-20T22:32:07Z",
+      "scannedAt": "2026-12-20T22:33:29.523Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
         "1h": {
           "type": "outcome",
-          "poolAddress": "6yd6BZR8HckAXKsRdGZ59dcaBcNoCvEaxyYFGipm8Qi3",
+          "poolAddress": "9XkscEJmRKWhmMv5XH6hKyAKSj3VymXEHKfTTrgYjZx8",
           "horizon": "1h",
-          "at": "2026-12-19T03:28:29.446Z",
-          "hoursAfterT0": 1.0016041666666666,
-          "status": "dead",
-          "reason": "price down 96.5% from T0",
-          "reserveUsd": 1175.0763,
-          "priceUsd": 1.1573553550297203e-06,
-          "fdvUsd": 1157.355355,
-          "reserveChangePct": -88.9694764679906,
-          "priceChangePct": -96.54524430030858,
+          "at": "2026-12-20T23:48:26.716Z",
+          "hoursAfterT0": 1.2492202777777779,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 2421.7775,
+          "priceUsd": 0.0000030541935841610162,
+          "fdvUsd": 3054.193584,
+          "reserveChangePct": -21.89066029323624,
+          "priceChangePct": -23.704625621128486,
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
@@ -1883,52 +4342,48 @@
     },
     {
       "type": "t0",
-      "poolAddress": "2T5KtTKf5YzXi1NCF5Xhg6hv8SvUd6RGVb3F1RGTpVx1",
-      "baseToken": "AvUgATB7HErFyxXdUQcK7vEzGMybeHKWA4uWL6Ezpump",
-      "name": "SOLISUP / SOL",
+      "poolAddress": "2xJ9w67b9ZMTFxVD1Mm6SPVJ7YcDzQxYR3UuCA3jmScG",
+      "baseToken": "CKQpLwrNvx7SPhs27JJTBE78C93czuHiprDeWafDpump",
+      "name": "Aximer / WETH",
       "dex": "pump-fun",
       "light": "yellow",
-      "score": 55,
+      "score": 40,
       "signals": [
         {
           "points": 20,
           "reason": "pool younger than 5 minutes"
         },
         {
-          "points": 15,
-          "reason": "no reported liquidity reserve"
+          "points": 10,
+          "reason": "modest liquidity ($4282)"
         },
         {
           "points": 10,
-          "reason": "tiny FDV ($4341)"
-        },
-        {
-          "points": 10,
-          "reason": "only 2 unique traders in the last hour"
+          "reason": "only 1 unique traders in the last hour"
         }
       ],
-      "reserveUsd": null,
-      "priceUsd": 2.17067947e-06,
-      "fdvUsd": 4341.35894,
-      "poolCreatedAt": "2026-12-19T02:18:14Z",
-      "scannedAt": "2026-12-19T02:18:23.617Z",
+      "reserveUsd": 4282.07793588127,
+      "priceUsd": 0.000006090302045,
+      "fdvUsd": 6090.302045,
+      "poolCreatedAt": "2026-12-20T22:18:15Z",
+      "scannedAt": "2026-12-20T22:18:21.469Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
         "1h": {
           "type": "outcome",
-          "poolAddress": "2T5KtTKf5YzXi1NCF5Xhg6hv8SvUd6RGVb3F1RGTpVx1",
+          "poolAddress": "2xJ9w67b9ZMTFxVD1Mm6SPVJ7YcDzQxYR3UuCA3jmScG",
           "horizon": "1h",
-          "at": "2026-12-19T03:18:32.828Z",
-          "hoursAfterT0": 1.002558611111111,
+          "at": "2026-12-20T23:18:27.632Z",
+          "hoursAfterT0": 1.0017119444444444,
           "status": "survived",
           "reason": "pool still trading with liquidity at revisit",
-          "reserveUsd": 296.6902,
-          "priceUsd": 3.783211011578049e-07,
-          "fdvUsd": 756.6422024,
-          "reserveChangePct": null,
-          "priceChangePct": -82.5713051426333,
+          "reserveUsd": 2964.6054,
+          "priceUsd": 0.0000037895407770986106,
+          "fdvUsd": 3789.540777,
+          "reserveChangePct": -30.767131182775366,
+          "priceChangePct": -37.777457520194126,
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
@@ -1938,9 +4393,9 @@
     },
     {
       "type": "t0",
-      "poolAddress": "EpX4VkWvFXz7oYSwdaN16wg3Zh941QKdAdXQGYqwkgCw",
-      "baseToken": "3djdg946U5c5ERYpENQHXNYDcFnadVTnKzZqQKkcpump",
-      "name": "EYE / SOL",
+      "poolAddress": "5rt6C1ioKFHpt1aDGPxWoorc2RdtapkFLMXxEMpTdvxN",
+      "baseToken": "Gkpxjyjs8f8UmswrjRF7nkbKXJJKrcFJQhCofiJwpump",
+      "name": "INUX / SOL",
       "dex": "pump-fun",
       "light": "yellow",
       "score": 50,
@@ -1951,39 +4406,94 @@
         },
         {
           "points": 10,
-          "reason": "modest liquidity ($1407)"
+          "reason": "modest liquidity ($1346)"
         },
         {
           "points": 10,
-          "reason": "tiny FDV ($3550)"
+          "reason": "tiny FDV ($3393)"
+        },
+        {
+          "points": 10,
+          "reason": "only 1 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 1345.53381344341,
+      "priceUsd": 0.000001696550011,
+      "fdvUsd": 3393.100022,
+      "poolCreatedAt": "2026-12-20T22:18:15Z",
+      "scannedAt": "2026-12-20T22:18:21.469Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "5rt6C1ioKFHpt1aDGPxWoorc2RdtapkFLMXxEMpTdvxN",
+          "horizon": "1h",
+          "at": "2026-12-20T23:18:27.632Z",
+          "hoursAfterT0": 1.0017119444444444,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 2000.7372,
+          "priceUsd": 0.000002591854568393143,
+          "fdvUsd": 5183.709136,
+          "reserveChangePct": 48.69468013440944,
+          "priceChangePct": 52.77206988230323,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "66gXuqYuSad3ir8whuUcQ7mckbLvzT9TnoyJJrK9rq31",
+      "baseToken": "4SeHjtNkmpc1EsYTP8HuG7cbYZFEtQK9tRu8b2cZpump",
+      "name": "TOAD / SOL",
+      "dex": "pump-fun",
+      "light": "red",
+      "score": 65,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($275)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($2679)"
         },
         {
           "points": 10,
           "reason": "only 2 unique traders in the last hour"
         }
       ],
-      "reserveUsd": 1407.37238787781,
-      "priceUsd": 1.77478935e-06,
-      "fdvUsd": 3549.5787,
-      "poolCreatedAt": "2026-12-19T02:18:10Z",
-      "scannedAt": "2026-12-19T02:18:23.617Z",
+      "reserveUsd": 275.200499881077,
+      "priceUsd": 0.000001339483475,
+      "fdvUsd": 2678.96695,
+      "poolCreatedAt": "2026-12-20T22:18:08Z",
+      "scannedAt": "2026-12-20T22:18:21.469Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
         "1h": {
           "type": "outcome",
-          "poolAddress": "EpX4VkWvFXz7oYSwdaN16wg3Zh941QKdAdXQGYqwkgCw",
+          "poolAddress": "66gXuqYuSad3ir8whuUcQ7mckbLvzT9TnoyJJrK9rq31",
           "horizon": "1h",
-          "at": "2026-12-19T03:18:32.828Z",
-          "hoursAfterT0": 1.002558611111111,
-          "status": "survived",
-          "reason": "pool still trading with liquidity at revisit",
-          "reserveUsd": 196.2203,
-          "priceUsd": 2.4770007509714434e-07,
-          "fdvUsd": 495.4001502,
-          "reserveChangePct": -86.057684398947,
-          "priceChangePct": -86.04340987863466,
+          "at": "2026-12-20T23:18:27.632Z",
+          "hoursAfterT0": 1.0017119444444444,
+          "status": "dead",
+          "reason": "price down 99.7% from T0",
+          "reserveUsd": 5.8759,
+          "priceUsd": 3.943274441240484e-9,
+          "fdvUsd": 7.886548882,
+          "reserveChangePct": -97.86486579692291,
+          "priceChangePct": -99.70561231139932,
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
@@ -1993,9 +4503,9 @@
     },
     {
       "type": "t0",
-      "poolAddress": "6MWuDk9KZsVmMepkyKWgdCCFzHoeuqvHg55u5TzG5ad",
-      "baseToken": "FJdSdCRJTd8zuvnCniCZ2XZQb3PCvDopPcNUaPnppump",
-      "name": "att / SOL",
+      "poolAddress": "ARv4vEr6pQXgSdG5VDRoP7ukm3tiUy1J1RHaJenLhuhM",
+      "baseToken": "HdwMgBsz8p7FE4eAPzUxVpCZPJp3FBBqwagckUfpump",
+      "name": "LIFT / SOL",
       "dex": "pump-fun",
       "light": "red",
       "score": 65,
@@ -2006,39 +4516,39 @@
         },
         {
           "points": 25,
-          "reason": "thin liquidity ($203)"
+          "reason": "thin liquidity ($915)"
         },
         {
           "points": 10,
-          "reason": "tiny FDV ($2499)"
+          "reason": "tiny FDV ($2306)"
         },
         {
           "points": 10,
-          "reason": "only 9 unique traders in the last hour"
+          "reason": "only 2 unique traders in the last hour"
         }
       ],
-      "reserveUsd": 203.0127,
-      "priceUsd": 1.249468115e-06,
-      "fdvUsd": 2498.93623,
-      "poolCreatedAt": "2026-12-19T02:17:57Z",
-      "scannedAt": "2026-12-19T02:18:23.617Z",
+      "reserveUsd": 914.53359317725,
+      "priceUsd": 0.000001152923491,
+      "fdvUsd": 2305.846982,
+      "poolCreatedAt": "2026-12-20T22:18:06Z",
+      "scannedAt": "2026-12-20T22:18:21.469Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
         "1h": {
           "type": "outcome",
-          "poolAddress": "6MWuDk9KZsVmMepkyKWgdCCFzHoeuqvHg55u5TzG5ad",
+          "poolAddress": "ARv4vEr6pQXgSdG5VDRoP7ukm3tiUy1J1RHaJenLhuhM",
           "horizon": "1h",
-          "at": "2026-12-19T03:18:32.828Z",
-          "hoursAfterT0": 1.002558611111111,
+          "at": "2026-12-20T23:18:27.632Z",
+          "hoursAfterT0": 1.0017119444444444,
           "status": "dead",
-          "reason": "price down 97.3% from T0",
-          "reserveUsd": 0,
-          "priceUsd": 3.320752230969151e-08,
-          "fdvUsd": 66.41504462,
-          "reserveChangePct": -100,
-          "priceChangePct": -97.34226732871119,
+          "reason": "price down 97.4% from T0",
+          "reserveUsd": 24.0314,
+          "priceUsd": 3.042137774033119e-8,
+          "fdvUsd": 60.84275548,
+          "reserveChangePct": -97.37227804650558,
+          "priceChangePct": -97.3613706392655,
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
@@ -2048,52 +4558,44 @@
     },
     {
       "type": "t0",
-      "poolAddress": "HonShJ2hLsXFJ6jbss6roq2aMrTyFySUnq6qPBgefE8T",
-      "baseToken": "AygaHegvbhYjMFYtdQXSPxTWBf9HQuYKqSdvgUZm1jhe",
-      "name": "$tipco / SOL",
-      "dex": "pump-fun",
-      "light": "red",
-      "score": 65,
+      "poolAddress": "AiMqwk32DN6cDEiVNkCtE1DYkzSokaHXufqBjNZHgFd9",
+      "baseToken": "HzZ5h8buA6VLcNxzSr4R2hRXyNG2jSP1Gu3WVqceia4M",
+      "name": "LINKS / SOL",
+      "dex": "pumpswap",
+      "light": "green",
+      "score": 30,
       "signals": [
         {
           "points": 20,
           "reason": "pool younger than 5 minutes"
         },
         {
-          "points": 25,
-          "reason": "thin liquidity ($51)"
-        },
-        {
           "points": 10,
-          "reason": "tiny FDV ($1486)"
-        },
-        {
-          "points": 10,
-          "reason": "only 9 unique traders in the last hour"
+          "reason": "modest liquidity ($6087)"
         }
       ],
-      "reserveUsd": 50.7023,
-      "priceUsd": 7.42917687e-07,
-      "fdvUsd": 1485.835374,
-      "poolCreatedAt": "2026-12-19T02:17:53Z",
-      "scannedAt": "2026-12-19T02:18:23.617Z",
+      "reserveUsd": 6086.7692,
+      "priceUsd": 0.000007054931312,
+      "fdvUsd": 7054.931312,
+      "poolCreatedAt": "2026-12-20T22:18:03Z",
+      "scannedAt": "2026-12-20T22:18:21.469Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
         "1h": {
           "type": "outcome",
-          "poolAddress": "HonShJ2hLsXFJ6jbss6roq2aMrTyFySUnq6qPBgefE8T",
+          "poolAddress": "AiMqwk32DN6cDEiVNkCtE1DYkzSokaHXufqBjNZHgFd9",
           "horizon": "1h",
-          "at": "2026-12-19T03:18:32.828Z",
-          "hoursAfterT0": 1.002558611111111,
-          "status": "dead",
-          "reason": "price down 99.8% from T0",
-          "reserveUsd": 1.6286,
-          "priceUsd": 1.2711647294348836e-09,
-          "fdvUsd": 2.542329458,
-          "reserveChangePct": -96.78791691895634,
-          "priceChangePct": -99.82889561634101,
+          "at": "2026-12-20T23:18:27.632Z",
+          "hoursAfterT0": 1.0017119444444444,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +54.3% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 0.0001864115685,
+          "priceUsd": 0.000010882759219661767,
+          "fdvUsd": 10882.5005772062,
+          "reserveChangePct": -99.99999693742998,
+          "priceChangePct": 54.25747946193139,
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
@@ -2103,9 +4605,9 @@
     },
     {
       "type": "t0",
-      "poolAddress": "5Hs5TDhBaRKuC2jUxNr3CFupq6uYC3jjfRg5z2UXaSwg",
-      "baseToken": "ExJpM8wDcR8MFRAkwxXhaZRbaqyAvttvdADdxqBL8UPH",
-      "name": "SHAO / SOL",
+      "poolAddress": "26iV1LsoD9nsbBKA8N41F5tBKZujzFa4RWvtA32YfAmp",
+      "baseToken": "5DVVrhbAtVEuZVoSPimuEZDDtaapdxPJantK9x6Zmoon",
+      "name": "SOLGOAT / SOL",
       "dex": "pumpswap",
       "light": "green",
       "score": 20,
@@ -2115,28 +4617,134 @@
           "reason": "pool younger than 5 minutes"
         }
       ],
-      "reserveUsd": 20069.8609,
-      "priceUsd": 1.118089874e-05,
-      "fdvUsd": 11180.89874,
-      "poolCreatedAt": "2026-12-19T02:17:44Z",
-      "scannedAt": "2026-12-19T02:18:23.617Z",
+      "reserveUsd": 80829.8676,
+      "priceUsd": 0.04283617123,
+      "fdvUsd": 42836.17123,
+      "poolCreatedAt": "2026-12-20T22:17:53Z",
+      "scannedAt": "2026-12-20T22:18:21.469Z",
       "tracked": true,
       "source": "GET /onchain/pools/megafilter?networks=solana",
       "attribution": "Data by CoinGecko API",
       "outcomes": {
         "1h": {
           "type": "outcome",
-          "poolAddress": "5Hs5TDhBaRKuC2jUxNr3CFupq6uYC3jjfRg5z2UXaSwg",
+          "poolAddress": "26iV1LsoD9nsbBKA8N41F5tBKZujzFa4RWvtA32YfAmp",
           "horizon": "1h",
-          "at": "2026-12-19T03:18:32.828Z",
-          "hoursAfterT0": 1.002558611111111,
+          "at": "2026-12-20T23:18:27.632Z",
+          "hoursAfterT0": 1.0017119444444444,
+          "status": "migrated",
+          "reason": "reserve field collapsed to $0 but price +39.9% — liquidity migrated or reserve not reported for this DEX (pumpswap), not counted as dead",
+          "reserveUsd": 0.00121820763667328,
+          "priceUsd": 0.059920195175829416,
+          "fdvUsd": 59920.19518,
+          "reserveChangePct": -99.9999984928744,
+          "priceChangePct": 39.882238433729924,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "77cKnYbG9BPMiYYxoxkJqGcELQdYoahNc4iwnGVUK7mL",
+      "baseToken": "EsgU3XZKZyx8BYbQBqXP9ApNzKnH7q7GTSmGmySFW6aq",
+      "name": "LAMB / SOL",
+      "dex": "pumpswap",
+      "light": "yellow",
+      "score": 55,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 25,
+          "reason": "thin liquidity ($6)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($40)"
+        }
+      ],
+      "reserveUsd": 6.08470660251615,
+      "priceUsd": 1.98450939e-8,
+      "fdvUsd": 39.6901878,
+      "poolCreatedAt": "2026-12-20T22:03:07Z",
+      "scannedAt": "2026-12-20T22:03:19.542Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "77cKnYbG9BPMiYYxoxkJqGcELQdYoahNc4iwnGVUK7mL",
+          "horizon": "1h",
+          "at": "2026-12-20T23:03:24.086Z",
+          "hoursAfterT0": 1.0012622222222223,
           "status": "dead",
-          "reason": "price down 100.0% from T0",
-          "reserveUsd": 0.000629540516157461,
-          "priceUsd": 2.49451374407456e-10,
-          "fdvUsd": 0.2494513744,
-          "reserveChangePct": -99.99999686325422,
-          "priceChangePct": -99.99776895059863,
+          "reason": "price down 98.5% from T0",
+          "reserveUsd": 0.6069,
+          "priceUsd": 2.9949743705278714e-10,
+          "fdvUsd": 0.5989948742,
+          "reserveChangePct": -90.02581324547295,
+          "priceChangePct": -98.49082378464944,
+          "source": "GET /onchain/networks/solana/pools/{address}",
+          "attribution": "Data by CoinGecko API"
+        },
+        "6h": null,
+        "24h": null
+      }
+    },
+    {
+      "type": "t0",
+      "poolAddress": "7fmd6xdHgDNfkJY9mQ4kX56i8ygFoUh1xPMYnoBEkAJp",
+      "baseToken": "uxXyqgSaYdxQgw8DwkqnL8EdYpjE64KFEB6YsvMpump",
+      "name": "WANWAN / SOL",
+      "dex": "pump-fun",
+      "light": "yellow",
+      "score": 50,
+      "signals": [
+        {
+          "points": 20,
+          "reason": "pool younger than 5 minutes"
+        },
+        {
+          "points": 10,
+          "reason": "modest liquidity ($2737)"
+        },
+        {
+          "points": 10,
+          "reason": "tiny FDV ($4419)"
+        },
+        {
+          "points": 10,
+          "reason": "only 7 unique traders in the last hour"
+        }
+      ],
+      "reserveUsd": 2736.67915649942,
+      "priceUsd": 0.000004418788467,
+      "fdvUsd": 4418.788467,
+      "poolCreatedAt": "2026-12-20T22:03:07Z",
+      "scannedAt": "2026-12-20T22:03:19.542Z",
+      "tracked": true,
+      "source": "GET /onchain/pools/megafilter?networks=solana",
+      "attribution": "Data by CoinGecko API",
+      "outcomes": {
+        "1h": {
+          "type": "outcome",
+          "poolAddress": "7fmd6xdHgDNfkJY9mQ4kX56i8ygFoUh1xPMYnoBEkAJp",
+          "horizon": "1h",
+          "at": "2026-12-20T23:03:24.086Z",
+          "hoursAfterT0": 1.0012622222222223,
+          "status": "survived",
+          "reason": "pool still trading with liquidity at revisit",
+          "reserveUsd": 1305.7866,
+          "priceUsd": 0.0000016426615856977252,
+          "fdvUsd": 1642.661586,
+          "reserveChangePct": -52.28572567964904,
+          "priceChangePct": -62.82552111364228,
           "source": "GET /onchain/networks/solana/pools/{address}",
           "attribution": "Data by CoinGecko API"
         },
